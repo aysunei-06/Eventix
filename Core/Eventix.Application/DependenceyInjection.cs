@@ -1,5 +1,7 @@
 ﻿using Eventix.Application.Services.Internal.Implementations;
 using Eventix.Application.Services.Internal.Interfaces;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -12,7 +14,26 @@ namespace Eventix.Application
         {
 
             services.AddScoped<ICategoryService, CategoryService>();
-           
+            services.AddScoped<IOrganizerService, OrganizerService>();
+            //services.AddScoped<IVenueService, VenueService>();
+            //services.AddScoped<IHallService, HallService>();
+            //services.AddScoped<ISeatService, SeatService>();
+
+            //services.AddScoped<IEventService, EventService>();
+            //services.AddScoped<IEventImageService, EventImageService>();
+
+            //services.AddScoped<ITicketTypeService, TicketTypeService>();
+            //services.AddScoped<ITicketService, TicketService>();
+
+            //services.AddScoped<IOrderService, OrderService>();
+            //services.AddScoped<IPaymentService, PaymentService>();
+
+            //services.AddScoped<IFavoriteService, FavoriteService>();
+            //services.AddScoped<IReviewService, ReviewService>();
+
+            //services.AddScoped<INotificationService, NotificationService>();
+
+
 
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);
 

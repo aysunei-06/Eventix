@@ -1,15 +1,12 @@
 ﻿using Eventix.Application.Dtos.TicketType.Request;
 using Eventix.Application.Dtos.TicketType.Response;
 
-public interface ITicketTypeService
+namespace Eventix.Application.Services.Internal.Interfaces;
+
+public interface ITicketTypeService : IGenericService<
+    CreateTicketTypeDto,
+    UpdateTicketTypeDto,
+    GetTicketTypeListDto,
+    GetTicketTypeDetailDto>
 {
-    Task<List<GetTicketTypeListDto>> GetAllAsync();
-
-    Task<GetTicketTypeDetailDto> GetByIdAsync(Guid id);
-
-    Task CreateAsync(CreateTicketTypeDto dto);
-
-    Task UpdateAsync(UpdateTicketTypeDto dto);
-
-    Task DeleteAsync(Guid id);
 }

@@ -1,11 +1,86 @@
-﻿using AutoMapper;
+﻿
 
-namespace Eventix.Application.Mappings;
+namespace Eventix.Application.Mapping;
 
 public class MappingProfile : Profile
 {
     public MappingProfile()
     {
+        // Category
+        CreateMap<Category, GetCategoryListDto>().ReverseMap();
+        CreateMap<Category, GetCategoryDetailDto>().ReverseMap();
+        CreateMap<Category, CreateCategoryDto>().ReverseMap();
+        CreateMap<Category, UpdateCategoryDto>().ReverseMap();
 
+        // Organizer
+        CreateMap<Organizer, GetOrganizerListDto>().ReverseMap();
+        CreateMap<Organizer, GetOrganizerDetailDto>().ReverseMap();
+        CreateMap<Organizer, CreateOrganizerDto>().ReverseMap();
+        CreateMap<Organizer, UpdateOrganizerDto>().ReverseMap();
+
+        // Venue
+        CreateMap<Venue, GetVenueListDto>().ReverseMap();
+        CreateMap<Venue, GetVenueDetailDto>().ReverseMap();
+        CreateMap<Venue, CreateVenueDto>().ReverseMap();
+        CreateMap<Venue, UpdateVenueDto>().ReverseMap();
+
+        // Hall
+        CreateMap<Hall, GetHallListDto>().ReverseMap();
+        CreateMap<Hall, CreateHallDto>().ReverseMap();
+        CreateMap<Hall, UpdateHallDto>().ReverseMap();
+
+        // Seat
+        CreateMap<Seat, GetSeatListDto>().ReverseMap();
+        CreateMap<Seat, CreateSeatDto>().ReverseMap();
+        CreateMap<Seat, UpdateSeatDto>().ReverseMap();
+
+        // Event
+        CreateMap<Event, GetEventListDto>().ReverseMap();
+        CreateMap<Event, GetEventDetailDto>().ReverseMap();
+        CreateMap<Event, CreateEventDto>().ReverseMap();
+        CreateMap<Event, UpdateEventDto>().ReverseMap();
+
+        // EventImage
+        CreateMap<EventImage, GetEventImageListDto>().ReverseMap();
+        CreateMap<EventImage, GetEventImageDetailDto>().ReverseMap();
+        CreateMap<EventImage, CreateEventImageDto>().ReverseMap();
+        CreateMap<EventImage, UpdateEventImageDto>().ReverseMap();
+
+        // TicketType
+        CreateMap<TicketType, GetTicketTypeListDto>().ReverseMap();
+        CreateMap<TicketType, GetTicketTypeDetailDto>().ReverseMap();
+        CreateMap<TicketType, CreateTicketTypeDto>().ReverseMap();
+        CreateMap<TicketType, UpdateTicketTypeDto>().ReverseMap();
+
+        // Ticket
+        CreateMap<Ticket, GetTicketListDto>().ReverseMap();
+        CreateMap<Ticket, GetTicketDetailDto>().ReverseMap();
+        CreateMap<Ticket, UpdateTicketDto>().ReverseMap();
+
+        // Order
+        CreateMap<Order, GetOrderListDto>().ReverseMap();
+        CreateMap<Order, GetOrderDetailDto>().ReverseMap();
+        CreateMap<Order, CreateOrderDto>().ReverseMap();
+
+        // OrderItem
+        CreateMap<OrderItem, CreateOrderItemDto>().ReverseMap();
+
+        // Payment
+        CreateMap<Payment, GetPaymentListDto>().ReverseMap();
+        CreateMap<Payment, GetPaymentDetailDto>().ReverseMap();
+
+        // Favorite
+        CreateMap<Favorite, GetFavoriteListDto>().ReverseMap();
+        CreateMap<Favorite, CreateFavoriteDto>().ReverseMap();
+
+        // Review
+        CreateMap<Review, GetReviewListDto>().ReverseMap();
+        CreateMap<Review, GetReviewDetailDto>().ReverseMap();
+        CreateMap<Review, CreateReviewDto>().ReverseMap();
+        CreateMap<Review, UpdateReviewDto>().ReverseMap();
+
+        // Notification
+        CreateMap<Notification, GetNotificationListDto>().ReverseMap();
+        CreateMap<Notification, GetNotificationDetailDto>().ReverseMap();
     }
 }

@@ -1,12 +1,16 @@
-﻿public interface IGenericService<TCreateDto, TUpdateDto, TListDto, TDetailDto>
+﻿using Shopify.Application.Responses;
+
+namespace Eventix.Application.Services.Internal.Interfaces;
+
+public interface IGenericService<TCreateDto, TUpdateDto, TListDto, TDetailDto>
 {
-    Task<List<TListDto>> GetAllAsync();
+    Task<ApiResponse> CreateAsync(TCreateDto dto);
 
-    Task<TDetailDto> GetByIdAsync(Guid id);
+    Task<ApiResponse> UpdateAsync(TUpdateDto dto);
 
-    Task CreateAsync(TCreateDto dto);
+    Task<ApiResponse> DeleteAsync(Guid id);
 
-    Task UpdateAsync(TUpdateDto dto);
+    Task<ApiResponse> GetAllAsync();
 
-    Task DeleteAsync(Guid id);
+    Task<ApiResponse> GetByIdAsync(Guid id);
 }

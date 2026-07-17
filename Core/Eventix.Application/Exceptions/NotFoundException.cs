@@ -1,14 +1,8 @@
-﻿
+﻿namespace Eventix.Application.Exceptions;
 
-namespace Shopify.Application.Exceptions
+public class NotFoundException : Exception
 {
-    public class NotFoundException<T> : Exception where T : class
+    public NotFoundException(string message) : base(message)
     {
-        public NotFoundException() : base($"{typeof(T).Name} not found")
-        {
-        }
-        public NotFoundException(string? message) : base(message)
-        {
-        }
     }
 }

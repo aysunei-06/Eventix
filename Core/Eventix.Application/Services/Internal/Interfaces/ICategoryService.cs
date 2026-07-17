@@ -1,11 +1,9 @@
-﻿using Eventix.Application.Dtos.Category.Request;
-using Eventix.Application.Dtos.Category.Response;
+﻿using Eventix.Application.Services.Internal.Interfaces;
 
-public interface ICategoryService
-    : IGenericService<
-        CreateCategoryDto,
-        UpdateCategoryDto,
-        GetCategoryListDto,
-        GetCategoryDetailDto>
+public interface ICategoryService : IGenericService<
+    CreateCategoryDto,
+    UpdateCategoryDto,
+    GetCategoryListDto,
+    GetCategoryDetailDto>
 {
 }

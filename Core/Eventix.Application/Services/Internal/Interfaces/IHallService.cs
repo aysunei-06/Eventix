@@ -1,15 +1,12 @@
 ﻿using Eventix.Application.Dtos.Hall.Request;
 using Eventix.Application.Dtos.Hall.Response;
+using Eventix.Application.Services.Internal.Interfaces;
 
 public interface IHallService
+    : IGenericService<
+        CreateHallDto,
+        UpdateHallDto,
+        GetHallListDto,
+        GetHallListDto>
 {
-    Task<List<GetHallListDto>> GetAllAsync();
-
-    Task<GetHallListDto> GetByIdAsync(Guid id);
-
-    Task CreateAsync(CreateHallDto dto);
-
-    Task UpdateAsync(UpdateHallDto dto);
-
-    Task DeleteAsync(Guid id);
 }

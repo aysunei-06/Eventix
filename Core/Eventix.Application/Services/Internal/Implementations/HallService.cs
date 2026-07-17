@@ -1,30 +1,22 @@
-﻿using Eventix.Application.Dtos.Hall.Request;
+﻿using AutoMapper;
+using Eventix.Application.Dtos.Hall.Request;
 using Eventix.Application.Dtos.Hall.Response;
+using Eventix.Application.Services.Internal.Implementations;
+using Eventix.Domain.Entities;
+using Eventix.Domain.Interfaces;
 
-public class HallService : IHallService
+public class HallService
+    : GenericService<Hall,
+    CreateHallDto,
+    UpdateHallDto,
+    GetHallListDto,
+    GetHallListDto>,
+    IHallService
 {
-    public Task CreateAsync(CreateHallDto dto)
+    public HallService(
+        IHallRepository repository,
+        IMapper mapper)
+        : base(repository, mapper)
     {
-        throw new NotImplementedException();
-    }
-
-    public Task DeleteAsync(Guid id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<List<GetHallListDto>> GetAllAsync()
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<GetHallListDto> GetByIdAsync(Guid id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task UpdateAsync(UpdateHallDto dto)
-    {
-        throw new NotImplementedException();
     }
 }
