@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/presentation/">
+    <Project Path="Eventix.API/Eventix.API.csproj" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Core/">
+    <Project Path="Core/Eventix.Application/Eventix.Application.csproj" />
+    <Project Path="Core/Eventix.Domain/Eventix.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="Infrastructure/Eventix.Infrastructure/Eventix.Infrastructure.csproj" />
+    <Project Path="Infrastructure/Eventix.Persistence/Eventix.Persistence.csproj" />
+  </Folder>
+</Solution>
