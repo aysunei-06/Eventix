@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Eventix.Application.Dtos.Category.Response
+namespace Eventix.Application.Dtos.Seat.Request
 {
-    internal class GetCategoryDto
+    internal class CreateSeatDto
     {
     }
 }
