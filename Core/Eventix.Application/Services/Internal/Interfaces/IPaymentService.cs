@@ -1,10 +1,12 @@
-﻿using Eventix.Application.Dtos.Payment.Response;
+﻿using Shopify.Application.Responses;
+
+namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IPaymentService
 {
-    Task<List<GetPaymentListDto>> GetAllAsync();
+    Task<ApiResponse> GetAllAsync();
 
-    Task<GetPaymentDetailDto> GetByIdAsync(Guid id);
+    Task<ApiResponse> GetByIdAsync(Guid id);
 
-    Task VerifyPaymentAsync(Guid paymentId);
+    Task<ApiResponse> VerifyPaymentAsync(Guid paymentId);
 }

@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using Eventix.Application.Dtos.Payment.Response;
+using Eventix.Application.Exceptions;
 using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Enums;
 using Eventix.Domain.Interfaces.Repositories;
+using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
 
@@ -11,40 +13,51 @@ public class PaymentService : IPaymentService
     private readonly IPaymentRepository _paymentRepository;
     private readonly IMapper _mapper;
 
-    public PaymentService(IPaymentRepository paymentRepository, IMapper mapper)
+    public PaymentService(
+        IPaymentRepository paymentRepository,
+        IMapper mapper)
     {
         _paymentRepository = paymentRepository;
         _mapper = mapper;
     }
 
-    public async Task<List<GetPaymentListDto>> GetAllAsync()
+    public async Task<ApiResponse> GetAllAsync()
     {
         var payments = await _paymentRepository.GetAllAsync();
 
-        return _mapper.Map<List<GetPaymentListDto>>(payments);
+        var data = _mapper.Map<List<GetPaymentListDto>>(payments);
+
+        return new ApiResponse(200, data, null);
     }
 
-    public async Task<GetPaymentDetailDto> GetByIdAsync(Guid id)
+    public async Task<ApiResponse> GetByIdAsync(Guid id)
     {
         var payment = await _paymentRepository.GetByIdAsync(id);
 
         if (payment is null)
-            throw new Exception("Payment not found.");
+            throw new NotFoundException("Payment not found.");
 
-        return _mapper.Map<GetPaymentDetailDto>(payment);
+        var data = _mapper.Map<GetPaymentDetailDto>(payment);
+
+        return new ApiResponse(200, data, null);
     }
 
-    public async Task VerifyPaymentAsync(Guid paymentId)
+    public async Task<ApiResponse> VerifyPaymentAsync(Guid paymentId)
     {
         var payment = await _paymentRepository.GetByIdAsync(paymentId);
 
         if (payment is null)
-            throw new Exception("Payment not found.");
+            throw new NotFoundException("Payment not found.");
 
-        payment.Status = PaymentStatus.Success;
+        if (payment.Status == PaymentStatus.Completed)
+            throw new BadRequestException("Payment has already been verified.");
+
+        payment.Status = PaymentStatus.Completed;
 
         _paymentRepository.Update(payment);
 
         await _paymentRepository.SaveChangesAsync();
+
+        return new ApiResponse(200, null, "Payment verified successfully.");
     }
 }

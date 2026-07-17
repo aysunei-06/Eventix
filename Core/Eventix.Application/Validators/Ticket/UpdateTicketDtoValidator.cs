@@ -1,5 +1,4 @@
-﻿using Eventix.Application.Dtos.Ticket.Request;
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Eventix.Application.Validators.Ticket;
 

@@ -1,13 +1,14 @@
-﻿using Eventix.Application.Dtos.Ticket.Request;
-using Eventix.Application.Dtos.Ticket.Response;
+﻿using Shopify.Application.Responses;
+
+namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface ITicketService
 {
-    Task<List<GetTicketListDto>> GetAllAsync();
+    Task<ApiResponse> GetAllAsync();
 
-    Task<GetTicketDetailDto> GetByIdAsync(Guid id);
+    Task<ApiResponse> GetByIdAsync(Guid id);
 
-    Task UpdateAsync(UpdateTicketDto dto);
+    Task<ApiResponse> UpdateAsync(UpdateTicketDto dto);
 
-    Task ValidateTicketAsync(Guid id);
+    Task<ApiResponse> ValidateTicketAsync(Guid id);
 }

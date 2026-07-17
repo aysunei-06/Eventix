@@ -1,11 +1,13 @@
 ﻿using Eventix.Application.Dtos.Favorite.Request;
-using Eventix.Application.Dtos.Favorite.Response;
+using Shopify.Application.Responses;
+
+namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IFavoriteService
 {
-    Task AddAsync(CreateFavoriteDto dto);
+    Task<ApiResponse> CreateAsync(CreateFavoriteDto dto);
 
-    Task RemoveAsync(Guid id);
+    Task<ApiResponse> DeleteAsync(Guid id);
 
-    Task<List<GetFavoriteListDto>> GetAllAsync();
+    Task<ApiResponse> GetAllAsync();
 }

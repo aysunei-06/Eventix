@@ -1,4 +1,5 @@
 ﻿using Eventix.Domain.Common;
+using Eventix.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,7 @@ namespace Eventix.Domain.Entities
         public bool IsAvailable { get; set; } = true;
 
         public Guid HallId { get; set; }
+        public SeatStatus Status { get; set; } = SeatStatus.Available;
 
         public Hall Hall { get; set; } = null!;
     }

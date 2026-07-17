@@ -1,21 +1,23 @@
 ﻿using Eventix.Application.Dtos.Event.Request;
-using Eventix.Application.Dtos.Event.Response;
+using Shopify.Application.Responses;
+
+namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IEventService
 {
-    Task<List<GetEventListDto>> GetAllAsync();
+    Task<ApiResponse> GetAllAsync();
 
-    Task<GetEventDetailDto> GetByIdAsync(Guid id);
+    Task<ApiResponse> GetByIdAsync(Guid id);
 
-    Task CreateAsync(CreateEventDto dto);
+    Task<ApiResponse> CreateAsync(CreateEventDto dto);
 
-    Task UpdateAsync(UpdateEventDto dto);
+    Task<ApiResponse> UpdateAsync(UpdateEventDto dto);
 
-    Task DeleteAsync(Guid id);
+    Task<ApiResponse> DeleteAsync(Guid id);
 
-    Task<List<GetEventListDto>> SearchAsync(string keyword);
+    Task<ApiResponse> SearchAsync(string keyword);
 
-    Task<List<GetEventListDto>> GetByCategoryAsync(Guid categoryId);
+    Task<ApiResponse> GetByCategoryAsync(Guid categoryId);
 
-    Task<List<GetEventListDto>> GetUpcomingEventsAsync();
+    Task<ApiResponse> GetUpcomingEventsAsync();
 }

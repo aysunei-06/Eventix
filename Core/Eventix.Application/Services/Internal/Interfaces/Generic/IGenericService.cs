@@ -13,4 +13,5 @@ public interface IGenericService<TCreateDto, TUpdateDto, TListDto, TDetailDto>
     Task<ApiResponse> GetAllAsync();
 
     Task<ApiResponse> GetByIdAsync(Guid id);
+
 }

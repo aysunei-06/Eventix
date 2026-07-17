@@ -1,6 +1,13 @@
 
+using Eventix.API.Middlewares;
+using Eventix.Application;
+using Eventix.Persistence;
 using Eventix.Persistence.contexts;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+using System.Text;
 
 namespace Eventix.API
 {
@@ -13,10 +20,14 @@ namespace Eventix.API
             // Add services to the container.
 
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
             builder.Services.AddEndpointsApiExplorer();
+
             builder.Services.AddSwaggerGen();
-           
+
+            builder.Services.AddApplication();
+
+            builder.Services.AddPersistence(builder.Configuration);
 
             var app = builder.Build();
 
@@ -26,8 +37,11 @@ namespace Eventix.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.UseMiddleware<ExceptionMiddleware>();
 
             app.UseHttpsRedirection();
+
+            app.UseAuthentication();
 
             app.UseAuthorization();
 

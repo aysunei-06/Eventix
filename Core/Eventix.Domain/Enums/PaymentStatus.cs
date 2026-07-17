@@ -11,6 +11,7 @@ namespace Eventix.Domain.Enums
         Pending = 1,
         Success,
         Failed,
-        Refunded
+        Refunded,
+        Completed
     }
 }

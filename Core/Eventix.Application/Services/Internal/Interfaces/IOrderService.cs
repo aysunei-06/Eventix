@@ -1,15 +1,14 @@
-﻿using Eventix.Application.Dtos.Order.Request;
-using Eventix.Application.Dtos.Order.Response;
+﻿using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IOrderService
 {
-    Task CreateAsync(CreateOrderDto dto);
+    Task<ApiResponse> CreateAsync(CreateOrderDto dto);
 
-    Task<List<GetOrderListDto>> GetAllAsync();
+    Task<ApiResponse> GetAllAsync();
 
-    Task<GetOrderDetailDto> GetByIdAsync(Guid id);
+    Task<ApiResponse> GetByIdAsync(Guid id);
 
-    Task CancelAsync(Guid id);
+    Task<ApiResponse> CancelAsync(Guid id);
 }

@@ -1,15 +1,17 @@
 ﻿using Eventix.Application.Dtos.Review.Request;
-using Eventix.Application.Dtos.Review.Response;
+using Shopify.Application.Responses;
+
+namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IReviewService
 {
-    Task<List<GetReviewListDto>> GetAllAsync(Guid eventId);
+    Task<ApiResponse> GetAllAsync(Guid eventId);
 
-    Task<GetReviewDetailDto> GetByIdAsync(Guid id);
+    Task<ApiResponse> GetByIdAsync(Guid id);
 
-    Task CreateAsync(CreateReviewDto dto);
+    Task<ApiResponse> CreateAsync(CreateReviewDto dto);
 
-    Task UpdateAsync(UpdateReviewDto dto);
+    Task<ApiResponse> UpdateAsync(UpdateReviewDto dto);
 
-    Task DeleteAsync(Guid id);
+    Task<ApiResponse> DeleteAsync(Guid id);
 }

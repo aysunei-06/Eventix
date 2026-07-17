@@ -1,4 +1,5 @@
 ﻿using Eventix.Domain.Entities;
+using Eventix.Domain.Interfaces;
 using Eventix.Domain.Interfaces.Repositories;
 using Eventix.Persistence.contexts;
 using Eventix.Persistence.Repositories;

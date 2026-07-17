@@ -13,9 +13,5 @@ public class FavoriteConfiguration : IEntityTypeConfiguration<Favorite>
                .HasForeignKey(x => x.EventId)
                .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasOne(x => x.AppUser)
-               .WithMany(x => x.Favorites)
-               .HasForeignKey(x => x.UserId)
-               .OnDelete(DeleteBehavior.NoAction);
     }
 }

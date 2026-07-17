@@ -1,71 +1,98 @@
 ﻿using AutoMapper;
 using Eventix.Application.Dtos.EventImage.Request;
 using Eventix.Application.Dtos.EventImage.Response;
+using Eventix.Application.Exceptions;
 using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Entities;
 using Eventix.Domain.Interfaces.Repositories;
+using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
 
 public class EventImageService : IEventImageService
 {
-    private readonly IEventImageRepository _repository;
+    private readonly IEventImageRepository _eventImageRepository;
+    private readonly IEventRepository _eventRepository;
     private readonly IMapper _mapper;
 
-    public EventImageService(IEventImageRepository repository, IMapper mapper)
+    public EventImageService(
+        IEventImageRepository eventImageRepository,
+        IEventRepository eventRepository,
+        IMapper mapper)
     {
-        _repository = repository;
+        _eventImageRepository = eventImageRepository;
+        _eventRepository = eventRepository;
         _mapper = mapper;
     }
 
-    public async Task CreateAsync(CreateEventImageDto dto)
+    public async Task<ApiResponse> CreateAsync(CreateEventImageDto dto)
     {
-        var entity = _mapper.Map<EventImage>(dto);
+        bool eventExists = await _eventRepository.AnyAsync(x => x.Id == dto.EventId);
 
-        await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
+        if (!eventExists)
+            throw new NotFoundException("Event not found.");
+
+        EventImage entity = _mapper.Map<EventImage>(dto);
+
+        await _eventImageRepository.AddAsync(entity);
+        await _eventImageRepository.SaveChangesAsync();
+
+        return new ApiResponse(201, entity, "Event image created successfully.");
     }
 
-    public async Task<List<GetEventImageListDto>> GetAllAsync(Guid eventId)
+    public async Task<ApiResponse> GetAllAsync(Guid eventId)
     {
-        var entities = await _repository.GetAllAsync(x => x.EventId == eventId);
+        var images = await _eventImageRepository.GetAllAsync(x => x.EventId == eventId);
 
-        return _mapper.Map<List<GetEventImageListDto>>(entities);
+        var data = _mapper.Map<List<GetEventImageListDto>>(images);
+
+        return new ApiResponse(200, data, null);
     }
 
-    public async Task<GetEventImageDetailDto> GetByIdAsync(Guid id)
+    public async Task<ApiResponse> GetByIdAsync(Guid id)
     {
-        var entity = await _repository.GetByIdAsync(id);
+        var image = await _eventImageRepository.GetByIdAsync(id);
 
-        if (entity is null)
-            throw new Exception("Image not found.");
+        if (image is null)
+            throw new NotFoundException("Event image not found.");
 
-        return _mapper.Map<GetEventImageDetailDto>(entity);
+        var data = _mapper.Map<GetEventImageDetailDto>(image);
+
+        return new ApiResponse(200, data, null);
     }
 
-    public async Task UpdateAsync(UpdateEventImageDto dto)
+    public async Task<ApiResponse> UpdateAsync(UpdateEventImageDto dto)
     {
-        var entity = await _repository.GetByIdAsync(dto.Id);
+        var image = await _eventImageRepository.GetByIdAsync(dto.Id);
 
-        if (entity is null)
-            throw new Exception("Image not found.");
+        if (image is null)
+            throw new NotFoundException("Event image not found.");
 
-        _mapper.Map(dto, entity);
+        bool eventExists = await _eventRepository.AnyAsync(x => x.Id == dto.EventId);
 
-        _repository.Update(entity);
+        if (!eventExists)
+            throw new NotFoundException("Event not found.");
 
-        await _repository.SaveChangesAsync();
+        _mapper.Map(dto, image);
+
+        _eventImageRepository.Update(image);
+
+        await _eventImageRepository.SaveChangesAsync();
+
+        return new ApiResponse(200, null, "Event image updated successfully.");
     }
 
-    public async Task DeleteAsync(Guid id)
+    public async Task<ApiResponse> DeleteAsync(Guid id)
     {
-        var entity = await _repository.GetByIdAsync(id);
+        var image = await _eventImageRepository.GetByIdAsync(id);
 
-        if (entity is null)
-            throw new Exception("Image not found.");
+        if (image is null)
+            throw new NotFoundException("Event image not found.");
 
-        _repository.Delete(entity);
+        _eventImageRepository.Delete(image);
 
-        await _repository.SaveChangesAsync();
+        await _eventImageRepository.SaveChangesAsync();
+
+        return new ApiResponse(200, null, "Event image deleted successfully.");
     }
 }

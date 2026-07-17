@@ -1,49 +1,61 @@
 ﻿using AutoMapper;
 using Eventix.Application.Dtos.Notification.Response;
+using Eventix.Application.Exceptions;
 using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Interfaces.Repositories;
+using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
 
 public class NotificationService : INotificationService
 {
-    private readonly INotificationRepository _repository;
+    private readonly INotificationRepository _notificationRepository;
     private readonly IMapper _mapper;
 
-    public NotificationService(INotificationRepository repository, IMapper mapper)
+    public NotificationService(
+        INotificationRepository notificationRepository,
+        IMapper mapper)
     {
-        _repository = repository;
+        _notificationRepository = notificationRepository;
         _mapper = mapper;
     }
 
-    public async Task<List<GetNotificationListDto>> GetAllAsync()
+    public async Task<ApiResponse> GetAllAsync()
     {
-        var notifications = await _repository.GetAllAsync();
+        var notifications = await _notificationRepository.GetAllAsync();
 
-        return _mapper.Map<List<GetNotificationListDto>>(notifications);
+        return new ApiResponse(
+            200,
+            _mapper.Map<List<GetNotificationListDto>>(notifications),
+            null);
     }
 
-    public async Task<GetNotificationDetailDto> GetByIdAsync(Guid id)
+    public async Task<ApiResponse> GetByIdAsync(Guid id)
     {
-        var notification = await _repository.GetByIdAsync(id);
+        var notification = await _notificationRepository.GetByIdAsync(id);
 
         if (notification is null)
-            throw new Exception("Notification not found.");
+            throw new NotFoundException("Notification not found.");
 
-        return _mapper.Map<GetNotificationDetailDto>(notification);
+        return new ApiResponse(
+            200,
+            _mapper.Map<GetNotificationDetailDto>(notification),
+            null);
     }
 
-    public async Task MarkAsReadAsync(Guid id)
+    public async Task<ApiResponse> MarkAsReadAsync(Guid id)
     {
-        var notification = await _repository.GetByIdAsync(id);
+        var notification = await _notificationRepository.GetByIdAsync(id);
 
         if (notification is null)
-            throw new Exception("Notification not found.");
+            throw new NotFoundException("Notification not found.");
 
         notification.IsRead = true;
 
-        _repository.Update(notification);
+        _notificationRepository.Update(notification);
 
-        await _repository.SaveChangesAsync();
+        await _notificationRepository.SaveChangesAsync();
+
+        return new ApiResponse(200, null, "Notification marked as read.");
     }
 }

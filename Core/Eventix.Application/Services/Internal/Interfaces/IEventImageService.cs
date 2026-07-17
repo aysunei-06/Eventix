@@ -1,15 +1,16 @@
-﻿using Eventix.Application.Dtos.EventImage.Request;
-using Eventix.Application.Dtos.EventImage.Response;
+﻿using Shopify.Application.Responses;
+
+namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IEventImageService
 {
-    Task<List<GetEventImageListDto>> GetAllAsync(Guid eventId);
+    Task<ApiResponse> GetAllAsync(Guid eventId);
 
-    Task<GetEventImageDetailDto> GetByIdAsync(Guid id);
+    Task<ApiResponse> GetByIdAsync(Guid id);
 
-    Task CreateAsync(CreateEventImageDto dto);
+    Task<ApiResponse> CreateAsync(CreateEventImageDto dto);
 
-    Task UpdateAsync(UpdateEventImageDto dto);
+    Task<ApiResponse> UpdateAsync(UpdateEventImageDto dto);
 
-    Task DeleteAsync(Guid id);
+    Task<ApiResponse> DeleteAsync(Guid id);
 }

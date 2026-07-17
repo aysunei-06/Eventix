@@ -1,47 +1,59 @@
 ﻿using AutoMapper;
 using Eventix.Application.Dtos.Favorite.Request;
 using Eventix.Application.Dtos.Favorite.Response;
+using Eventix.Application.Exceptions;
 using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Entities;
 using Eventix.Domain.Interfaces.Repositories;
+using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
 
 public class FavoriteService : IFavoriteService
 {
-    private readonly IFavoriteRepository _repository;
+    private readonly IFavoriteRepository _favoriteRepository;
     private readonly IMapper _mapper;
 
-    public FavoriteService(IFavoriteRepository repository, IMapper mapper)
+    public FavoriteService(
+        IFavoriteRepository favoriteRepository,
+        IMapper mapper)
     {
-        _repository = repository;
+        _favoriteRepository = favoriteRepository;
         _mapper = mapper;
     }
 
-    public async Task AddAsync(CreateFavoriteDto dto)
+    public async Task<ApiResponse> CreateAsync(CreateFavoriteDto dto)
     {
-        var entity = _mapper.Map<Favorite>(dto);
+        Favorite favorite = _mapper.Map<Favorite>(dto);
 
-        await _repository.AddAsync(entity);
-        await _repository.SaveChangesAsync();
+        await _favoriteRepository.AddAsync(favorite);
+
+        await _favoriteRepository.SaveChangesAsync();
+
+        return new ApiResponse(201, favorite, "Added to favorites.");
     }
 
-    public async Task<List<GetFavoriteListDto>> GetAllAsync()
+    public async Task<ApiResponse> GetAllAsync()
     {
-        var entities = await _repository.GetAllAsync();
+        var favorites = await _favoriteRepository.GetAllAsync();
 
-        return _mapper.Map<List<GetFavoriteListDto>>(entities);
+        return new ApiResponse(
+            200,
+            _mapper.Map<List<GetFavoriteListDto>>(favorites),
+            null);
     }
 
-    public async Task RemoveAsync(Guid id)
+    public async Task<ApiResponse> DeleteAsync(Guid id)
     {
-        var entity = await _repository.GetByIdAsync(id);
+        var favorite = await _favoriteRepository.GetByIdAsync(id);
 
-        if (entity is null)
-            throw new Exception("Favorite not found.");
+        if (favorite is null)
+            throw new NotFoundException("Favorite not found.");
 
-        _repository.Delete(entity);
+        _favoriteRepository.Delete(favorite);
 
-        await _repository.SaveChangesAsync();
+        await _favoriteRepository.SaveChangesAsync();
+
+        return new ApiResponse(200, null, "Removed from favorites.");
     }
 }

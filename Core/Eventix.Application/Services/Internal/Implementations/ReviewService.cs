@@ -1,66 +1,93 @@
 ﻿using AutoMapper;
 using Eventix.Application.Dtos.Review.Request;
 using Eventix.Application.Dtos.Review.Response;
+using Eventix.Application.Exceptions;
 using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Entities;
 using Eventix.Domain.Interfaces.Repositories;
+using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
 
 public class ReviewService : IReviewService
 {
-    private readonly IReviewRepository _repository;
+    private readonly IReviewRepository _reviewRepository;
+    private readonly IEventRepository _eventRepository;
     private readonly IMapper _mapper;
 
-    public ReviewService(IReviewRepository repository, IMapper mapper)
+    public ReviewService(
+        IReviewRepository reviewRepository,
+        IEventRepository eventRepository,
+        IMapper mapper)
     {
-        _repository = repository;
+        _reviewRepository = reviewRepository;
+        _eventRepository = eventRepository;
         _mapper = mapper;
     }
 
-    public async Task CreateAsync(CreateReviewDto dto)
+    public async Task<ApiResponse> CreateAsync(CreateReviewDto dto)
     {
-        var entity = _mapper.Map<Review>(dto);
+        bool eventExists = await _eventRepository.AnyAsync(x => x.Id == dto.EventId);
 
-        await _repository.AddAsync(entity);
+        if (!eventExists)
+            throw new NotFoundException("Event not found.");
 
-        await _repository.SaveChangesAsync();
+        Review review = _mapper.Map<Review>(dto);
+
+        await _reviewRepository.AddAsync(review);
+        await _reviewRepository.SaveChangesAsync();
+
+        return new ApiResponse(201, review, "Review created successfully.");
     }
 
-    public async Task DeleteAsync(Guid id)
+    public async Task<ApiResponse> GetAllAsync(Guid eventId)
     {
-        var entity = await _repository.GetByIdAsync(id);
+        var reviews = await _reviewRepository.GetAllAsync(x => x.EventId == eventId);
 
-        if (entity is null)
-            throw new Exception("Review not found.");
+        var data = _mapper.Map<List<GetReviewListDto>>(reviews);
 
-        _repository.Delete(entity);
-
-        await _repository.SaveChangesAsync();
+        return new ApiResponse(200, data, null);
     }
 
-    public async Task<List<GetReviewListDto>> GetAllAsync(Guid eventId)
+    public async Task<ApiResponse> GetByIdAsync(Guid id)
     {
-        var entities = await _repository.GetAllAsync(x => x.EventId == eventId);
+        var review = await _reviewRepository.GetByIdAsync(id);
 
-        return _mapper.Map<List<GetReviewListDto>>(entities);
+        if (review is null)
+            throw new NotFoundException("Review not found.");
+
+        var data = _mapper.Map<GetReviewDetailDto>(review);
+
+        return new ApiResponse(200, data, null);
     }
 
-    public async Task<GetReviewDetailDto> GetByIdAsync(Guid id)
+    public async Task<ApiResponse> UpdateAsync(UpdateReviewDto dto)
     {
-        var entity = await _repository.GetByIdAsync(id);
+        var review = await _reviewRepository.GetByIdAsync(dto.Id);
 
-        return _mapper.Map<GetReviewDetailDto>(entity);
+        if (review is null)
+            throw new NotFoundException("Review not found.");
+
+        _mapper.Map(dto, review);
+
+        _reviewRepository.Update(review);
+
+        await _reviewRepository.SaveChangesAsync();
+
+        return new ApiResponse(200, null, "Review updated successfully.");
     }
 
-    public async Task UpdateAsync(UpdateReviewDto dto)
+    public async Task<ApiResponse> DeleteAsync(Guid id)
     {
-        var entity = await _repository.GetByIdAsync(dto.Id);
+        var review = await _reviewRepository.GetByIdAsync(id);
 
-        _mapper.Map(dto, entity);
+        if (review is null)
+            throw new NotFoundException("Review not found.");
 
-        _repository.Update(entity);
+        _reviewRepository.Delete(review);
 
-        await _repository.SaveChangesAsync();
+        await _reviewRepository.SaveChangesAsync();
+
+        return new ApiResponse(200, null, "Review deleted successfully.");
     }
 }

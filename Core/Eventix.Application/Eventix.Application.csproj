@@ -1,14 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Services\External\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="Services\External\" />
+		<Folder Include="Services\Internal\Implementations\Generic\" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="AutoMapper" Version="12.0.1" />
@@ -19,13 +20,12 @@
 		<PackageReference Include="MediatR" Version="12.4.1" />
 	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Eventix.Domain\Eventix.Domain.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Eventix.Domain\Eventix.Domain.csproj" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
-	<ItemGroup>
-	  <None Include="GlobalUsings.Application.cs" />
-	</ItemGroup>
+
 </Project>

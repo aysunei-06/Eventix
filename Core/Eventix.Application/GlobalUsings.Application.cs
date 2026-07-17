@@ -20,7 +20,6 @@ global using Eventix.Application.Dtos.Review.Request;
 global using Eventix.Application.Dtos.Review.Response;
 global using Eventix.Application.Dtos.Seat.Request;
 global using Eventix.Application.Dtos.Seat.Response;
-global using Eventix.Application.Dtos.Ticket.Request;
 global using Eventix.Application.Dtos.Ticket.Response;
 global using Eventix.Application.Dtos.TicketType.Request;
 global using Eventix.Application.Dtos.TicketType.Response;
