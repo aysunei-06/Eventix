@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Review.Request;
+using Eventix.Application.Dtos.Review.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IReviewService
 {
-    internal interface IReviewService
-    {
-    }
+    Task<List<GetReviewListDto>> GetAllAsync(Guid eventId);
+
+    Task<GetReviewDetailDto> GetByIdAsync(Guid id);
+
+    Task CreateAsync(CreateReviewDto dto);
+
+    Task UpdateAsync(UpdateReviewDto dto);
+
+    Task DeleteAsync(Guid id);
 }

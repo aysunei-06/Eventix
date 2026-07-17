@@ -1,12 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Event.Request;
+using Eventix.Application.Dtos.Event.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IEventService
 {
-    internal interface IEventService
-    {
-    }
+    Task<List<GetEventListDto>> GetAllAsync();
+
+    Task<GetEventDetailDto> GetByIdAsync(Guid id);
+
+    Task CreateAsync(CreateEventDto dto);
+
+    Task UpdateAsync(UpdateEventDto dto);
+
+    Task DeleteAsync(Guid id);
+
+    Task<List<GetEventListDto>> SearchAsync(string keyword);
+
+    Task<List<GetEventListDto>> GetByCategoryAsync(Guid categoryId);
+
+    Task<List<GetEventListDto>> GetUpcomingEventsAsync();
 }

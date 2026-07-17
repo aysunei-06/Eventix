@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Hall.Request;
+using Eventix.Application.Dtos.Hall.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IHallService
 {
-    internal interface IHallService
-    {
-    }
+    Task<List<GetHallListDto>> GetAllAsync();
+
+    Task<GetHallListDto> GetByIdAsync(Guid id);
+
+    Task CreateAsync(CreateHallDto dto);
+
+    Task UpdateAsync(UpdateHallDto dto);
+
+    Task DeleteAsync(Guid id);
 }

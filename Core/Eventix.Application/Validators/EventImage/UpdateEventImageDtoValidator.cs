@@ -1,12 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.EventImage.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.EventImage
+namespace Eventix.Application.Validators.EventImage;
+
+public class UpdateEventImageValidator : AbstractValidator<UpdateEventImageDto>
 {
-    internal class UpdateEventImageValidator
+    public UpdateEventImageValidator()
     {
+        RuleFor(x => x.Id)
+            .NotEmpty();
+
+        RuleFor(x => x.EventId)
+            .NotEmpty();
+
+        RuleFor(x => x.ImageUrl)
+            .NotEmpty();
     }
 }

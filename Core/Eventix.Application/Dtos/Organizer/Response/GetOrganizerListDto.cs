@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Organizer.Response;
 
-namespace Eventix.Application.Dtos.Organizer.Response
-{
-    internal class GetOrganizerListDto
-    {
-    }
-}
+public record GetOrganizerListDto
+(
+    Guid Id,
+    string CompanyName,
+    string? LogoUrl,
+    bool IsVerified
+);

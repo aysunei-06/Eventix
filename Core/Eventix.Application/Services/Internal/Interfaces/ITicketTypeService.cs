@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.TicketType.Request;
+using Eventix.Application.Dtos.TicketType.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface ITicketTypeService
 {
-    internal interface ITicketTypeService
-    {
-    }
+    Task<List<GetTicketTypeListDto>> GetAllAsync();
+
+    Task<GetTicketTypeDetailDto> GetByIdAsync(Guid id);
+
+    Task CreateAsync(CreateTicketTypeDto dto);
+
+    Task UpdateAsync(UpdateTicketTypeDto dto);
+
+    Task DeleteAsync(Guid id);
 }

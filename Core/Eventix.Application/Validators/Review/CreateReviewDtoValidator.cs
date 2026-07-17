@@ -1,12 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Review.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Review
+namespace Eventix.Application.Validators.Review;
+
+public class CreateReviewValidator : AbstractValidator<CreateReviewDto>
 {
-    internal class CreateReviewDtoValidator
+    public CreateReviewValidator()
     {
+        RuleFor(x => x.Rating)
+            .InclusiveBetween(1, 5);
+
+        RuleFor(x => x.Comment)
+            .NotEmpty()
+            .MaximumLength(500);
+
+        RuleFor(x => x.EventId)
+            .NotEmpty();
     }
 }

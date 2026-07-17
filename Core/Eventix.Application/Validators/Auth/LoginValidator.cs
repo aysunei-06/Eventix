@@ -1,12 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Auth.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Auth
+namespace Eventix.Application.Validators.Auth;
+
+public class LoginValidator : AbstractValidator<LoginDto>
 {
-    internal class LoginValidator
+    public LoginValidator()
     {
+        RuleFor(x => x.EmailOrUserName)
+            .NotEmpty();
+
+        RuleFor(x => x.Password)
+            .NotEmpty();
     }
 }

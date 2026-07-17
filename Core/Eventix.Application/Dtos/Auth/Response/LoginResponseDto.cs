@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Auth.Response;
 
-namespace Eventix.Application.Dtos.Auth.Response
-{
-    internal class LoginResponseDto
-    {
-    }
-}
+public record LoginResponseDto
+(
+    string AccessToken,
+    string RefreshToken,
+    DateTime ExpireDate
+);

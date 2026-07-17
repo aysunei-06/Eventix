@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Seat.Request;
 
-namespace Eventix.Application.Dtos.Seat.Request
-{
-    internal class UpdateSeatDto
-    {
-    }
-}
+public record UpdateSeatDto
+(
+    Guid Id,
+    string Row,
+    int Number,
+    bool IsAvailable,
+    Guid HallId
+);

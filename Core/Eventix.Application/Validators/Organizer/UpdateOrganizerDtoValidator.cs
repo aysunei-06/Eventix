@@ -1,12 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Organizer.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Organizer
+namespace Eventix.Application.Validators.Organizer;
+
+public class UpdateOrganizerValidator : AbstractValidator<UpdateOrganizerDto>
 {
-    internal class UpdateOrganizerDtoValidator
+    public UpdateOrganizerValidator()
     {
+        RuleFor(x => x.Id)
+            .NotEmpty();
+
+        RuleFor(x => x.CompanyName)
+            .NotEmpty()
+            .MaximumLength(100);
+
+        RuleFor(x => x.Description)
+            .NotEmpty()
+            .MaximumLength(500);
     }
 }

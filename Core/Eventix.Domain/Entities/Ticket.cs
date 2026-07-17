@@ -16,11 +16,11 @@ namespace Eventix.Domain.Entities
 
         public TicketStatus Status { get; set; }
 
-        public int TicketTypeId { get; set; }
+        public Guid TicketTypeId { get; set; }
 
         public TicketType TicketType { get; set; } = null!;
 
-        public int SeatId { get; set; }
+        public Guid SeatId { get; set; }
 
         public Seat Seat { get; set; } = null!;
     }

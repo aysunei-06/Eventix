@@ -1,12 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Seat.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Seat
+namespace Eventix.Application.Validators.Seat;
+
+public class UpdateSeatValidator : AbstractValidator<UpdateSeatDto>
 {
-    internal class UpdateSeatValidatorDto
+    public UpdateSeatValidator()
     {
+        RuleFor(x => x.Id)
+            .NotEmpty();
+
+        RuleFor(x => x.Row)
+            .NotEmpty()
+            .MaximumLength(10);
+
+        RuleFor(x => x.Number)
+            .GreaterThan(0);
+
+        RuleFor(x => x.HallId)
+            .NotEmpty();
     }
 }

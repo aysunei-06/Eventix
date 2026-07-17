@@ -1,12 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Order.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Order
+namespace Eventix.Application.Validators.Order;
+
+public class CreateOrderDtoValidator : AbstractValidator<CreateOrderDto>
 {
-    internal class CreateOrderDtoValidator
+    public CreateOrderDtoValidator()
     {
+        RuleFor(x => x.OrderItems)
+            .NotEmpty()
+            .WithMessage("Order must contain at least one item.");
+
+        RuleForEach(x => x.OrderItems)
+            .NotNull();
     }
 }

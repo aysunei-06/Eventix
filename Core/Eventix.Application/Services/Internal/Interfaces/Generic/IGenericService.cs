@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Eventix.Application.Services.Internal.Implementations.Generic
+﻿public interface IGenericService<TCreateDto, TUpdateDto, TListDto, TDetailDto>
 {
-    internal interface IGenericService
-    {
-    }
+    Task<List<TListDto>> GetAllAsync();
+
+    Task<TDetailDto> GetByIdAsync(Guid id);
+
+    Task CreateAsync(TCreateDto dto);
+
+    Task UpdateAsync(TUpdateDto dto);
+
+    Task DeleteAsync(Guid id);
 }

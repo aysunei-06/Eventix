@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Seat.Response;
 
-namespace Eventix.Application.Dtos.Seat.Response
-{
-    internal class GetSeatList
-    {
-    }
-}
+public record GetSeatListDto
+(
+    Guid Id,
+    string Row,
+    int Number,
+    bool IsAvailable
+);

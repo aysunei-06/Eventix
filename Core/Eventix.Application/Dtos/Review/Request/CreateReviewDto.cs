@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Review.Request;
 
-namespace Eventix.Application.Dtos.Review.Request
-{
-    internal class CreateReviewDto
-    {
-    }
-}
+public record CreateReviewDto
+(
+    int Rating,
+    string Comment,
+    Guid EventId
+);

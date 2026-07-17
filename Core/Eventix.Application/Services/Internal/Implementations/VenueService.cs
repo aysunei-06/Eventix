@@ -1,12 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AutoMapper;
+using Eventix.Application.Dtos.Venue.Request;
+using Eventix.Application.Dtos.Venue.Response;
+using Eventix.Application.Services.Internal.Implementations;
+using Eventix.Domain.Entities;
+using Eventix.Domain.Interfaces.Repositories;
 
-namespace Eventix.Application.Services.Internal.Implementations
+public class VenueService
+    : GenericService<
+        Venue,
+        CreateVenueDto,
+        UpdateVenueDto,
+        GetVenueListDto,
+        GetVenueDetailDto>,
+      IVenueService
 {
-    internal class VenueService
+    public VenueService(
+        IVenueRepository repository,
+        IMapper mapper)
+        : base(repository, mapper)
     {
     }
 }

@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+namespace Eventix.Application.Services.Internal.Implementations
 {
-    internal interface INotficationService
+    internal class ReviewService
     {
     }
 }

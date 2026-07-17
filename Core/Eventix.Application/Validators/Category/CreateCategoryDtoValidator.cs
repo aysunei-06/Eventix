@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Category.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Category
+namespace Eventix.Application.Validators.Category;
+
+public class CreateCategoryValidator : AbstractValidator<CreateCategoryDto>
 {
-    internal class CreateCategoryDtoValidator
+    public CreateCategoryValidator()
     {
+        RuleFor(x => x.Name)
+            .NotEmpty()
+            .MaximumLength(100);
     }
 }

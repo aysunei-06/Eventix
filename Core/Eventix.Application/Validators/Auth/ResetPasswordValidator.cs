@@ -1,12 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Auth.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Auth
+namespace Eventix.Application.Validators.Auth;
+
+public class ResetPasswordValidator : AbstractValidator<ResetPasswordDto>
 {
-    internal class ResetPasswordValidator
+    public ResetPasswordValidator()
     {
+        RuleFor(x => x.Email)
+            .NotEmpty()
+            .EmailAddress();
+
+        RuleFor(x => x.Token)
+            .NotEmpty();
+
+        RuleFor(x => x.NewPassword)
+            .NotEmpty()
+            .MinimumLength(8);
+
+        RuleFor(x => x.ConfirmPassword)
+            .Equal(x => x.NewPassword)
+            .WithMessage("Passwords do not match.");
     }
 }

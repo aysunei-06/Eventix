@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Event.Response;
 
-namespace Eventix.Application.Dtos.Event.Response
-{
-    internal class GetEventListDto
-    {
-    }
-}
+public record GetEventListDto
+(
+    Guid Id,
+    string Title,
+    string PosterUrl,
+    decimal MinPrice,
+    DateTime StartDate
+);

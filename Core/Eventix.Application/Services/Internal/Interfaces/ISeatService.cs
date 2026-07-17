@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Seat.Request;
+using Eventix.Application.Dtos.Seat.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface ISeatService
 {
-    internal interface ISeatService
-    {
-    }
+    Task<List<GetSeatListDto>> GetAllAsync();
+
+    Task<GetSeatListDto> GetByIdAsync(Guid id);
+
+    Task CreateAsync(CreateSeatDto dto);
+
+    Task UpdateAsync(UpdateSeatDto dto);
+
+    Task DeleteAsync(Guid id);
 }

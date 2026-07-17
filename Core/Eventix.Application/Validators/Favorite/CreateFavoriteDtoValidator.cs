@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Favorite.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Favorite
+namespace Eventix.Application.Validators.Favorite;
+
+public class CreateFavoriteDtoValidator : AbstractValidator<CreateFavoriteDto>
 {
-    internal class CreateFavoriteValidator
+    public CreateFavoriteDtoValidator()
     {
+        RuleFor(x => x.EventId)
+            .NotEmpty()
+            .WithMessage("Event is required.");
     }
 }

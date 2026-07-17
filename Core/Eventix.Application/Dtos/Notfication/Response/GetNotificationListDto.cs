@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Notification.Response;
 
-namespace Eventix.Application.Dtos.Notfication.Response
-{
-    internal class GetNotificationListDto
-    {
-    }
-}
+public record GetNotificationListDto
+(
+    Guid Id,
+    string Title,
+    bool IsRead
+);

@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Venue.Request;
 
-namespace Eventix.Application.Dtos.Venue.Request
-{
-    internal class CreateVenueDto
-    {
-    }
-}
+public record CreateVenueDto
+(
+    string Name,
+    string Address,
+    string City
+);

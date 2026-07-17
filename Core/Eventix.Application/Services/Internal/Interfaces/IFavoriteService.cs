@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Favorite.Request;
+using Eventix.Application.Dtos.Favorite.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IFavoriteService
 {
-    internal interface IFavoriteService
-    {
-    }
+    Task AddAsync(CreateFavoriteDto dto);
+
+    Task RemoveAsync(Guid id);
+
+    Task<List<GetFavoriteListDto>> GetAllAsync();
 }

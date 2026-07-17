@@ -4,9 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Eventix.Application.Services.Internal.Implementations
+namespace Shopify.Application.Responses
 {
-    internal class OrderItemService
-    {
-    }
+    public record ApiResponse(int StatusCode, object? Data, string? Message);
 }

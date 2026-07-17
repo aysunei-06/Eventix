@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Hall.Request;
 
-namespace Eventix.Application.Dtos.Hall.Request
-{
-    internal class CreateHallDto
-    {
-    }
-}
+public record CreateHallDto
+(
+    string Name,
+    int Capacity,
+    Guid VenueId
+);

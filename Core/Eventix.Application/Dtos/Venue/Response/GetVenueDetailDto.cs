@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Venue.Response;
 
-namespace Eventix.Application.Dtos.Venue.Response
-{
-    internal class GetVenueDetailDto
-    {
-    }
-}
+public record GetVenueDetailDto
+(
+    Guid Id,
+    string Name,
+    string Address,
+    string City
+);

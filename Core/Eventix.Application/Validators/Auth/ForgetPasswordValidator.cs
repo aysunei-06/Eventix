@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Auth.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Auth
+namespace Eventix.Application.Validators.Auth;
+
+public class ForgotPasswordValidator : AbstractValidator<ForgotPasswordDto>
 {
-    internal class ForgetPasswordValidator
+    public ForgotPasswordValidator()
     {
+        RuleFor(x => x.Email)
+            .NotEmpty()
+            .EmailAddress();
     }
 }

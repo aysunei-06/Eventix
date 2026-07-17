@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.TicketType.Response;
 
-namespace Eventix.Application.Dtos.TicketType.Response
-{
-    internal class GetTicketTypeDetailDto
-    {
-    }
-}
+public record GetTicketTypeDetailDto
+(
+    Guid Id,
+    string Name,
+    decimal Price,
+    int Quantity,
+    int RemainingQuantity,
+    Guid EventId,
+    string EventTitle
+);

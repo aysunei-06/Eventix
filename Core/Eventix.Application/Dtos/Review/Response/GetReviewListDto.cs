@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Review.Response;
 
-namespace Eventix.Application.Dtos.Review.Response
-{
-    internal class GetReviewListDto
-    {
-    }
-}
+public record GetReviewListDto
+(
+    Guid Id,
+    int Rating,
+    string Comment,
+    string UserName
+);

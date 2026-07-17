@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.EventImage.Request;
 
-namespace Eventix.Application.Dtos.EventImage.Request
-{
-    internal class UpdateEventImageDto
-    {
-    }
-}
+public record UpdateEventImageDto
+(
+    Guid Id,
+    Guid EventId,
+    string ImageUrl,
+    bool IsMain
+);

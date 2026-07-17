@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Organizer.Request;
 
-namespace Eventix.Application.Dtos.Organizer.Request
-{
-    internal class CreateOrganizerDto
-    {
-    }
-}
+public record CreateOrganizerDto
+(
+    string CompanyName,
+    string Description,
+    string? LogoUrl
+);

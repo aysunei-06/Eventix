@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Category.Response;
 
-namespace Eventix.Application.Dtos.Category.Response
-{
-    internal class GetCategoryDetailDto
-    {
-    }
-}
+public record GetCategoryDetailDto
+(
+    Guid Id,
+    string Name,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt
+);

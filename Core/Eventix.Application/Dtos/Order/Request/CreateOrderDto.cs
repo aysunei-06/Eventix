@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.OrderItem.Request;
 
-namespace Eventix.Application.Dtos.Order.Request
-{
-    internal class CreateOrderDto
-    {
-    }
-}
+namespace Eventix.Application.Dtos.Order.Request;
+
+public record CreateOrderDto
+(
+    List<CreateOrderItemDto> OrderItems
+);
+
+
+
+
+
+
+

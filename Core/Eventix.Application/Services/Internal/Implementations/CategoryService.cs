@@ -1,12 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AutoMapper;
+using Eventix.Application.Dtos.Category.Request;
+using Eventix.Application.Dtos.Category.Response;
+using Eventix.Application.Services.Internal.Implementations;
+using Eventix.Domain.Entities;
+using Eventix.Domain.Interfaces.Repositories;
 
-namespace Eventix.Application.Services.Internal.Implementations
+public class CategoryService
+    : GenericService<
+        Category,
+        CreateCategoryDto,
+        UpdateCategoryDto,
+        GetCategoryListDto,
+        GetCategoryDetailDto>,
+      ICategoryService
 {
-    internal class CategoryService
+    public CategoryService(
+        ICategoryRepository repository,
+        IMapper mapper)
+        : base(repository, mapper)
     {
     }
 }

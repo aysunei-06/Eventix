@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Domain.Enums;
 
-namespace Eventix.Application.Dtos.Ticket.Request
-{
-    internal class UpdateTicketDto
-    {
-    }
-}
+namespace Eventix.Application.Dtos.Ticket.Request;
+
+public record UpdateTicketDto
+(
+    Guid Id,
+    TicketStatus Status
+);

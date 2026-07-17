@@ -1,12 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Ticket.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Ticket
+namespace Eventix.Application.Validators.Ticket;
+
+public class UpdateTicketDtoValidator : AbstractValidator<UpdateTicketDto>
 {
-    internal class CreateTicketDtoValidator
+    public UpdateTicketDtoValidator()
     {
+        RuleFor(x => x.Id)
+            .NotEmpty()
+            .WithMessage("Ticket Id is required.");
+
+        RuleFor(x => x.Status)
+            .IsInEnum()
+            .WithMessage("Invalid ticket status.");
     }
 }

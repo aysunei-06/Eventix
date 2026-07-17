@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Auth.Request;
 
-namespace Eventix.Application.Dtos.Auth.Request
-{
-    internal class ResetPasswordDto
-    {
-    }
-}
+public record ResetPasswordDto
+(
+    string Email,
+    string Token,
+    string NewPassword,
+    string ConfirmPassword
+);

@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.EventImage.Request;
+using Eventix.Application.Dtos.EventImage.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IEventImageService
 {
-    internal interface IEventImageService
-    {
-    }
+    Task<List<GetEventImageListDto>> GetAllAsync(Guid eventId);
+
+    Task<GetEventImageDetailDto> GetByIdAsync(Guid id);
+
+    Task CreateAsync(CreateEventImageDto dto);
+
+    Task UpdateAsync(UpdateEventImageDto dto);
+
+    Task DeleteAsync(Guid id);
 }

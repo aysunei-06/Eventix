@@ -1,12 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Auth.Request;
+using Eventix.Application.Dtos.Auth.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IAuthService
 {
-    internal interface IAuthService
-    {
-    }
+    Task<RegisterResponseDto> RegisterAsync(RegisterDto dto);
+
+    Task<LoginResponseDto> LoginAsync(LoginDto dto);
+
+    Task<TokenResponseDto> RefreshTokenAsync(RefreshTokenDto dto);
+
+    Task ForgotPasswordAsync(ForgotPasswordDto dto);
+
+    Task ResetPasswordAsync(ResetPasswordDto dto);
+
+    Task LogoutAsync();
 }

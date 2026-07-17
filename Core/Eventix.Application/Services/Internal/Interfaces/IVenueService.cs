@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Venue.Request;
+using Eventix.Application.Dtos.Venue.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IVenueService
+    : IGenericService<
+        CreateVenueDto,
+        UpdateVenueDto,
+        GetVenueListDto,
+        GetVenueDetailDto>
 {
-    internal interface IVenueService
-    {
-    }
 }

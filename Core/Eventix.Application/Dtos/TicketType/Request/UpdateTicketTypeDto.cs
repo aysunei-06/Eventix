@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.TicketType.Request;
 
-namespace Eventix.Application.Dtos.TicketType.Request
-{
-    internal class UpdateTicketTypeDto
-    {
-    }
-}
+public record UpdateTicketTypeDto
+(
+    Guid Id,
+    string Name,
+    decimal Price,
+    int Quantity
+);

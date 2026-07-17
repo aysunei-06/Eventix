@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Domain.Enums;
 
-namespace Eventix.Application.Dtos.Payment.Response
-{
-    internal class GetPaymentDetail
-    {
-    }
-}
+namespace Eventix.Application.Dtos.Payment.Response;
+
+public record GetPaymentDetailDto
+(
+    Guid Id,
+    decimal Amount,
+    string TransactionId,
+    PaymentStatus Status,
+    Guid OrderId
+);

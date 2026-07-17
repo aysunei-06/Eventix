@@ -1,12 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AutoMapper;
+using Eventix.Application.Dtos.Seat.Request;
+using Eventix.Application.Services.Internal.Implementations;
+using Eventix.Application.Services.Internal.Interfaces;
+using Eventix.Domain.Entities;
+using Eventix.Domain.Interfaces.Repositories;
 
-namespace Eventix.Application.Services.Internal.Implementations
+public class SeatService
+    : GenericService<
+        Seat,
+        CreateSeatDto,
+        UpdateSeatDto,
+        GetSeatListDto,
+        GetSeatDetailDto>,
+      ISeatService
 {
-    internal class SeatService
+    public SeatService(
+        ISeatRepository repository,
+        IMapper mapper)
+        : base(repository, mapper)
     {
     }
 }

@@ -1,12 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Hall.Request;
+using FluentValidation;
 
-namespace Eventix.Application.Validators.Hall
+namespace Eventix.Application.Validators.Hall;
+
+public class CreateHallValidator : AbstractValidator<CreateHallDto>
 {
-    internal class CreateHallDtoValidator
+    public CreateHallValidator()
     {
+        RuleFor(x => x.Name)
+            .NotEmpty()
+            .MaximumLength(100);
+
+        RuleFor(x => x.Capacity)
+            .GreaterThan(0);
+
+        RuleFor(x => x.VenueId)
+            .NotEmpty();
     }
 }

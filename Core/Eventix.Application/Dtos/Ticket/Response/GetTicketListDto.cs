@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Domain.Enums;
 
-namespace Eventix.Application.Dtos.Ticket.Response
-{
-    internal class GetTicketListDto
-    {
-    }
-}
+namespace Eventix.Application.Dtos.Ticket.Response;
+
+public record GetTicketListDto
+(
+    Guid Id,
+    string TicketNumber,
+    TicketStatus Status
+);

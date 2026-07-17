@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Payment.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IPaymentService
 {
-    internal interface IPaymentService
-    {
-    }
+    Task<List<GetPaymentListDto>> GetAllAsync();
+
+    Task<GetPaymentDetailDto> GetByIdAsync(Guid id);
+
+    Task VerifyPaymentAsync(Guid paymentId);
 }

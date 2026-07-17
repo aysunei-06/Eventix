@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Category.Request;
+using Eventix.Application.Dtos.Category.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface ICategoryService
+    : IGenericService<
+        CreateCategoryDto,
+        UpdateCategoryDto,
+        GetCategoryListDto,
+        GetCategoryDetailDto>
 {
-    internal interface ICategoryService
-    {
-    }
 }

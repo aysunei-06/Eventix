@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Dtos.Auth.Request;
 
-namespace Eventix.Application.Dtos.Auth.Request
-{
-    internal class RegisterDto
-    {
-    }
-}
+public record RegisterDto
+(
+    string FirstName,
+    string LastName,
+    string UserName,
+    string Email,
+    string Password,
+    string ConfirmPassword
+);

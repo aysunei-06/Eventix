@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Organizer.Request;
+using Eventix.Application.Dtos.Organizer.Response;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IOrganizerService
+    : IGenericService<
+        CreateOrganizerDto,
+        UpdateOrganizerDto,
+        GetOrganizerListDto,
+        GetOrganizerDetailDto>
 {
-    internal interface IOrganizerService
-    {
-    }
 }
