@@ -37,6 +37,7 @@ namespace Eventix.Persistence
 
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IOrganizerRepository, OrganizerRepository>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
 
             return services;
         }

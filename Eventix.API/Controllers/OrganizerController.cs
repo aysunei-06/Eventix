@@ -15,32 +15,45 @@ public class OrganizerController : ControllerBase
         _service = service;
     }
 
-    [HttpGet]
-    public async Task<IActionResult> GetAll()
-        => Ok(await _service.GetAllAsync());
-
-    [HttpGet("{id:guid}")]
-    public async Task<IActionResult> GetById(Guid id)
-        => Ok(await _service.GetByIdAsync(id));
-
     [HttpPost]
-    public async Task<IActionResult> Create(CreateOrganizerDto dto)
+    public async Task<IActionResult> Create([FromBody] CreateOrganizerDto dto)
     {
-        await _service.CreateAsync(dto);
-        return Ok();
+        var result = await _service.CreateAsync(dto);
+
+        return StatusCode(result.StatusCode, result);
     }
 
-    [HttpPut]
-    public async Task<IActionResult> Update(UpdateOrganizerDto dto)
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateOrganizerDto dto)
     {
-        await _service.UpdateAsync(dto);
-        return Ok();
+        dto = dto with { Id = id };
+
+        var result = await _service.UpdateAsync(dto);
+
+        return StatusCode(result.StatusCode, result);
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(Guid id)
     {
-        await _service.DeleteAsync(id);
-        return Ok();
+        var result = await _service.DeleteAsync(id);
+
+        return StatusCode(result.StatusCode, result);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var result = await _service.GetAllAsync();
+
+        return StatusCode(result.StatusCode, result);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(Guid id)
+    {
+        var result = await _service.GetByIdAsync(id);
+
+        return StatusCode(result.StatusCode, result);
     }
 }

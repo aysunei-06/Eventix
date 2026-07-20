@@ -15,9 +15,9 @@ namespace Eventix.Application
 
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<IOrganizerService, OrganizerService>();
-            //services.AddScoped<IVenueService, VenueService>();
-            //services.AddScoped<IHallService, HallService>();
-            //services.AddScoped<ISeatService, SeatService>();
+            services.AddScoped<IVenueService, VenueService>();
+            services.AddScoped<IHallService, HallService>();
+            services.AddScoped<ISeatService, SeatService>();
 
             //services.AddScoped<IEventService, EventService>();
             //services.AddScoped<IEventImageService, EventImageService>();
@@ -25,7 +25,7 @@ namespace Eventix.Application
             //services.AddScoped<ITicketTypeService, TicketTypeService>();
             //services.AddScoped<ITicketService, TicketService>();
 
-            //services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<IOrderService, OrderService>();
             //services.AddScoped<IPaymentService, PaymentService>();
 
             //services.AddScoped<IFavoriteService, FavoriteService>();
