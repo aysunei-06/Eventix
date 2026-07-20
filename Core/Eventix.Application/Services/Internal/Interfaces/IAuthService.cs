@@ -1,16 +1,8 @@
 ﻿using Eventix.Application.Dtos.Auth.Request;
+using Shopify.Application.Responses;
 
 public interface IAuthService
 {
-    Task<RegisterResponseDto> RegisterAsync(RegisterDto dto);
-
-    Task<LoginResponseDto> LoginAsync(LoginDto dto);
-
-    Task<TokenResponseDto> RefreshTokenAsync(RefreshTokenDto dto);
-
-    Task ForgotPasswordAsync(ForgetPasswordDto dto);
-
-    Task ResetPasswordAsync(ResetPasswordDto dto);
-
-    Task LogoutAsync(RefreshTokenDto dto);
+    Task<ApiResponse> ForgotPassword(ForgetPasswordDto forgetPasswordDto);
+    Task<ApiResponse> VerifyEmaiAsync(string mail, string token);
 }

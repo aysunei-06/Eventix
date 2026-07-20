@@ -1,6 +1,5 @@
 ﻿using Eventix.Application.Services.Internal.Implementations;
 using Eventix.Application.Services.Internal.Interfaces;
-using Eventix.Infrastructure.Services.External;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,7 +20,6 @@ namespace Eventix.Application
             services.AddScoped<IHallService, HallService>();
 
             services.AddScoped<ISeatService, SeatService>();
-            services.AddScoped<IAuthService, AuthService>();
 
             services.AddScoped<IEventService, EventService>();
 
@@ -35,7 +33,6 @@ namespace Eventix.Application
             services.AddScoped<IReviewService, ReviewService>();
 
             services.AddScoped<INotificationService, NotificationService>();
-            services.AddScoped<IJwtService, JwtService>();
 
 
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);
