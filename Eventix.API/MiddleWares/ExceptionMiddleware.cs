@@ -47,12 +47,12 @@ public class ExceptionMiddleware
             await context.Response.WriteAsJsonAsync(
                 new ApiResponse(403, null, ex.Message));
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             context.Response.StatusCode = 500;
 
             await context.Response.WriteAsJsonAsync(
-                new ApiResponse(500, null, "Internal Server Error"));
+                new ApiResponse(500, null, ex.Message));
         }
     }
 }

@@ -4,7 +4,9 @@ using Eventix.Application;
 using Eventix.Application.Settings;
 using Eventix.Persistence;
 using Eventix.Persistence.contexts;
+using Eventix.Persistence.Seed;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
@@ -14,7 +16,7 @@ namespace Eventix.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -70,6 +72,12 @@ namespace Eventix.API
 
 
             app.MapControllers();
+            using (var scope = app.Services.CreateScope())
+            {
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+
+                await RoleSeeder.SeedAsync(roleManager);
+            }
 
             app.Run();
         }

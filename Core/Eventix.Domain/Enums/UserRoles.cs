@@ -1,6 +1,6 @@
-﻿public static class UserRoles
+﻿public enum UserRoles
 {
-    public const string Admin = "Admin";
-    public const string User = "User";
-    public const string Organizer = "Organizer";
+    User,
+    Admin,
+    SuperAdmin
 }
