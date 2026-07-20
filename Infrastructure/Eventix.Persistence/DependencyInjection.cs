@@ -8,6 +8,7 @@ using Eventix.Persistence.Repositories;
 using Eventix.Persistence.contexts;
 using Eventix.Persistence.Implementations.Repositories;
 using Eventix.Domain.Interfaces;
+using Eventix.Application.Services.Internal.Interfaces;
 
 namespace Eventix.Persistence
 {
@@ -57,6 +58,7 @@ namespace Eventix.Persistence
             services.AddScoped<IEventRepository, EventRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
+            
             return services;
         }
     }

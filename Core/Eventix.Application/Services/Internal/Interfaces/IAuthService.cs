@@ -5,4 +5,5 @@ public interface IAuthService
 {
     Task<ApiResponse> ForgotPassword(ForgetPasswordDto forgetPasswordDto);
     Task<ApiResponse> VerifyEmaiAsync(string mail, string token);
+
 }

@@ -33,6 +33,9 @@ namespace Eventix.Application
             services.AddScoped<IReviewService, ReviewService>();
 
             services.AddScoped<INotificationService, NotificationService>();
+            services.AddScoped<IIdentityService, IdentityService>();
+            services.AddScoped<IMailService, MailService>();
+            services.AddScoped<IAuthService, AuthService>();
 
 
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);
