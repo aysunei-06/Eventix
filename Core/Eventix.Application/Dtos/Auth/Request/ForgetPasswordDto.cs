@@ -1,6 +1,6 @@
 ﻿namespace Eventix.Application.Dtos.Auth.Request;
 
-public record ForgotPasswordDto
+public record ForgetPasswordDto
 (
     string Email
 );

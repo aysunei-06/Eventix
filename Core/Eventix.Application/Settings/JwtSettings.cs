@@ -1,17 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Eventix.Application.Settings;
 
-namespace Eventix.Application.Settings
+public sealed class JwtSettings
 {
-    public sealed class JwtSettings
-    {
-        public string SecurityKey { get; init; } = string.Empty;
-        public string Issuer { get; init; } = string.Empty;
-        public string Audience { get; init; } = string.Empty;
-        public int AccessTokenExpiration { get; init; } = 15;
-        public double AccessTokenExpiresMinutes { get; set; }
-    }
+    public string SecurityKey { get; init; } = string.Empty;
+    public string Issuer { get; init; } = string.Empty;
+    public string Audience { get; init; } = string.Empty;
+
+    public int AccessTokenExpirationMinutes { get; init; } = 15;
 }

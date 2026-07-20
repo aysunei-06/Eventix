@@ -1,6 +1,7 @@
 
 using Eventix.API.Middlewares;
 using Eventix.Application;
+using Eventix.Application.Settings;
 using Eventix.Persistence;
 using Eventix.Persistence.contexts;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -28,6 +29,28 @@ namespace Eventix.API
             builder.Services.AddApplication();
 
             builder.Services.AddPersistence(builder.Configuration);
+
+                builder.Services.Configure<JwtSettings>(
+                    builder.Configuration.GetSection("JwtSettings"));
+                            builder.Services
+                    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                    .AddJwtBearer(options =>
+                    {
+                        options.TokenValidationParameters = new TokenValidationParameters
+                        {
+                            ValidateIssuer = true,
+                            ValidateAudience = true,
+                            ValidateLifetime = true,
+                            ValidateIssuerSigningKey = true,
+
+                            ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
+                            ValidAudience = builder.Configuration["JwtSettings:Audience"],
+
+                            IssuerSigningKey = new SymmetricSecurityKey(
+                                Encoding.UTF8.GetBytes(
+                                    builder.Configuration["JwtSettings:SecurityKey"]!))
+                        };
+                    });
 
             var app = builder.Build();
 

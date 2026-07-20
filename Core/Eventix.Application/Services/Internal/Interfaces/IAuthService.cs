@@ -1,5 +1,4 @@
 ﻿using Eventix.Application.Dtos.Auth.Request;
-using Eventix.Application.Dtos.Auth.Response;
 
 public interface IAuthService
 {
@@ -9,9 +8,9 @@ public interface IAuthService
 
     Task<TokenResponseDto> RefreshTokenAsync(RefreshTokenDto dto);
 
-    Task ForgotPasswordAsync(ForgotPasswordDto dto);
+    Task ForgotPasswordAsync(ForgetPasswordDto dto);
 
     Task ResetPasswordAsync(ResetPasswordDto dto);
 
-    Task LogoutAsync();
+    Task LogoutAsync(RefreshTokenDto dto);
 }

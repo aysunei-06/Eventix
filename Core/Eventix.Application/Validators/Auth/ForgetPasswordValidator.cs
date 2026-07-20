@@ -3,7 +3,7 @@ using FluentValidation;
 
 namespace Eventix.Application.Validators.Auth;
 
-public class ForgotPasswordValidator : AbstractValidator<ForgotPasswordDto>
+public class ForgotPasswordValidator : AbstractValidator<ForgetPasswordDto>
 {
     public ForgotPasswordValidator()
     {

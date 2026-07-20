@@ -8,7 +8,6 @@
 
 	<ItemGroup>
 		<Folder Include="Services\External\" />
-		<Folder Include="Services\Internal\Implementations\Generic\" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -18,6 +17,7 @@
 		<PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
 		<PackageReference Include="MediatR" Version="12.4.1" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.19.2" />
 	</ItemGroup>
 
 	<ItemGroup>

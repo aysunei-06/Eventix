@@ -1,8 +1,8 @@
-﻿namespace Eventix.Application.Dtos.Auth.Response;
-
-public record LoginResponseDto
+﻿public record LoginResponseDto
 (
     string AccessToken,
     string RefreshToken,
-    DateTime ExpireDate
+    DateTime ExpireDate,
+    string UserName,
+    string Email
 );

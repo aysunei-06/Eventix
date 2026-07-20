@@ -7,6 +7,7 @@ using Eventix.Domain.Interfaces.Repositories;
 using Eventix.Persistence.Repositories;
 using Eventix.Persistence.contexts;
 using Eventix.Persistence.Implementations.Repositories;
+using Eventix.Domain.Interfaces;
 
 namespace Eventix.Persistence
 {
@@ -37,7 +38,24 @@ namespace Eventix.Persistence
 
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IOrganizerRepository, OrganizerRepository>();
+
             services.AddScoped<IOrderRepository, OrderRepository>();
+            services.AddScoped<IFavoriteRepository, FavoriteRepository>();
+
+            services.AddScoped<ISeatRepository, SeatRepository>();
+            services.AddScoped<ITicketRepository, TicketRepository>();
+
+            services.AddScoped<IVenueRepository, VenueRepository>();
+            services.AddScoped<INotificationRepository, NotificationRepository>();
+
+            services.AddScoped<IPaymentRepository, PaymentRepository>();
+            services.AddScoped<IReviewRepository, ReviewRepository>();
+
+            services.AddScoped<IHallRepository, HallRepository>();
+            services.AddScoped<ITicketTypeRepository, TicketTypeRepository>();
+
+            services.AddScoped<IEventRepository, EventRepository>();
+            services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
             return services;
         }

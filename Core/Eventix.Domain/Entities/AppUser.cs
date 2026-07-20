@@ -8,7 +8,7 @@ public class AppUser : IdentityUser
 
     public string LastName { get; set; } = null!;
 
-    public string? ProfileImageUrl { get; set; }
+    public string? AvatarPath { get; set; }
 
     public ICollection<RefreshToken> RefreshTokens { get; set; }
         = new List<RefreshToken>();

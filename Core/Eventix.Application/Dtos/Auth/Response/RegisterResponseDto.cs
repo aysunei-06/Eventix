@@ -1,8 +1,6 @@
-﻿namespace Eventix.Application.Dtos.Auth.Response;
-
-public record RegisterResponseDto
+﻿public record RegisterResponseDto
 (
-    string Id,
-    string UserName,
-    string Email
+    string FullName,
+    string Email,
+    TokenResponseDto Token
 );

@@ -1,5 +1,4 @@
-﻿using Eventix.Application.Dtos.Ticket.Request;
-using Eventix.Application.Services.Internal.Interfaces;
+﻿using Eventix.Application.Services.Internal.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Eventix.API.Controllers;

@@ -1,6 +1,4 @@
-﻿namespace Eventix.Application.Dtos.Auth.Response;
-
-public record TokenResponseDto
+﻿public record TokenResponseDto
 (
     string AccessToken,
     string RefreshToken,
