@@ -1,0 +1,114 @@
+.page {
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+  width: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-transform: none;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.logoMark {
+  color: var(--gold);
+  font-size: 0.7rem;
+  transform: translateY(-2px);
+}
+
+.logoAccent {
+  color: var(--violet);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-7) var(--space-6) var(--space-6);
+}
+
+.perforation {
+  position: absolute;
+  top: 0;
+  left: var(--space-6);
+  right: var(--space-6);
+  height: 0;
+  border-top: 2px dashed var(--border);
+}
+
+.notch {
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  background: var(--bg);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.notch[data-side='left'] {
+  left: -9px;
+}
+
+.notch[data-side='right'] {
+  right: -9px;
+}
+
+.title {
+  font-size: var(--fs-display-md);
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: var(--space-2);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  margin-bottom: var(--space-6);
+}
+
+.backLink {
+  margin-top: var(--space-6);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.backLink:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-6) var(--space-4) var(--space-5);
+  }
+}

@@ -1,0 +1,90 @@
+/* =========================================================
+   DESIGN TOKENS — "Stagehold" ticketing platform
+   Concept: a night-market of stages. Deep charcoal-violet dark
+   theme lit by marquee gold + spotlight violet. Event cards are
+   shaped like real ticket stubs (perforated tear line) — the
+   signature element carried through the whole product.
+   ========================================================= */
+
+:root {
+  /* ---- Color: surfaces ---- */
+  --bg: #100e18;
+  --bg-elevated: #17131f;
+  --bg-header: rgba(16, 14, 24, 0.85);
+  --card: #1c1727;
+  --card-hover: #221c33;
+  --border: #2e2740;
+  --border-soft: #241f33;
+
+  /* ---- Color: text ---- */
+  --text-primary: #f6f3fa;
+  --text-secondary: #b7b0c9;
+  --text-muted: #7d7692;
+  --text-on-accent: #14101f;
+
+  /* ---- Color: accents ---- */
+  --gold: #ffb020;          /* marquee light — CTAs, prices */
+  --gold-hover: #ffc453;
+  --violet: #8b5cf6;        /* spotlight — categories, links */
+  --violet-soft: #6d43d1;
+  --rose: #ff4d6d;          /* live / sold-out / urgency */
+  --success: #34d399;
+
+  /* ---- Gradients ---- */
+  --gradient-hero: radial-gradient(120% 140% at 15% 0%, rgba(139, 92, 246, 0.35) 0%, rgba(16, 14, 24, 0) 55%),
+                   radial-gradient(90% 120% at 100% 0%, rgba(255, 176, 32, 0.22) 0%, rgba(16, 14, 24, 0) 50%);
+  --gradient-marquee: linear-gradient(90deg, var(--gold) 0%, #ff8a3d 50%, var(--rose) 100%);
+
+  /* ---- Type families ---- */
+  --font-display: 'Anton', 'Archivo Black', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, monospace;
+
+  /* ---- Type scale ---- */
+  --fs-display-xl: clamp(2.75rem, 6vw, 5rem);
+  --fs-display-lg: clamp(2rem, 4vw, 3.25rem);
+  --fs-display-md: clamp(1.5rem, 2.5vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Shadow ---- */
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 16px 40px rgba(139, 92, 246, 0.18);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 280ms;
+
+  /* ---- Layout ---- */
+  --container-max: 1320px;
+  --header-h: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

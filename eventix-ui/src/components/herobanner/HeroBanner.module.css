@@ -1,0 +1,143 @@
+.hero {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bgImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+
+.bgImageActive {
+  opacity: 1;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 14, 24, 0.35) 0%, rgba(16, 14, 24, 0.55) 55%, var(--bg) 100%),
+    var(--gradient-hero);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-8);
+  max-width: 680px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.title {
+  font-size: var(--fs-display-xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+  margin-bottom: var(--space-6);
+}
+
+.ctaRow {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  background: var(--gradient-marquee);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255, 176, 32, 0.35);
+}
+
+.ctaGhost {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.ctaGhost:hover {
+  border-color: var(--violet);
+}
+
+.dots {
+  position: absolute;
+  z-index: 1;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.dot {
+  width: 28px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.dotActive {
+  background: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 460px;
+  }
+  .dots {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}

@@ -1,7 +1,12 @@
-import AppRouter from "./routes/AppRouter";
+import Layout from './components/layout/Layout';
+import Home from './pages/Home/Home';
+// When routing is added (react-router-dom), replace this with <Routes>
+// and mount Home at "/", EventDetails at "/event/:id", Cart at "/cart", etc.
 
-function App() {
-  return <AppRouter />;
+export default function App() {
+  return (
+    <Layout>
+      <Home />
+    </Layout>
+  );
 }
-
-export default App;
