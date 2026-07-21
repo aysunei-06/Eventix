@@ -5,24 +5,25 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace Shopify.Application.Responses
+namespace Shopify.Application.Responses;
+
+public class ApiResponse
 {
-    public class ApiResponse()
+    public string Message { get; set; }
+    public object Data { get; set; }
+
+    [JsonIgnore]
+    public int StatusCode { get; set; }
+
+
+    // Parameterless constructor (required for deserialization)
+    public ApiResponse() { }
+
+    // Custom constructor to handle 1, 2, or 3 arguments cleanly
+    public ApiResponse(int statusCode, object? data = null, string? message = null)
     {
-        public string Message { get; set; }
-        public object Data { get; set; }
-        [JsonIgnore]
-        public int StatusCode { get; set; }
-        public PaginationResponse? Pagination { get; set; }
-
-    }
-    public class PaginationResponse
-    {
-        public int CurrentPage { get; set; }
-        public int TotalCount { get; set; }
-        public int TotalPages { get; set; }
-        public int PageSize { get; set; }
-
-
+        StatusCode = statusCode;
+        Data = data;
+        Message = message;
     }
 }

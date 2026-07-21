@@ -10,8 +10,10 @@ public class AppUser : IdentityUser<Guid>
 
     public string? AvatarPath { get; set; }
 
-    public ICollection<RefreshToken> RefreshTokens { get; set; }
-        = new List<RefreshToken>();
+    public string? RefreshToken { get; set; }
+    public bool IsDeleted { get; set; }
+
+    public DateTime? RefreshTokenExpiry { get; set; }
 
     public ICollection<Favorite> Favorites { get; set; }
         = new List<Favorite>();

@@ -20,6 +20,7 @@ namespace Eventix.Application
             services.AddScoped<IHallService, HallService>();
 
             services.AddScoped<ISeatService, SeatService>();
+            services.AddScoped<ITokenService, TokenService>();
 
             services.AddScoped<IEventService, EventService>();
 
@@ -34,6 +35,7 @@ namespace Eventix.Application
 
             services.AddScoped<INotificationService, NotificationService>();
             services.AddScoped<IIdentityService, IdentityService>();
+
             services.AddScoped<IMailService, MailService>();
             services.AddScoped<IAuthService, AuthService>();
 

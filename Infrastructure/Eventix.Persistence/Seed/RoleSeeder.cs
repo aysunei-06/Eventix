@@ -5,7 +5,7 @@ namespace Eventix.Persistence.Seed;
 
 public static class RoleSeeder
 {
-    public static async Task SeedAsync(RoleManager<IdentityRole> roleManager)
+    public static async Task SeedAsync(RoleManager<IdentityRole<Guid>> roleManager)
     {
         var roles = Enum.GetNames(typeof(UserRoles));
 
@@ -13,7 +13,7 @@ public static class RoleSeeder
         {
             if (!await roleManager.RoleExistsAsync(role))
             {
-                await roleManager.CreateAsync(new IdentityRole(role));
+                await roleManager.CreateAsync(new IdentityRole<Guid>(role));
             }
         }
     }

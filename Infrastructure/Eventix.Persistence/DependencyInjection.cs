@@ -21,7 +21,7 @@ namespace Eventix.Persistence
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
             });
 
-            services.AddIdentity<AppUser, IdentityRole>(options =>
+            services.AddIdentity<AppUser, IdentityRole<Guid>>(options =>
             {
                 options.Password.RequireDigit = true;
                 options.Password.RequiredLength = 6;
@@ -32,8 +32,10 @@ namespace Eventix.Persistence
                 options.Lockout.AllowedForNewUsers = true;
                 options.Lockout.MaxFailedAccessAttempts = 3;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(1);
-
-            }).AddEntityFrameworkStores<AppDBContext>().AddDefaultTokenProviders();
+            })
+            .AddRoles<IdentityRole<Guid>>() // 👈 ADD THIS LINE HERE!
+            .AddEntityFrameworkStores<AppDBContext>()
+            .AddDefaultTokenProviders();
 
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
@@ -58,7 +60,6 @@ namespace Eventix.Persistence
             services.AddScoped<IEventRepository, EventRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
-            
             return services;
         }
     }

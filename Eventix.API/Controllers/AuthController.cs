@@ -1,33 +1,39 @@
 ﻿using Eventix.Application.Dtos.Auth.Request;
 using Eventix.Application.Services.Internal.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Shopify.Application.Responses;
 
 namespace Eventix.API.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
-public class AuthController : ControllerBase
+[Route("api/[controller]/[action]")]
+public class AuthController(IAuthService authService) : ControllerBase
 {
-    private readonly IAuthService _authService;
-
-    public AuthController(IAuthService authService)
+    [HttpPost]
+    public async Task<IActionResult> ForgotPassword([FromBody] ForgetPasswordDto dto)
     {
-        _authService = authService;
+        ApiResponse result = await authService.ForgotPassword(dto);
+        return StatusCode(result.StatusCode, result);
     }
 
-    [HttpPost("register")]
-    public async Task<IActionResult> Register([FromForm] RegisterDto dto)
+    [HttpGet]
+    public async Task<IActionResult> ResetPassword([FromQuery] string token, [FromQuery] string email)
     {
-        var result = await _authService.RegisterAsync(dto);
-
-        return Ok(result);
+        ApiResponse result = await authService.ResetPasswordGetAsync(mail: email, token: token);
+        return StatusCode(result.StatusCode, result);
     }
 
-    [HttpPost("login")]
-    public async Task<IActionResult> Login([FromForm] LoginDto dto)
+    [HttpPost]
+    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
     {
-        var result = await _authService.LoginAsync(dto);
+        ApiResponse result = await authService.ResetPasswordPostAsync(dto);
+        return StatusCode(result.StatusCode, result);
+    }
 
-        return Ok(result);
+    [HttpGet]
+    public async Task<IActionResult> VerifyEmail([FromQuery] string token, [FromQuery] string email)
+    {
+        ApiResponse result = await authService.VerifyEmaiAsync(email, token);
+        return StatusCode(result.StatusCode, result);
     }
 }

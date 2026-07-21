@@ -54,16 +54,26 @@ public class EventService : IEventService
         await _eventRepository.AddAsync(entity);
         await _eventRepository.SaveChangesAsync();
 
-        return new ApiResponse(201, entity, "Event created successfully.");
+        var createdDto = _mapper.Map<GetEventDetailDto>(entity);
+
+        return new ApiResponse
+        {
+            StatusCode = 201,
+            Data = createdDto,
+            Message = "Event created successfully."
+        };
     }
 
     public async Task<ApiResponse> GetAllAsync()
     {
         var events = await _eventRepository.GetAllAsync();
-
         var data = _mapper.Map<List<GetEventListDto>>(events);
 
-        return new ApiResponse(200, data, null);
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Data = data
+        };
     }
 
     public async Task<ApiResponse> GetByIdAsync(Guid id)
@@ -75,7 +85,11 @@ public class EventService : IEventService
 
         var data = _mapper.Map<GetEventDetailDto>(entity);
 
-        return new ApiResponse(200, data, null);
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Data = data
+        };
     }
 
     public async Task<ApiResponse> UpdateAsync(UpdateEventDto dto)
@@ -100,10 +114,13 @@ public class EventService : IEventService
         _mapper.Map(dto, entity);
 
         _eventRepository.Update(entity);
-
         await _eventRepository.SaveChangesAsync();
 
-        return new ApiResponse(200, null, "Event updated successfully.");
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Message = "Event updated successfully."
+        };
     }
 
     public async Task<ApiResponse> DeleteAsync(Guid id)
@@ -114,37 +131,52 @@ public class EventService : IEventService
             throw new NotFoundException("Event not found.");
 
         _eventRepository.Delete(entity);
-
         await _eventRepository.SaveChangesAsync();
 
-        return new ApiResponse(200, null, "Event deleted successfully.");
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Message = "Event deleted successfully."
+        };
     }
 
     public async Task<ApiResponse> SearchAsync(string keyword)
     {
+        string term = keyword?.Trim().ToLower() ?? string.Empty;
+
         var events = await _eventRepository.GetAllAsync(x =>
-            x.Title.ToLower().Contains(keyword.ToLower()));
+            x.Title.ToLower().Contains(term));
 
         var data = _mapper.Map<List<GetEventListDto>>(events);
 
-        return new ApiResponse(200, data, null);
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Data = data
+        };
     }
 
     public async Task<ApiResponse> GetByCategoryAsync(Guid categoryId)
     {
         var events = await _eventRepository.GetAllAsync(x => x.CategoryId == categoryId);
-
         var data = _mapper.Map<List<GetEventListDto>>(events);
 
-        return new ApiResponse(200, data, null);
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Data = data
+        };
     }
 
     public async Task<ApiResponse> GetUpcomingEventsAsync()
     {
         var events = await _eventRepository.GetAllAsync(x => x.StartDate >= DateTime.UtcNow);
-
         var data = _mapper.Map<List<GetEventListDto>>(events);
 
-        return new ApiResponse(200, data, null);
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Data = data
+        };
     }
 }

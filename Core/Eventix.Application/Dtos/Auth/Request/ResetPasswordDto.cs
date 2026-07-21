@@ -1,9 +1,9 @@
 ﻿namespace Eventix.Application.Dtos.Auth.Request;
 
-public record ResetPasswordDto
-(
-    string Email,
-    string Token,
-    string NewPassword,
-    string ConfirmPassword
-);
+public class ResetPasswordDto
+{
+    public string Email { get; set; }
+    public string Token { get; set; }
+    public string Password { get; set; }
+    public string ConfirmPassword { get; set; }
+}

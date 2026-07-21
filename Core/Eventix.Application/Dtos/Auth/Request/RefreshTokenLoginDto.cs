@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace Eventix.Application.Dtos.Auth.Request
 {
-    internal class RefreshTokenLoginDto
+    public class RefreshTokenLoginDto
     {
+        public string RefreshToken { get; set; }
     }
 }

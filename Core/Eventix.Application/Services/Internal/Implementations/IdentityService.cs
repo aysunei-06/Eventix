@@ -18,21 +18,108 @@ namespace Eventix.Application.Services.Internal.Implementations
         IMailService mailService,
       IAuthService authService,
       RoleManager<IdentityRole<Guid>> roleManager,
+      ITokenService tokenService,
       IHttpContextAccessor httpContextAccessor) : IIdentityService
     {
-        public Task<ApiResponse> GetUserAsync()
+        public async Task<ApiResponse> GetUserAsync()
         {
-            throw new NotImplementedException();
+            var user = await userManager.GetUserAsync(httpContextAccessor.HttpContext?.User);
+
+            if (user == null)
+            {
+                return new ApiResponse()
+                {
+                    StatusCode = 400,
+                    Message = "User not found"
+                };
+            }
+
+            UserDto dto = new UserDto()
+            {
+                Email = user.Email,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Id = user.Id.ToString(),
+                UserName = user.UserName
+            };
+
+
+            return new ApiResponse()
+            {
+                StatusCode = 200,
+                Data = dto
+            };
         }
 
-        public Task<ApiResponse> LoginAsync(LoginDto loginDto)
+        public async Task<ApiResponse> LoginAsync(LoginDto loginDto)
         {
-            throw new NotImplementedException();
+            var user = await userManager.FindByNameAsync(loginDto.EmailOrUserName);
+
+            if (user == null)
+            {
+                user = await userManager.FindByEmailAsync(loginDto.EmailOrUserName);
+                if (user == null)
+                    return new ApiResponse()
+                    {
+                        StatusCode = 400,
+                        Message = "Invalid username or email"
+                    };
+            }
+
+            if (user.IsDeleted)
+            {
+                return new ApiResponse()
+                {
+                    StatusCode = 400,
+                    Message = "User is deleted"
+                };
+            }
+
+            var result = await signInManager.PasswordSignInAsync(user, loginDto.Password, true, true);
+
+            if (result.IsLockedOut)
+                return new ApiResponse()
+                {
+                    StatusCode = 400,
+                    Message = "User is locked out. Please try again later."
+                };
+
+            if (result.IsNotAllowed)
+            {
+                return new ApiResponse()
+                {
+                    StatusCode = 400,
+                    Message = "User is not allowed to log in. Please authorize the user first."
+                };
+            }
+
+            if (!result.Succeeded)
+            {
+                return new ApiResponse()
+                {
+                    StatusCode = 400,
+                    Message = "Invalid username or password"
+                };
+            }
+            var tokenResponse = await tokenService.GenerateToken(user);
+            await authService.UpdateUserRefreshToken(user, tokenResponse.RefreshToken, tokenResponse.RefreshTokenExpiresAt);
+
+            return new ApiResponse()
+            {
+                Message = "Login successfully",
+                StatusCode = 200,
+                Data = tokenResponse
+            };
         }
 
-        public Task<ApiResponse> LogoutAsync()
+        public async Task<ApiResponse> LogoutAsync()
         {
-            throw new NotImplementedException();
+            await signInManager.SignOutAsync();
+            return new ApiResponse()
+            {
+                StatusCode = 200,
+                Message = "Logout successfully"
+            };
         }
 
         public async Task<ApiResponse> RegisterAsync(RegisterDto registerDto, params UserRoles[] roles)
@@ -82,9 +169,60 @@ namespace Eventix.Application.Services.Internal.Implementations
             };
         }
 
-        public Task<ApiResponse> UpdateUserAsync(UpdateUserDto updateUserDto)
+        public async Task<ApiResponse> UpdateUserAsync(UpdateUserDto updateUserDto)
         {
-            throw new NotImplementedException();
+            var user = await userManager.GetUserAsync(httpContextAccessor.HttpContext?.User);
+
+            if (user == null)
+            {
+                return new ApiResponse()
+                {
+                    StatusCode = 400,
+                    Message = "User not found"
+                };
+            }
+
+            user.FirstName = updateUserDto.FirstName;
+            user.LastName = updateUserDto.LastName;
+            user.Email = updateUserDto.Email;
+            user.UserName = updateUserDto.UserName;
+
+            var result = await userManager.UpdateAsync(user);
+
+            if (!result.Succeeded)
+            {
+                return new ApiResponse()
+                {
+                    StatusCode = 400,
+                    Message = result.Errors.First().Description
+                };
+            }
+
+            if (!string.IsNullOrWhiteSpace(updateUserDto.Password) &&
+                !string.IsNullOrWhiteSpace(updateUserDto.OldPassword))
+            {
+                result = await userManager.ChangePasswordAsync(
+                    user,
+                    updateUserDto.OldPassword,
+                    updateUserDto.Password);
+
+                if (!result.Succeeded)
+                {
+                    return new ApiResponse()
+                    {
+                        StatusCode = 400,
+                        Message = result.Errors.First().Description
+                    };
+                }
+            }
+
+            await signInManager.RefreshSignInAsync(user);
+
+            return new ApiResponse()
+            {
+                StatusCode = 200,
+                Message = "User updated successfully"
+            };
         }
         private async Task<bool> RoleExists(string[] roles)
         {

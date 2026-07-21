@@ -1,4 +1,3 @@
-
 using Eventix.API.Middlewares;
 using Eventix.Application;
 using Eventix.Application.Settings;
@@ -21,38 +20,59 @@ namespace Eventix.API
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-
             builder.Services.AddControllers();
-
             builder.Services.AddEndpointsApiExplorer();
 
-            builder.Services.AddSwaggerGen();
+            // 🔐 SWAGGER WITH JWT BEARER SUPPORT
+            // 🔐 SWAGGER WITH JWT BEARER SUPPORT
+            // 🔐 SWAGGER WITH JWT BEARER SUPPORT
+            builder.Services.AddSwaggerGen(options =>
+            {
+                options.SwaggerDoc("v1", new OpenApiInfo { Title = "Eventix API", Version = "v1" });
+
+                // 1. Define the scheme
+                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Description = "JWT Authorization header using the Bearer scheme. Enter your token below.",
+                    In = ParameterLocation.Header,
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT"
+                });
+
+                // 2. Add Security Requirement using the document lambda
+                options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+                });
+            });
 
             builder.Services.AddApplication();
-
             builder.Services.AddPersistence(builder.Configuration);
 
-                builder.Services.Configure<JwtSettings>(
-                    builder.Configuration.GetSection("JwtSettings"));
-                            builder.Services
-                    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-                    .AddJwtBearer(options =>
+            builder.Services.Configure<JwtSettings>(
+                builder.Configuration.GetSection("JwtSettings"));
+
+            builder.Services
+                .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
                     {
-                        options.TokenValidationParameters = new TokenValidationParameters
-                        {
-                            ValidateIssuer = true,
-                            ValidateAudience = true,
-                            ValidateLifetime = true,
-                            ValidateIssuerSigningKey = true,
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
 
-                            ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
-                            ValidAudience = builder.Configuration["JwtSettings:Audience"],
+                        ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
+                        ValidAudience = builder.Configuration["JwtSettings:Audience"],
 
-                            IssuerSigningKey = new SymmetricSecurityKey(
-                                Encoding.UTF8.GetBytes(
-                                    builder.Configuration["JwtSettings:SecurityKey"]!))
-                        };
-                    });
+                        IssuerSigningKey = new SymmetricSecurityKey(
+                            Encoding.UTF8.GetBytes(
+                                builder.Configuration["JwtSettings:SecurityKey"]!))
+                    };
+                });
 
             var app = builder.Build();
 
@@ -62,6 +82,7 @@ namespace Eventix.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+
             app.UseMiddleware<ExceptionMiddleware>();
 
             app.UseHttpsRedirection();
@@ -70,13 +91,11 @@ namespace Eventix.API
 
             app.UseAuthorization();
 
-
             app.MapControllers();
 
             using (var scope = app.Services.CreateScope())
             {
-                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
                 await RoleSeeder.SeedAsync(roleManager);
             }
 

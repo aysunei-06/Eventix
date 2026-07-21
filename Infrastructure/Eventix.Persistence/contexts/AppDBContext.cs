@@ -1,13 +1,13 @@
 ﻿using Eventix.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace Eventix.Persistence.contexts
 {
-    public class AppDBContext : IdentityDbContext<AppUser>
+    public class AppDBContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid>
     {
-        public AppDBContext(DbContextOptions<AppDBContext> options)
-            : base(options)
+        public AppDBContext(DbContextOptions<AppDBContext> options) : base(options)
         {
         }
 

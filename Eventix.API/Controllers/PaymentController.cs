@@ -29,12 +29,11 @@ public class PaymentController : ControllerBase
 
         return StatusCode(result.StatusCode, result);
     }
-
     [HttpPatch("{id}/verify")]
-    public async Task<IActionResult> Verify(Guid id)
-    {
-        var result = await _service.VerifyPaymentAsync(id);
+public async Task<IActionResult> Verify(Guid id)
+{
+    var result = await _service.VerifyPaymentAsync(id);
 
-        return StatusCode(result.StatusCode, result);
-    }
+    return StatusCode(result.StatusCode, result);
+}
 }
