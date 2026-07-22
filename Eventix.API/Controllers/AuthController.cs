@@ -10,7 +10,7 @@ namespace Eventix.API.Controllers;
 public class AuthController(IAuthService authService) : ControllerBase
 {
     [HttpPost]
-    public async Task<IActionResult> ForgotPassword([FromBody] ForgetPasswordDto dto)
+    public async Task<IActionResult> ForgotPassword([FromForm] ForgetPasswordDto dto)
     {
         ApiResponse result = await authService.ForgotPassword(dto);
         return StatusCode(result.StatusCode, result);
@@ -24,16 +24,16 @@ public class AuthController(IAuthService authService) : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
+    public async Task<IActionResult> ResetPassword([FromForm] ResetPasswordDto dto)
     {
         ApiResponse result = await authService.ResetPasswordPostAsync(dto);
         return StatusCode(result.StatusCode, result);
     }
 
-    [HttpGet]
+    [HttpGet("VerifyEmail")]
     public async Task<IActionResult> VerifyEmail([FromQuery] string token, [FromQuery] string email)
     {
-        ApiResponse result = await authService.VerifyEmaiAsync(email, token);
+        var result = await authService.VerifyEmailAsync(email, token);
         return StatusCode(result.StatusCode, result);
     }
 }

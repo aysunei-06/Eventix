@@ -23,9 +23,7 @@ namespace Eventix.API
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
 
-            // 🔐 SWAGGER WITH JWT BEARER SUPPORT
-            // 🔐 SWAGGER WITH JWT BEARER SUPPORT
-            // 🔐 SWAGGER WITH JWT BEARER SUPPORT
+            
             builder.Services.AddSwaggerGen(options =>
             {
                 options.SwaggerDoc("v1", new OpenApiInfo { Title = "Eventix API", Version = "v1" });
@@ -74,7 +72,21 @@ namespace Eventix.API
                     };
                 });
 
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowReactApp",
+                    policyBuilder => policyBuilder
+                        .WithOrigins("http://localhost:5173") // Vite UI adresi
+                        .AllowAnyMethod()
+                        .AllowAnyHeader());
+            });
+
             var app = builder.Build();
+
+       
+
+            app.UseCors("AllowReactApp");
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

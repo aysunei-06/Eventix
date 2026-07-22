@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
 using System.Text;
 
-public class AuthService(UserManager<AppUser> userManager,SignInManager<AppUser> signInManager,IMailService mailService,IHttpContextAccessor httpContextAccessor,ITokenService tokenService) : IAuthService
+public class AuthService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IMailService mailService, IHttpContextAccessor httpContextAccessor, ITokenService tokenService) : IAuthService
 {
     public async Task<ApiResponse> ForgotPassword(ForgetPasswordDto forgetPasswordDto)
     {
@@ -16,8 +16,8 @@ public class AuthService(UserManager<AppUser> userManager,SignInManager<AppUser>
 
         var origin = $"{request.Scheme}://{request.Host}";
 
-        var user = await userManager.FindByEmailAsync(forgetPasswordDto.Email) ;
-        if(user == null)
+        var user = await userManager.FindByEmailAsync(forgetPasswordDto.Email);
+        if (user == null)
         {
             return new ApiResponse()
             {
@@ -25,7 +25,7 @@ public class AuthService(UserManager<AppUser> userManager,SignInManager<AppUser>
                 Message = "User not found"
             };
         }
-        string token = await userManager.GeneratePasswordResetTokenAsync(user) ;
+        string token = await userManager.GeneratePasswordResetTokenAsync(user);
         token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
         string resetLink = $"{origin}/api/auth/resetpassword?token={token}&email={forgetPasswordDto.Email}";
@@ -124,48 +124,36 @@ public class AuthService(UserManager<AppUser> userManager,SignInManager<AppUser>
         await userManager.UpdateAsync(appUser);
     }
 
-    public async Task<ApiResponse> VerifyEmaiAsync(string mail, string token)
+    public async Task<ApiResponse> VerifyEmailAsync(string email, string token)
     {
-        if (string.IsNullOrWhiteSpace(mail) || string.IsNullOrWhiteSpace(token))
-            return new ApiResponse()
-            {
-                StatusCode = 400,
-                Message = "Invalid token"
-            };
-        var user = await userManager.FindByEmailAsync(mail);
+        var user = await userManager.FindByEmailAsync(email);
+
         if (user == null)
-            return new ApiResponse()
+        {
+            return new ApiResponse
             {
-                StatusCode = 400,
+                StatusCode = 404,
                 Message = "User not found"
             };
-        if (user.EmailConfirmed)
-        {
-            return new ApiResponse()
-            {
-                StatusCode = 400,
-                Message = "Email already verified"
-            };
         }
+
         token = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(token));
 
-        var result =await userManager.ConfirmEmailAsync(user, token);
+        var result = await userManager.ConfirmEmailAsync(user, token);
 
         if (!result.Succeeded)
         {
-            return new ApiResponse()
+            return new ApiResponse
             {
                 StatusCode = 400,
                 Message = result.Errors.First().Description
             };
-
         }
-        await signInManager.SignInAsync(user, true);
-        return new ApiResponse()
+
+        return new ApiResponse
         {
             StatusCode = 200,
-            Message = "Email verified succesfully"
+            Message = "Email verified successfully"
         };
-
     }
 }

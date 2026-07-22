@@ -158,7 +158,7 @@ namespace Eventix.Application.Services.Internal.Implementations
 
             string token = await userManager.GenerateEmailConfirmationTokenAsync(appUser);
             token= WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
-            string verifyLink = $"{orign}/api/auth/VerifyEmail?={token}&email={appUser.Email}";
+            string verifyLink = $"{orign}/api/auth/VerifyEmail?token={token}&email={appUser.Email}";
             mailService.SendMail(appUser.Email,"Verify Email",$"Please click the link below to verify your email:{verifyLink} ");
 
 

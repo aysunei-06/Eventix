@@ -15,20 +15,20 @@ namespace Eventix.API.Controllers
     public class IdentityController(IIdentityService identityService) : ControllerBase
     {
         [HttpPost]
-        public async Task<IActionResult> Register([FromBody] RegisterDto dto)
+        public async Task<IActionResult> Register([FromForm] RegisterDto dto)
         {
             ApiResponse result = await identityService.RegisterAsync(dto, UserRoles.User);
             return StatusCode(result.StatusCode, result);
         }
         [HttpPost]
-        public async Task<IActionResult> Login([FromBody] LoginDto dto)
+        public async Task<IActionResult> Login([FromForm] LoginDto dto)
         {
             ApiResponse result = await identityService.LoginAsync(dto);
             return StatusCode(result.StatusCode, result);
         }
         [HttpPut]
         [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "Admin,User")]
-        public async Task<IActionResult> Update([FromBody] UpdateUserDto dto)
+        public async Task<IActionResult> Update([FromForm] UpdateUserDto dto)
         {
             ApiResponse result = await identityService.UpdateUserAsync(dto);
             return StatusCode(result.StatusCode, result);

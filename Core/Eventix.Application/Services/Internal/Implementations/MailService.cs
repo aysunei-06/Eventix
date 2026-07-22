@@ -1,32 +1,39 @@
 ﻿using Eventix.Application.Services.Internal.Interfaces;
 using Microsoft.Extensions.Configuration;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
 using System.Net.Mail;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Eventix.Application.Services.Internal.Implementations
 {
-    public class MailService(IConfiguration configuration) : IMailService
+    public class MailService : IMailService
     {
+        private readonly IConfiguration _configuration;
+
+        public MailService(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         public void SendMail(string to, string subject, string body)
         {
-            string? email = configuration["Mail:Email"];
-            string? password = configuration["Mail: Password"];
+            string? email = _configuration["Mail:Email"];
+            string? password = _configuration["Mail:Password"];
 
-            MailMessage mailMessage = new MailMessage();
-            mailMessage.From=new MailAddress(email);
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+            {
+                throw new Exception("Mail settings are missing in appsettings.json");
+            }
+
+            using MailMessage mailMessage = new MailMessage();
+
+            mailMessage.From = new MailAddress(email);
             mailMessage.To.Add(to);
             mailMessage.Subject = subject;
-            mailMessage.IsBodyHtml = false;
             mailMessage.Body = body;
+            mailMessage.IsBodyHtml = true;
 
-            SmtpClient smtpClient = new SmtpClient();
-            smtpClient.Host = "smtp.gmail.com";
-            smtpClient.Port = 587;
+            using SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
+
             smtpClient.EnableSsl = true;
             smtpClient.UseDefaultCredentials = false;
             smtpClient.Credentials = new NetworkCredential(email, password);
@@ -34,11 +41,10 @@ namespace Eventix.Application.Services.Internal.Implementations
             try
             {
                 smtpClient.Send(mailMessage);
-
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Email Errore:" + ex.Message);
+                throw new Exception($"Email sending failed: {ex.Message}");
             }
         }
     }

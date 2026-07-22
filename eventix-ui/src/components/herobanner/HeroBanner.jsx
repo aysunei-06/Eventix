@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import styles from './HeroBanner.module.css';
+import React from 'react';
 
 export default function HeroBanner({ slides }) {
   const [active, setActive] = useState(0);
