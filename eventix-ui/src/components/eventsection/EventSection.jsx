@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import styles from "./EventSection.module.css";
 import EventCard from "../EventCard/EventCard";
 
@@ -8,7 +10,9 @@ export default function EventSection({ title, events }) {
         <div className={styles.header}>
           <h2>{title}</h2>
 
-          <button>View All</button>
+          <Link to="/events" className={styles.viewAll}>
+            View All →
+          </Link>
         </div>
 
         <div className={styles.grid}>

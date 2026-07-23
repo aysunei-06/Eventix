@@ -7,21 +7,22 @@
 .wrapper {
   display: flex;
   align-items: center;
-  gap: 60px;
+  justify-content: space-between;
+  gap: 80px;
 }
-
 .imageSide {
-  flex: 1;
+  flex: 0.9;
 }
 
 .imageSide img {
   width: 100%;
-  max-width: 500px;
-  height: 650px;
+  max-width: 420px;   /* əvvəl 500px idi */
+  height: 580px;      /* əvvəl 650px idi */
   object-fit: cover;
   object-position: center;
   border-radius: 20px;
   display: block;
+  margin: 0 auto;
 }
 
 .infoSide {

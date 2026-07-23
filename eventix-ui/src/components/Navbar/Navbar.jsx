@@ -12,9 +12,9 @@ export default function Navbar() {
 
         <nav className={styles.nav}>
           <Link to="/">Home</Link>
-          <Link to="/">Events</Link>
-          <Link to="/">About</Link>
-          <Link to="/">Contact</Link>
+          <Link to="/events">Events</Link>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
         </nav>
 
         <div className={styles.actions}>
