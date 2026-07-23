@@ -1,14 +1,10 @@
 import styles from "./EventSection.module.css";
 import EventCard from "../EventCard/EventCard";
 
-export default function EventSection({
-  title,
-  events,
-}) {
+export default function EventSection({ title, events }) {
   return (
     <section className={styles.section}>
       <div className="container">
-
         <div className={styles.header}>
           <h2>{title}</h2>
 
@@ -19,6 +15,7 @@ export default function EventSection({
           {events.map((event) => (
             <EventCard
               key={event.id}
+              id={event.id}
               image={event.image}
               title={event.title}
               date={event.date}
@@ -27,7 +24,6 @@ export default function EventSection({
             />
           ))}
         </div>
-
       </div>
     </section>
   );

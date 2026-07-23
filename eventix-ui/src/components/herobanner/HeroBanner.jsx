@@ -1,5 +1,6 @@
 import styles from "./HeroBanner.module.css";
 import heroImage from "../../assets/images/hero.jpg";
+import { Link } from "react-router-dom";
 
 export default function HeroBanner() {
   return (
@@ -41,13 +42,13 @@ export default function HeroBanner() {
         </div>
 
         <div className={styles.buttons}>
-          <button className={styles.primary}>
+          <Link to="/events" className={styles.primary}>
             Explore Events
-          </button>
+          </Link>
 
-          <button className={styles.secondary}>
+          <Link to="/events" className={styles.secondary}>
             Buy Ticket
-          </button>
+          </Link>
         </div>
       </div>
     </section>

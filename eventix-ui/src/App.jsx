@@ -1,7 +1,15 @@
-import AppRouter from "./router/AppRouter";
+import { Routes, Route } from "react-router-dom";
 
-function App() {
-  return <AppRouter />;
+import Home from "./pages/Home/Home";
+import Events from "./pages/Events/Events";
+import EventDetail from "./pages/EventDetail/EventDetail";
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/events" element={<Events />} />
+      <Route path="/event/:id" element={<EventDetail />} />
+    </Routes>
+  );
 }
-
-export default App;
