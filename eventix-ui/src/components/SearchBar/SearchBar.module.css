@@ -1,0 +1,62 @@
+.wrapper{
+    background:#0f172a;
+
+    padding:45px 0;
+}
+
+.searchBox{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr 1fr auto;
+
+    gap:20px;
+}
+
+.searchBox input,
+.searchBox select{
+
+    height:58px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:#1e293b;
+
+    color:white;
+
+    padding:0 18px;
+
+    font-size:16px;
+}
+
+.searchBox button{
+
+    height:58px;
+
+    padding:0 35px;
+
+    background:#7c3aed;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.searchBox button:hover{
+
+    background:#6d28d9;
+}

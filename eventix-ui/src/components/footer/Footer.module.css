@@ -1,95 +1,75 @@
-.footer {
-  margin-top: var(--space-9);
-  border-top: 1px solid var(--border-soft);
-  background: var(--bg-elevated);
+.footer{
+    background:#09111f;
+
+    padding-top:70px;
+
+    margin-top:90px;
 }
 
-.top {
-  display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr);
-  gap: var(--space-6);
-  padding: var(--space-8) var(--space-6) var(--space-6);
+.top{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr 1fr 1fr;
+
+    gap:50px;
+
+    padding-bottom:50px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
 }
 
-.brandCol {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+.logo{
+
+    color:white;
+
+    font-size:34px;
+
+    margin-bottom:18px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  text-transform: none;
-  color: var(--text-primary);
-  width: fit-content;
+.top p{
+
+    color:#b8c0d1;
+
+    line-height:1.8;
 }
 
-.logoMark {
-  color: var(--gold);
-  font-size: 0.65rem;
-  transform: translateY(-2px);
+.top h3{
+
+    color:white;
+
+    margin-bottom:18px;
 }
 
-.logoAccent {
-  color: var(--violet);
+.top ul{
+
+    list-style:none;
 }
 
-.tagline {
-  color: var(--text-muted);
-  font-size: var(--fs-small);
-  max-width: 240px;
+.top li{
+
+    color:#b8c0d1;
+
+    margin-bottom:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
 }
 
-.colTitle {
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  font-weight: 700;
-  margin-bottom: var(--space-3);
+.top li:hover{
+
+    color:#8b5cf6;
 }
 
-.col ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
+.bottom{
 
-.col a {
-  color: var(--text-secondary);
-  font-size: var(--fs-small);
-}
+    text-align:center;
 
-.col a:hover {
-  color: var(--gold);
-}
+    color:#94a3b8;
 
-.bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-4) var(--space-6);
-  border-top: 1px solid var(--border-soft);
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
-}
+    padding:25px 0;
 
-.mono {
-  font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-}
-
-@media (max-width: 760px) {
-  .top {
-    grid-template-columns: 1fr 1fr;
-  }
-  .bottom {
-    flex-direction: column;
-    gap: var(--space-2);
-    text-align: center;
-  }
+    font-size:14px;
 }

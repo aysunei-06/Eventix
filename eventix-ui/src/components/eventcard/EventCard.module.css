@@ -1,189 +1,58 @@
 .card {
-  display: block;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: #182235;
+  border-radius: 18px;
   overflow: hidden;
-  position: relative;
-  transition: transform var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease), border-color var(--dur-med) var(--ease);
+  transition: .3s;
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--violet-soft);
+  transform: translateY(-8px);
+  box-shadow: 0 18px 45px rgba(0,0,0,.35);
 }
 
-.imageWrap {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--bg-elevated);
-}
-
-.imageWrap img {
+.card img {
   width: 100%;
-  height: 100%;
+  height: 240px;
   object-fit: cover;
-  transition: transform var(--dur-med) var(--ease);
 }
 
-.card:hover .imageWrap img {
-  transform: scale(1.06);
+.content {
+  padding: 20px;
 }
 
-.imageWrap::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 14, 24, 0) 55%, rgba(16, 14, 24, 0.85) 100%);
+.content h3 {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 22px;
 }
 
-.dateBadge {
-  position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: rgba(16, 14, 24, 0.75);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  line-height: 1.1;
+.content p {
+  color: #b7bfd0;
+  margin-bottom: 6px;
 }
 
-.day {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  color: var(--text-primary);
-}
-
-.month {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-}
-
-.tag {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  z-index: 2;
-  background: var(--violet);
-  color: #fff;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  letter-spacing: 0.02em;
-}
-
-.tagUrgent {
-  background: var(--rose);
-}
-
-/* --- Signature: ticket-stub perforation between image and info --- */
-.perforation {
-  position: relative;
-  height: 0;
-  border-top: 2px dashed var(--border);
-}
-
-.notch {
-  position: absolute;
-  top: -9px;
-  width: 18px;
-  height: 18px;
-  background: var(--bg);
-  border-radius: 50%;
-  border: 1px solid var(--border);
-}
-
-.notch[data-side='left'] {
-  left: -9px;
-}
-
-.notch[data-side='right'] {
-  right: -9px;
-}
-
-.body {
-  padding: var(--space-4) var(--space-4) var(--space-4);
-}
-
-.title {
-  font-size: var(--fs-h3);
-  color: var(--text-primary);
-  text-transform: none;
-  margin-bottom: 2px;
-}
-
-.artist {
-  color: var(--text-muted);
-  font-size: var(--fs-small);
-  margin-bottom: var(--space-3);
-}
-
-.meta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: var(--space-4);
-}
-
-.metaItem {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-xs);
-  color: var(--text-secondary);
-}
-
-.metaItem svg {
-  color: var(--violet);
-  flex-shrink: 0;
+.content span {
+  color: #8b5cf6;
 }
 
 .footer {
+  margin-top: 22px;
+
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-soft);
+  align-items: center;
 }
 
-.price {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
+.footer button {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.priceLabel {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-
-.priceValue {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--gold);
-  font-size: var(--fs-body);
-}
-
-.buyBtn {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--text-on-accent);
-  background: var(--gradient-marquee);
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  transition: transform var(--dur-fast) var(--ease);
-}
-
-.card:hover .buyBtn {
-  transform: translateX(2px);
+.footer button:hover {
+  background: #6d28d9;
 }

@@ -1,53 +1,60 @@
-import styles from './Footer.module.css';
-import { CATEGORIES } from '../../data/events';
+import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={`${styles.top} container`}>
-        <div className={styles.brandCol}>
-          <a href="/" className={styles.logo}>
-            <span className={styles.logoMark}>●</span>
-            Stage<span className={styles.logoAccent}>hold</span>
-          </a>
-          <p className={styles.tagline}>
-            Every seat, every stage, one ticket away.
-          </p>
+      <div className="container">
+
+        <div className={styles.top}>
+
+          <div>
+            <h2 className={styles.logo}>Eventix</h2>
+
+            <p>
+              Discover concerts, theatre, sports,
+              festivals and unforgettable live experiences.
+            </p>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+
+            <ul>
+              <li>Events</li>
+              <li>Concerts</li>
+              <li>Theatre</li>
+              <li>Sports</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Support</h3>
+
+            <ul>
+              <li>Help Center</li>
+              <li>Privacy Policy</li>
+              <li>Terms & Conditions</li>
+              <li>Contact</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Follow Us</h3>
+
+            <ul>
+              <li>Instagram</li>
+              <li>Facebook</li>
+              <li>LinkedIn</li>
+              <li>X (Twitter)</li>
+            </ul>
+          </div>
+
         </div>
 
-        <div className={styles.col}>
-          <h4 className={styles.colTitle}>Categories</h4>
-          <ul>
-            {CATEGORIES.map((c) => (
-              <li key={c.id}><a href={`/category/${c.id}`}>{c.label}</a></li>
-            ))}
-          </ul>
+        <div className={styles.bottom}>
+          © 2026 Eventix. All rights reserved.
         </div>
 
-        <div className={styles.col}>
-          <h4 className={styles.colTitle}>Company</h4>
-          <ul>
-            <li><a href="/about">About</a></li>
-            <li><a href="/organizers">For organizers</a></li>
-            <li><a href="/careers">Careers</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div className={styles.col}>
-          <h4 className={styles.colTitle}>Support</h4>
-          <ul>
-            <li><a href="/help">Help center</a></li>
-            <li><a href="/refunds">Refunds</a></li>
-            <li><a href="/terms">Terms</a></li>
-            <li><a href="/privacy">Privacy</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div className={`${styles.bottom} container`}>
-        <span>© {new Date().getFullYear()} Stagehold. All rights reserved.</span>
-        <span className={styles.mono}>MADE FOR LIVE EVENTS</span>
       </div>
     </footer>
   );
