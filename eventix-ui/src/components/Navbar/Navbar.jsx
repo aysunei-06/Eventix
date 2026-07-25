@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
+  const { isAuthenticated, logout } = useAuth();
+
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-
         <Link to="/" className={styles.logo}>
           Eventix
         </Link>
@@ -18,15 +20,31 @@ export default function Navbar() {
         </nav>
 
         <div className={styles.actions}>
-          <Link to="/login" className={styles.login}>
-            Login
-          </Link>
+          {isAuthenticated ? (
+            <>
+              <Link to="/profile" className={styles.login}>
+                Profile
+              </Link>
 
-          <Link to="/register" className={styles.register}>
-            Register
-          </Link>
+              <button
+                onClick={logout}
+                className={styles.logout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className={styles.login}>
+                Login
+              </Link>
+
+              <Link to="/register" className={styles.register}>
+                Register
+              </Link>
+            </>
+          )}
         </div>
-
       </div>
     </header>
   );

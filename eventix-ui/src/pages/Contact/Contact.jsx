@@ -12,7 +12,7 @@ export default function Contact() {
           <h1>Contact Us</h1>
 
           <p>
-            We'd love to hear from you. Send us your questions, feedback or
+            We'd love to hear from you. Send us your questions, feedback, or
             partnership requests.
           </p>
         </div>
@@ -20,11 +20,9 @@ export default function Contact() {
 
       <section className={styles.contact}>
         <div className="container">
-
           <div className={styles.wrapper}>
-
+            {/* Contact Information */}
             <div className={styles.info}>
-
               <h2>Get in Touch</h2>
 
               <div className={styles.item}>
@@ -34,18 +32,21 @@ export default function Contact() {
 
               <div className={styles.item}>
                 <h3>📧 Email</h3>
-                <p>info@eventix.az</p>
+                <a href="mailto:support@eventix.com">
+                  support@eventix.com
+                </a>
               </div>
 
               <div className={styles.item}>
                 <h3>📞 Phone</h3>
-                <p>+994 50 123 45 67</p>
+                <a href="tel:+994501234567">
+                  +994 50 123 45 67
+                </a>
               </div>
-
             </div>
 
+            {/* Contact Form */}
             <form className={styles.form}>
-
               <input
                 type="text"
                 placeholder="Your Name"
@@ -66,14 +67,11 @@ export default function Contact() {
                 placeholder="Your Message"
               ></textarea>
 
-              <button>
+              <button type="submit">
                 Send Message
               </button>
-
             </form>
-
           </div>
-
         </div>
       </section>
 

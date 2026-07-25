@@ -1,8 +1,48 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import authService from "../../services/authService";
 import styles from "./Login.module.css";
 
 export default function Login() {
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    emailOrUserName: "",
+    password: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      const result = await authService.login(formData);
+
+      alert(result.message || "Login successful!");
+
+      navigate("/");
+    } catch (error) {
+      alert(
+        error.response?.data?.message ||
+        "Email/Username or password is incorrect."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Navbar />
@@ -13,25 +53,42 @@ export default function Login() {
 
           <p>Login to your Eventix account</p>
 
-          <form>
+          <form className={styles.form} onSubmit={handleSubmit}>
             <input
-              type="email"
-              placeholder="Email Address"
+              type="text"
+              name="emailOrUserName"
+              placeholder="Email or Username"
+              value={formData.emailOrUserName}
+              onChange={handleChange}
+              required
             />
 
             <input
               type="password"
+              name="password"
               placeholder="Password"
+              value={formData.password}
+              onChange={handleChange}
+              required
             />
 
-            <button type="submit">
-              Login
+            <button type="submit" disabled={loading}>
+              {loading ? "Logging in..." : "Login"}
             </button>
           </form>
 
-          <span>
-            Don't have an account? Register
-          </span>
+          <div className={styles.links}>
+            <p>
+              Don't have an account?{" "}
+              <Link to="/register">Register</Link>
+            </p>
+
+            <p>
+              <Link to="/forgot-password">
+                Forgot Password?
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 

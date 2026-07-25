@@ -93,3 +93,18 @@
   background: linear-gradient(135deg, #6d28d9, #7c3aed);
   transform: translateY(-2px);
 }
+
+.logout {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #ef4444;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout:hover {
+  background: #dc2626;
+}

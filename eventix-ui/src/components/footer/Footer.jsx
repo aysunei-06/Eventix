@@ -1,4 +1,12 @@
 import styles from "./Footer.module.css";
+import { Link } from "react-router-dom";
+import {
+  FaInstagram,
+  FaFacebook,
+  FaLinkedin,
+  FaXTwitter,
+} from "react-icons/fa6";
+
 
 export default function Footer() {
   return (
@@ -20,10 +28,10 @@ export default function Footer() {
             <h3>Explore</h3>
 
             <ul>
-              <li>Events</li>
-              <li>Concerts</li>
-              <li>Theatre</li>
-              <li>Sports</li>
+              <li><Link to="/events">Events</Link></li>
+              <li><Link to="/events?category=concert">Concerts</Link></li>
+              <li><Link to="/events?category=theatre">Theatre</Link></li>
+              <li><Link to="/events?category=sports">Sports</Link></li>
             </ul>
           </div>
 
@@ -53,6 +61,7 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           © 2026 Eventix. All rights reserved.
+            Made with ❤️ using React & .NET
         </div>
 
       </div>

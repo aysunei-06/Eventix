@@ -1,44 +1,81 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import EventSection from "../../components/EventSection/EventSection";
 
-import { allEvents } from "../../data/events";
+import eventService from "../../services/eventService";
 
 import styles from "./Events.module.css";
 
 export default function Events() {
+  const [events, setEvents] = useState([]);
+  const [filteredEvents, setFilteredEvents] = useState([]);
+
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
   const [sort, setSort] = useState("default");
 
-  const filteredEvents = allEvents
-    .filter((event) => {
-      const matchesSearch = event.title
-        .toLowerCase()
-        .includes(search.toLowerCase());
+  const [loading, setLoading] = useState(true);
 
-      const matchesCategory =
-        category === "All" || event.category === category;
+  useEffect(() => {
+    loadEvents();
+  }, []);
 
-      return matchesSearch && matchesCategory;
-    })
-    .sort((a, b) => {
-      switch (sort) {
-        case "priceLow":
-          return a.price - b.price;
+  useEffect(() => {
+    let data = [...events];
 
-        case "priceHigh":
-          return b.price - a.price;
+    if (search) {
+      data = data.filter((event) =>
+        event.title.toLowerCase().includes(search.toLowerCase())
+      );
+    }
 
-        case "name":
-          return a.title.localeCompare(b.title);
+    switch (sort) {
+      case "priceLow":
+        data.sort((a, b) => a.price - b.price);
+        break;
 
-        default:
-          return 0;
-      }
-    });
+      case "priceHigh":
+        data.sort((a, b) => b.price - a.price);
+        break;
+
+      case "name":
+        data.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+
+      default:
+        break;
+    }
+
+    setFilteredEvents(data);
+  }, [events, search, sort]);
+
+  const loadEvents = async () => {
+    try {
+      const data = await eventService.getAll();
+
+      setEvents(data);
+      setFilteredEvents(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <>
+        <Navbar />
+
+        <div className={styles.loading}>
+          Loading events...
+        </div>
+
+        <Footer />
+      </>
+    );
+  }
 
   return (
     <>
@@ -65,25 +102,22 @@ export default function Events() {
             />
 
             <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="All">All</option>
-              <option value="Concert">Concert</option>
-              <option value="Theatre">Theatre</option>
-              <option value="Sport">Sport</option>
-              <option value="Festival">Festival</option>
-              <option value="Comedy">Comedy</option>
-            </select>
-
-            <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
             >
               <option value="default">Sort By</option>
-              <option value="priceLow">Price: Low → High</option>
-              <option value="priceHigh">Price: High → Low</option>
-              <option value="name">A → Z</option>
+
+              <option value="priceLow">
+                Price: Low → High
+              </option>
+
+              <option value="priceHigh">
+                Price: High → Low
+              </option>
+
+              <option value="name">
+                A → Z
+              </option>
             </select>
           </div>
         </div>
@@ -93,7 +127,9 @@ export default function Events() {
         <div className={styles.empty}>
           <h2>No Events Found</h2>
 
-          <p>Try another search or choose a different category.</p>
+          <p>
+            Try another search.
+          </p>
         </div>
       ) : (
         <EventSection
