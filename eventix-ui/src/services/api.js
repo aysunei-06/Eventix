@@ -2,9 +2,6 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: "https://localhost:7035/api",
-  headers: {
-    "Content-Type": "multipart/form-data",
-  },
 });
 
 api.interceptors.request.use(
