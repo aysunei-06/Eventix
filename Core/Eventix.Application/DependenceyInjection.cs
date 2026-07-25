@@ -23,6 +23,7 @@ namespace Eventix.Application
             services.AddScoped<ITokenService, TokenService>();
 
             services.AddScoped<IEventService, EventService>();
+            services.AddScoped<IContactService, ContactService>();
 
             services.AddScoped<ITicketTypeService, TicketTypeService>();
             services.AddScoped<ITicketService, TicketService>();

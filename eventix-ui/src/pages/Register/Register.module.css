@@ -1,31 +1,30 @@
 .register {
-  min-height: calc(100vh - 160px);
+  min-height: calc(100vh - 150px);
+  background: #0f172a;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 80px 20px;
-  background: #0f172a;
 }
 
 .card {
   width: 100%;
   max-width: 520px;
   background: #1e293b;
-  border-radius: 20px;
   padding: 40px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
 }
 
 .card h1 {
-  color: #fff;
+  color: white;
   text-align: center;
   margin-bottom: 10px;
-  font-size: 2rem;
 }
 
 .card p {
-  color: #94a3b8;
   text-align: center;
+  color: #94a3b8;
   margin-bottom: 30px;
 }
 
@@ -36,14 +35,12 @@
 }
 
 .form input {
-  width: 100%;
-  padding: 15px 18px;
-  border: 1px solid #334155;
+  padding: 15px;
   border-radius: 12px;
+  border: 1px solid #334155;
   background: #0f172a;
   color: white;
   font-size: 15px;
-  transition: 0.3s;
 }
 
 .form input::placeholder {
@@ -53,7 +50,6 @@
 .form input:focus {
   outline: none;
   border-color: #7c3aed;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
 }
 
 .form button {
@@ -66,7 +62,7 @@
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .form button:hover {
@@ -74,27 +70,26 @@
 }
 
 .form button:disabled {
-  opacity: 0.7;
+  opacity: .7;
   cursor: not-allowed;
 }
 
-.bottomText {
+.links {
   margin-top: 25px;
   text-align: center;
-  color: #cbd5e1;
 }
 
-.bottomText a {
+.links a {
   color: #8b5cf6;
   text-decoration: none;
   font-weight: 600;
 }
 
-.bottomText a:hover {
+.links a:hover {
   text-decoration: underline;
 }
 
-@media (max-width: 600px) {
+@media (max-width:600px) {
   .register {
     padding: 40px 16px;
   }
@@ -102,8 +97,4 @@
   .card {
     padding: 28px 22px;
   }
-
-  .card h1 {
-    font-size: 1.7rem;
-  }
-}
+} 

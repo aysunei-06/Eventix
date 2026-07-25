@@ -20,32 +20,41 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      const result = await authService.register(formData);
+    const result = await authService.register(formData);
 
-      alert(result.message || "Registration successful! Please verify your email.");
+    alert(
+      result.message ||
+      "Registration successful! Please verify your email."
+    );
 
-      navigate("/login");
-    } catch (error) {
-      alert(
-        error.response?.data?.message ||
-        "Registration failed."
-      );
-    } finally {
-      setLoading(false);
+    navigate("/login");
+  } catch (error) {
+    console.log(error);
+
+    if (error.response) {
+      console.log("Status:", error.response.status);
+      console.log("Data:", error.response.data);
+
+      alert(JSON.stringify(error.response.data));
+    } else {
+      alert(error.message);
     }
-  };
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <>
@@ -55,15 +64,19 @@ export default function Register() {
         <div className={styles.card}>
           <h1>Create Account 🚀</h1>
 
-          <p>Join Eventix and discover amazing events.</p>
+          <p>Join Eventix today.</p>
 
-          <form onSubmit={handleSubmit}>
+          <form
+            className={styles.form}
+            onSubmit={handleSubmit}
+          >
             <input
               type="text"
               name="firstName"
               placeholder="First Name"
               value={formData.firstName}
               onChange={handleChange}
+              required
             />
 
             <input
@@ -72,6 +85,7 @@ export default function Register() {
               placeholder="Last Name"
               value={formData.lastName}
               onChange={handleChange}
+              required
             />
 
             <input
@@ -80,14 +94,16 @@ export default function Register() {
               placeholder="Username"
               value={formData.userName}
               onChange={handleChange}
+              required
             />
 
             <input
               type="email"
               name="email"
-              placeholder="Email Address"
+              placeholder="Email"
               value={formData.email}
               onChange={handleChange}
+              required
             />
 
             <input
@@ -96,6 +112,7 @@ export default function Register() {
               placeholder="Password"
               value={formData.password}
               onChange={handleChange}
+              required
             />
 
             <input
@@ -104,17 +121,25 @@ export default function Register() {
               placeholder="Confirm Password"
               value={formData.confirmPassword}
               onChange={handleChange}
+              required
             />
 
-            <button type="submit" disabled={loading}>
+            <button
+              type="submit"
+              disabled={loading}
+            >
               {loading ? "Creating..." : "Register"}
             </button>
           </form>
 
-          <p>
-            Already have an account?{" "}
-            <Link to="/login">Login</Link>
-          </p>
+          <div className={styles.links}>
+            <p>
+              Already have an account?{" "}
+              <Link to="/login">
+                Login
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 

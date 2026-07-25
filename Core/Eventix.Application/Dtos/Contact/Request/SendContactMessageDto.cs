@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
-namespace Eventix.Application.Dtos.Contact.Request
-{
-    internal class SendMessageDto
-    {
-    }
-}
+namespace Eventix.Application.Dtos.Contact.Request;
+
+   public record SendContactMessageDto(
+    string Name,
+    string Email,
+    string Subject,
+    string Message
+);

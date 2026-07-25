@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
-import authService from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
 import styles from "./Login.module.css";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     emailOrUserName: "",
@@ -28,15 +29,15 @@ export default function Login() {
     try {
       setLoading(true);
 
-      const result = await authService.login(formData);
+      await login(formData);
 
-      alert(result.message || "Login successful!");
+      alert("Login successful!");
 
       navigate("/");
     } catch (error) {
       alert(
-        error.response?.data?.message ||
-        "Email/Username or password is incorrect."
+        error.response?.data?.message ??
+          "Email/Username or password is incorrect."
       );
     } finally {
       setLoading(false);
@@ -72,7 +73,10 @@ export default function Login() {
               required
             />
 
-            <button type="submit" disabled={loading}>
+            <button
+              type="submit"
+              disabled={loading}
+            >
               {loading ? "Logging in..." : "Login"}
             </button>
           </form>
@@ -80,7 +84,9 @@ export default function Login() {
           <div className={styles.links}>
             <p>
               Don't have an account?{" "}
-              <Link to="/register">Register</Link>
+              <Link to="/register">
+                Register
+              </Link>
             </p>
 
             <p>

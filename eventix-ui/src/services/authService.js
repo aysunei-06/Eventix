@@ -11,10 +11,7 @@ const authService = {
     formData.append("Password", data.password);
     formData.append("ConfirmPassword", data.confirmPassword);
 
-    const response = await api.post(
-      "/Identity/Register",
-      formData
-    );
+    const response = await api.post("/Identity/Register", formData);
 
     return response.data;
   },
@@ -22,20 +19,10 @@ const authService = {
   login: async (data) => {
     const formData = new FormData();
 
-    formData.append(
-      "EmailOrUserName",
-      data.emailOrUserName
-    );
+    formData.append("EmailOrUserName", data.emailOrUserName);
+    formData.append("Password", data.password);
 
-    formData.append(
-      "Password",
-      data.password
-    );
-
-    const response = await api.post(
-      "/Identity/Login",
-      formData
-    );
+    const response = await api.post("/Identity/Login", formData);
 
     localStorage.setItem(
       "accessToken",
@@ -52,13 +39,9 @@ const authService = {
 
   forgotPassword: async (email) => {
     const formData = new FormData();
-
     formData.append("Email", email);
 
-    const response = await api.post(
-      "/Auth/ForgotPassword",
-      formData
-    );
+    const response = await api.post("/Auth/ForgotPassword", formData);
 
     return response.data;
   },
@@ -69,15 +52,9 @@ const authService = {
     formData.append("Email", data.email);
     formData.append("Token", data.token);
     formData.append("Password", data.password);
-    formData.append(
-      "ConfirmPassword",
-      data.confirmPassword
-    );
+    formData.append("ConfirmPassword", data.confirmPassword);
 
-    const response = await api.post(
-      "/Auth/ResetPassword",
-      formData
-    );
+    const response = await api.post("/Auth/ResetPassword", formData);
 
     return response.data;
   },

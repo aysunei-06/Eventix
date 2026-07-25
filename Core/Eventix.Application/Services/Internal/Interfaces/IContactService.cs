@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Contact.Request;
 
-namespace Eventix.Application.Services.Internal.Interfaces.Generic
+namespace Eventix.Application.Services.Internal.Interfaces;
+
+public interface IContactService
 {
-    internal interface IContactService
-    {
-    }
+    Task SendMessageAsync(SendContactMessageDto dto);
 }
