@@ -27,34 +27,32 @@ export default function Register() {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    const result = await authService.register(formData);
+      const result = await authService.register(formData);
 
-    alert(
-      result.message ||
-      "Registration successful! Please verify your email."
-    );
+      alert(
+        result.message ||
+          "Registration successful! Please verify your email."
+      );
 
-    navigate("/login");
-  } catch (error) {
-    console.log(error);
+      navigate("/login");
+    } catch (error) {
+      console.log("Status:", error.response?.status);
+      console.log("Data:", error.response?.data);
 
-    if (error.response) {
-      console.log("Status:", error.response.status);
-      console.log("Data:", error.response.data);
+      const message =
+        error.response?.data?.message ||
+        "Registration failed.";
 
-      alert(JSON.stringify(error.response.data));
-    } else {
-      alert(error.message);
+      alert(message);
+    } finally {
+      setLoading(false);
     }
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   return (
     <>
@@ -100,7 +98,7 @@ export default function Register() {
             <input
               type="email"
               name="email"
-              placeholder="Email"
+              placeholder="Email Address"
               value={formData.email}
               onChange={handleChange}
               required

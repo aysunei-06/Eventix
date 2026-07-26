@@ -1,0 +1,101 @@
+.profile {
+  min-height: calc(100vh - 160px);
+  background: #0f172a;
+  padding: 70px 20px;
+}
+
+.card {
+  max-width: 700px;
+  margin: auto;
+  background: #1e293b;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+.card h1 {
+  color: white;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.card h2 {
+  color: white;
+  margin-bottom: 18px;
+  margin-top: 15px;
+  font-size: 22px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: white;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.form input::placeholder {
+  color: #94a3b8;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #7c3aed;
+}
+
+.form button {
+  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #7c3aed;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.form button:hover {
+  background: #6d28d9;
+}
+
+.form hr {
+  margin: 25px 0;
+  border: none;
+  height: 1px;
+  background: #334155;
+}
+
+.loading {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 25px;
+  }
+
+  .card h1 {
+    font-size: 28px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+}

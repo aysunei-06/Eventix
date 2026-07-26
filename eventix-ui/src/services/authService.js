@@ -16,26 +16,32 @@ const authService = {
     return response.data;
   },
 
-  login: async (data) => {
-    const formData = new FormData();
+login: async (data) => {
+  const formData = new FormData();
 
-    formData.append("EmailOrUserName", data.emailOrUserName);
-    formData.append("Password", data.password);
+  formData.append("EmailOrUserName", data.emailOrUserName);
+  formData.append("Password", data.password);
 
-    const response = await api.post("/Identity/Login", formData);
+  const response = await api.post("/Identity/Login", formData);
 
-    localStorage.setItem(
-      "accessToken",
-      response.data.data.accessToken
-    );
+console.log("LOGIN RESPONSE:", response.data);
+console.log("DATA:", response.data.data);
 
-    localStorage.setItem(
-      "refreshToken",
-      response.data.data.refreshToken
-    );
+localStorage.setItem(
+  "accessToken",
+  response.data.data.accessToken
+);
 
-    return response.data;
-  },
+
+  localStorage.setItem(
+    "refreshToken",
+    response.data.data.refreshToken
+  );
+
+  console.log("TOKEN AFTER SAVE:", localStorage.getItem("accessToken"));
+
+  return response.data;
+},
 
   forgotPassword: async (email) => {
     const formData = new FormData();
