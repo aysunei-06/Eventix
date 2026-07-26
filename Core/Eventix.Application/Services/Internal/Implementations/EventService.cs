@@ -145,7 +145,7 @@ public class EventService : IEventService
         string term = keyword?.Trim().ToLower() ?? string.Empty;
 
         var events = await _eventRepository.GetAllAsync(x =>
-            x.Title.ToLower().Contains(term));
+            x.Name.ToLower().Contains(term));
 
         var data = _mapper.Map<List<GetEventListDto>>(events);
 

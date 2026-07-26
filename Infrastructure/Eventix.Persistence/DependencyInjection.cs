@@ -38,6 +38,7 @@ namespace Eventix.Persistence
             .AddDefaultTokenProviders();
 
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+            services.AddScoped<ICartRepository, CartRepository>();
 
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IOrganizerRepository, OrganizerRepository>();
@@ -59,6 +60,7 @@ namespace Eventix.Persistence
 
             services.AddScoped<IEventRepository, EventRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+
 
             return services;
         }

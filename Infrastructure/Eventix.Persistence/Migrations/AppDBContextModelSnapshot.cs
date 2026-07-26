@@ -108,6 +108,64 @@ namespace Eventix.Persistence.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Eventix.Domain.Entities.Cart", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Carts");
+                });
+
+            modelBuilder.Entity("Eventix.Domain.Entities.CartItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CartId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("SeatId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CartId");
+
+                    b.HasIndex("SeatId");
+
+                    b.ToTable("CartItems");
+                });
+
             modelBuilder.Entity("Eventix.Domain.Entities.Category", b =>
                 {
                     b.Property<Guid>("Id")
@@ -510,12 +568,17 @@ namespace Eventix.Persistence.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("TicketTypeId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
                     b.HasIndex("HallId");
+
+                    b.HasIndex("TicketTypeId");
 
                     b.ToTable("Seats");
                 });
@@ -559,44 +622,6 @@ namespace Eventix.Persistence.Migrations
                     b.HasIndex("TicketTypeId");
 
                     b.ToTable("Tickets");
-                });
-
-            modelBuilder.Entity("Eventix.Domain.Entities.TicketType", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("EventId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
-
-                    b.Property<int>("RemainingQuantity")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("EventId");
-
-                    b.ToTable("TicketTypes");
                 });
 
             modelBuilder.Entity("Eventix.Domain.Entities.Venue", b =>
@@ -764,6 +789,74 @@ namespace Eventix.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("TicketType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RemainingQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("TicketTypes");
+                });
+
+            modelBuilder.Entity("Eventix.Domain.Entities.Cart", b =>
+                {
+                    b.HasOne("Eventix.Domain.Entities.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Eventix.Domain.Entities.CartItem", b =>
+                {
+                    b.HasOne("Eventix.Domain.Entities.Cart", "Cart")
+                        .WithMany("CartItems")
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Eventix.Domain.Entities.Seat", "Seat")
+                        .WithMany()
+                        .HasForeignKey("SeatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cart");
+
+                    b.Navigation("Seat");
+                });
+
             modelBuilder.Entity("Eventix.Domain.Entities.Event", b =>
                 {
                     b.HasOne("Eventix.Domain.Entities.Category", "Category")
@@ -878,7 +971,15 @@ namespace Eventix.Persistence.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("TicketType", "TicketType")
+                        .WithMany("Seats")
+                        .HasForeignKey("TicketTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Hall");
+
+                    b.Navigation("TicketType");
                 });
 
             modelBuilder.Entity("Eventix.Domain.Entities.Ticket", b =>
@@ -889,7 +990,7 @@ namespace Eventix.Persistence.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("Eventix.Domain.Entities.TicketType", "TicketType")
+                    b.HasOne("TicketType", "TicketType")
                         .WithMany("Tickets")
                         .HasForeignKey("TicketTypeId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -898,17 +999,6 @@ namespace Eventix.Persistence.Migrations
                     b.Navigation("Seat");
 
                     b.Navigation("TicketType");
-                });
-
-            modelBuilder.Entity("Eventix.Domain.Entities.TicketType", b =>
-                {
-                    b.HasOne("Eventix.Domain.Entities.Event", "Event")
-                        .WithMany("TicketTypes")
-                        .HasForeignKey("EventId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
-                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -962,11 +1052,27 @@ namespace Eventix.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("TicketType", b =>
+                {
+                    b.HasOne("Eventix.Domain.Entities.Event", "Event")
+                        .WithMany("TicketTypes")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+                });
+
             modelBuilder.Entity("Eventix.Domain.Entities.AppUser", b =>
                 {
                     b.Navigation("Favorites");
 
                     b.Navigation("Reviews");
+                });
+
+            modelBuilder.Entity("Eventix.Domain.Entities.Cart", b =>
+                {
+                    b.Navigation("CartItems");
                 });
 
             modelBuilder.Entity("Eventix.Domain.Entities.Category", b =>
@@ -996,16 +1102,18 @@ namespace Eventix.Persistence.Migrations
                     b.Navigation("Events");
                 });
 
-            modelBuilder.Entity("Eventix.Domain.Entities.TicketType", b =>
-                {
-                    b.Navigation("Tickets");
-                });
-
             modelBuilder.Entity("Eventix.Domain.Entities.Venue", b =>
                 {
                     b.Navigation("Events");
 
                     b.Navigation("Halls");
+                });
+
+            modelBuilder.Entity("TicketType", b =>
+                {
+                    b.Navigation("Seats");
+
+                    b.Navigation("Tickets");
                 });
 #pragma warning restore 612, 618
         }

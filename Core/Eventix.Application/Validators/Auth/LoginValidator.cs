@@ -8,9 +8,11 @@ public class LoginValidator : AbstractValidator<LoginDto>
     public LoginValidator()
     {
         RuleFor(x => x.EmailOrUserName)
-            .NotEmpty();
+            .NotEmpty()
+            .WithMessage("Email or username is required.");
 
         RuleFor(x => x.Password)
-            .NotEmpty();
+            .NotEmpty()
+            .WithMessage("Password is required.");
     }
 }

@@ -11,6 +11,7 @@ import EventDetail from "../pages/EventDetail/EventDetail";
 import About from "../pages/About/About";
 import Contact from "../pages/Contact/Contact";
 import Profile from "../pages/Profile/Profile";
+import SeatSelection from "../pages/SeatSelection/SeatSelection";
 
 export default function AppRouter() {
   return (
@@ -42,6 +43,10 @@ export default function AppRouter() {
 
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
+      <Route
+        path="/events/:id/seats"
+        element={<SeatSelection />}
+      />
     </Routes>
   );
 }

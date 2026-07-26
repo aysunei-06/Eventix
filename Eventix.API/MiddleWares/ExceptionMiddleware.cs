@@ -1,6 +1,7 @@
 ﻿using Eventix.Application.Exceptions;
 using Shopify.Application.Responses;
 using System.Text.Json;
+using FluentValidation;
 
 namespace Eventix.API.Middlewares;
 
@@ -25,6 +26,13 @@ public class ExceptionMiddleware
 
             await context.Response.WriteAsJsonAsync(
                 new ApiResponse(404, null, ex.Message));
+        }
+        catch (ValidationException ex)
+        {
+            context.Response.StatusCode = StatusCodes.Status400BadRequest;
+
+            await context.Response.WriteAsJsonAsync(
+                new ApiResponse(400, null, ex.Errors.First().ErrorMessage));
         }
         catch (BadRequestException ex)
         {

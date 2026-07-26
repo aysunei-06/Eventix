@@ -25,6 +25,8 @@ namespace Eventix.Persistence.contexts
         public DbSet<Favorite> Favorites => Set<Favorite>();
         public DbSet<Review> Reviews => Set<Review>();
         public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+        public DbSet<Cart> Carts { get; set; }
+        public DbSet<CartItem> CartItems { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

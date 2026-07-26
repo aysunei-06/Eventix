@@ -20,5 +20,8 @@ namespace Eventix.Domain.Entities
         public SeatStatus Status { get; set; } = SeatStatus.Available;
 
         public Hall Hall { get; set; } = null!;
+        public Guid TicketTypeId { get; set; }
+
+        public TicketType TicketType { get; set; } = null!;
     }
 }

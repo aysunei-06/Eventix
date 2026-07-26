@@ -1,4 +1,5 @@
 ﻿using Eventix.Application.Dtos.Auth.Request;
+using Eventix.Application.Dtos.Auth.Response;
 using Eventix.Application.Services.Internal.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -75,7 +76,7 @@ namespace Eventix.Application.Services.Internal.Implementations
                 };
             }
 
-            var result = await signInManager.PasswordSignInAsync(user, loginDto.Password, true, true);
+            var result = await signInManager.PasswordSignInAsync(user, loginDto.Password, false, true);
 
             if (result.IsLockedOut)
                 return new ApiResponse()
@@ -132,12 +133,15 @@ namespace Eventix.Application.Services.Internal.Implementations
             string orign = $"{request.Scheme}://{request.Host}";
 
             var exists = await userManager.FindByNameAsync(registerDto.UserName);
+
             if (exists != null)
-                return new ApiResponse()
-                {
-                    StatusCode = 400,
-                    Message = "User already exists"
-                };
+                return new ApiResponse(400, null, "Username is already taken.");
+
+            exists = await userManager.FindByEmailAsync(registerDto.Email);
+
+            if (exists != null)
+                return new ApiResponse(400, null, $"Email '{registerDto.Email}' is already taken.");
+
             AppUser appUser = new AppUser()
             {
                 UserName = registerDto.UserName,
@@ -180,6 +184,13 @@ namespace Eventix.Application.Services.Internal.Implementations
                     StatusCode = 400,
                     Message = "User not found"
                 };
+            }
+
+            var emailExists = await userManager.FindByEmailAsync(updateUserDto.Email);
+
+            if (emailExists != null && emailExists.Id != user.Id)
+            {
+                return new ApiResponse(400, null, "Email already exists.");
             }
 
             user.FirstName = updateUserDto.FirstName;

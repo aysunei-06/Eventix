@@ -3,12 +3,12 @@ using FluentValidation;
 
 namespace Eventix.Application.Validators.Auth;
 
-public class ForgotPasswordValidator : AbstractValidator<ForgetPasswordDto>
+public class ForgetPasswordValidator : AbstractValidator<ForgetPasswordDto>
 {
-    public ForgotPasswordValidator()
+    public ForgetPasswordValidator()
     {
         RuleFor(x => x.Email)
-            .NotEmpty()
-            .EmailAddress();
+            .NotEmpty().WithMessage("Email is required.")
+            .EmailAddress().WithMessage("Invalid email address.");
     }
 }

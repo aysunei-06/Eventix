@@ -28,7 +28,8 @@ public class AuthService(UserManager<AppUser> userManager, SignInManager<AppUser
         string token = await userManager.GeneratePasswordResetTokenAsync(user);
         token = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
-        string resetLink = $"{origin}/api/auth/resetpassword?token={token}&email={forgetPasswordDto.Email}";
+        string resetLink =
+         $"http://localhost:5173/reset-password?token={token}&email={forgetPasswordDto.Email}";
 
         mailService.SendMail(user.Email, "Reset Password", $"Please click the link below to reset your password: {resetLink}");
 

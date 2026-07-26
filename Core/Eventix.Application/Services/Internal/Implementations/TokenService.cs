@@ -74,9 +74,9 @@ public class TokenService : ITokenService
 
         return new TokenResponse
         {
-            Accesstoken = accessToken,
+            AccessToken = accessToken,
             RefreshToken = refreshToken,
-            AccesTokenExpiresAt = accessTokenExpireDate,
+            AccessTokenExpiresAt = accessTokenExpireDate,
             RefreshTokenExpiresAt = refreshTokenExpireDate
         };
     }
