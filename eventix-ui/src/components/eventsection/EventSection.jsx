@@ -20,11 +20,11 @@ export default function EventSection({ title, events }) {
             <EventCard
               key={event.id}
               id={event.id}
-              image={event.image}
-              title={event.title}
-              date={event.date}
-              venue={event.venue}
-              price={event.price}
+              name={event.name}
+              startDate={event.startDate}
+              venueName={event.venueName}
+              minPrice={event.minPrice}
+              posterUrl={event.posterUrl}
             />
           ))}
         </div>

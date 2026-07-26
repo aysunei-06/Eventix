@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import EventSection from "../../components/EventSection/EventSection";
-
 import eventService from "../../services/eventService";
-
 import styles from "./Events.module.css";
 
 export default function Events() {
@@ -24,23 +21,23 @@ export default function Events() {
   useEffect(() => {
     let data = [...events];
 
-    if (search) {
+    if (search.trim()) {
       data = data.filter((event) =>
-        event.title.toLowerCase().includes(search.toLowerCase())
+        event.name.toLowerCase().includes(search.toLowerCase())
       );
     }
 
     switch (sort) {
       case "priceLow":
-        data.sort((a, b) => a.price - b.price);
+        data.sort((a, b) => a.minPrice - b.minPrice);
         break;
 
       case "priceHigh":
-        data.sort((a, b) => b.price - a.price);
+        data.sort((a, b) => b.minPrice - a.minPrice);
         break;
 
       case "name":
-        data.sort((a, b) => a.title.localeCompare(b.title));
+        data.sort((a, b) => a.name.localeCompare(b.name));
         break;
 
       default:
@@ -67,11 +64,9 @@ export default function Events() {
     return (
       <>
         <Navbar />
-
         <div className={styles.loading}>
           Loading events...
         </div>
-
         <Footer />
       </>
     );
@@ -93,7 +88,9 @@ export default function Events() {
 
       <section className={styles.filterSection}>
         <div className="container">
+
           <div className={styles.filters}>
+
             <input
               type="text"
               placeholder="Search events..."
@@ -118,18 +115,18 @@ export default function Events() {
               <option value="name">
                 A → Z
               </option>
+
             </select>
+
           </div>
+
         </div>
       </section>
 
       {filteredEvents.length === 0 ? (
         <div className={styles.empty}>
           <h2>No Events Found</h2>
-
-          <p>
-            Try another search.
-          </p>
+          <p>Try another search.</p>
         </div>
       ) : (
         <EventSection

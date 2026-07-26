@@ -10,7 +10,7 @@ public class UpdateEventValidator : AbstractValidator<UpdateEventDto>
         RuleFor(x => x.Id)
             .NotEmpty();
 
-        RuleFor(x => x.Title)
+        RuleFor(x => x.Name)
             .NotEmpty()
             .MaximumLength(200);
 

@@ -6,6 +6,7 @@ using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Entities;
 using Eventix.Domain.Interfaces;
 using Eventix.Domain.Interfaces.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
@@ -66,7 +67,9 @@ public class EventService : IEventService
 
     public async Task<ApiResponse> GetAllAsync()
     {
-        var events = await _eventRepository.GetAllAsync();
+        var events = await _eventRepository.GetAllAsync(
+                include: q => q.Include(x => x.Venue)
+            );
         var data = _mapper.Map<List<GetEventListDto>>(events);
 
         return new ApiResponse

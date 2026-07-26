@@ -5,7 +5,7 @@ namespace Eventix.Application.Dtos.Event.Request;
 public record UpdateEventDto
 (
     Guid Id,
-    string Title,
+    string Name,
     string Description,
     DateTime StartDate,
     DateTime EndDate,

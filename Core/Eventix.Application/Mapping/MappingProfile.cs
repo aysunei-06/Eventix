@@ -35,7 +35,9 @@ public class MappingProfile : Profile
         CreateMap<Seat, UpdateSeatDto>().ReverseMap();
 
         // Event
-        CreateMap<Event, GetEventListDto>().ReverseMap();
+        CreateMap<Event, GetEventListDto>()
+    .ForCtorParam("VenueName",
+        opt => opt.MapFrom(x => x.Venue.Name));
         CreateMap<Event, GetEventDetailDto>().ReverseMap();
         CreateMap<Event, CreateEventDto>().ReverseMap();
         CreateMap<Event, UpdateEventDto>().ReverseMap();

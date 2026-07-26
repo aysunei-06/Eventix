@@ -5,7 +5,7 @@ namespace Eventix.Application.Dtos.Event.Response;
 public record GetEventDetailDto
 (
     Guid Id,
-    string Title,
+    string Name,
     string Description,
     string PosterUrl,
     decimal MinPrice,

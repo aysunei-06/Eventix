@@ -3,9 +3,9 @@
 public record GetEventListDto
 (
     Guid Id,
-    string Title,
+    string Name,
     string VenueName,
     DateTime StartDate,
-    decimal Price,
-    string ImageUrl
+    decimal MinPrice,
+    string PosterUrl
 );

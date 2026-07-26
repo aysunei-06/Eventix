@@ -4,7 +4,7 @@ namespace Eventix.Application.Dtos.Event.Request;
 
 public record CreateEventDto
 (
-    string Title,
+    string Name,
     string Description,
     DateTime StartDate,
     DateTime EndDate,

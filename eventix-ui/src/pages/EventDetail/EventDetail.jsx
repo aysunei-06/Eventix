@@ -1,24 +1,43 @@
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 
-import styles from "./EventDetail.module.css";
+import eventService from "../../services/eventService";
 
-import { allEvents } from "../../data/events";
+import styles from "./EventDetail.module.css";
+import { getEventImage } from "../../utils/eventImages";
+
 
 export default function EventDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  const event = allEvents.find((item) => item.id === Number(id));
+  const [event, setEvent] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  if (!event) {
+  useEffect(() => {
+    loadEvent();
+  }, []);
+
+  const loadEvent = async () => {
+    try {
+      const data = await eventService.getById(id);
+      setEvent(data);
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
     return (
       <>
         <Navbar />
 
         <div
-          className="container"
           style={{
             minHeight: "70vh",
             display: "flex",
@@ -27,7 +46,29 @@ export default function EventDetail() {
             color: "white",
           }}
         >
-          <h1>Event not found</h1>
+          Loading...
+        </div>
+
+        <Footer />
+      </>
+    );
+  }
+
+  if (!event) {
+    return (
+      <>
+        <Navbar />
+
+        <div
+          style={{
+            minHeight: "70vh",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            color: "white",
+          }}
+        >
+          Event not found
         </div>
 
         <Footer />
@@ -41,10 +82,20 @@ export default function EventDetail() {
 
       <section className={styles.hero}>
         <div className="container">
+
           <div className={styles.wrapper}>
 
             <div className={styles.imageSide}>
-              <img src={event.image} alt={event.title} />
+              <img
+                src={
+                  event.posterUrl
+                    ? event.posterUrl
+                    : getEventImage({
+                        name: event.name,
+                      })
+                }
+                alt={event.name}
+              />
             </div>
 
             <div className={styles.infoSide}>
@@ -53,12 +104,17 @@ export default function EventDetail() {
                 {event.category}
               </span>
 
-              <h1>{event.title}</h1>
+              <h1>{event.name}</h1>
 
               <div className={styles.meta}>
-                <p>📅 {event.date}</p>
+                <p>
+                  📅{" "}
+                  {new Date(event.startDate).toLocaleDateString()}
+                </p>
+
                 <p>📍 {event.venue}</p>
-                <p>🎫 From {event.price} AZN</p>
+
+                <p>🎫 From {event.minPrice} AZN</p>
               </div>
 
               <p className={styles.description}>
@@ -66,18 +122,26 @@ export default function EventDetail() {
               </p>
 
               <div className={styles.buttons}>
-                <button className={styles.buy}>
+
+                <button
+                  className={styles.buy}
+                  onClick={() =>
+                    navigate(`/seat-selection/${event.id}`)
+                  }
+                >
                   Buy Ticket
                 </button>
 
                 <button className={styles.favorite}>
                   ❤ Favorite
                 </button>
+
               </div>
 
             </div>
 
           </div>
+
         </div>
       </section>
 

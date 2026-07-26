@@ -1,4 +1,5 @@
-﻿using Eventix.Application.Services.Internal.Implementations;
+﻿using Eventix.Application.Services.External.Interfaces;
+using Eventix.Application.Services.Internal.Implementations;
 using Eventix.Application.Services.Internal.Interfaces;
 using FluentValidation;
 using FluentValidation.AspNetCore;
@@ -39,6 +40,8 @@ namespace Eventix.Application
 
             services.AddScoped<IMailService, MailService>();
             services.AddScoped<IAuthService, AuthService>();
+
+            services.AddScoped<ICartService,CartService>();
 
 
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);

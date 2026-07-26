@@ -7,7 +7,7 @@ public class CreateEventValidator : AbstractValidator<CreateEventDto>
 {
     public CreateEventValidator()
     {
-        RuleFor(x => x.Title)
+        RuleFor(x => x.Name)
             .NotEmpty()
             .MaximumLength(200);
 
