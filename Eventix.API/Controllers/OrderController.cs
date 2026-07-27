@@ -1,11 +1,14 @@
 ﻿using Eventix.Application.Dtos.Order.Request;
 using Eventix.Application.Services.Internal.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Eventix.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
 public class OrderController : ControllerBase
 {
     private readonly IOrderService _service;
@@ -16,11 +19,21 @@ public class OrderController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateOrderDto dto)
+    public async Task<IActionResult> Create()
     {
-        var result = await _service.CreateAsync(dto);
-
-        return StatusCode(result.StatusCode, result);
+        try
+        {
+            var result = await _service.CreateAsync();
+            return StatusCode(result.StatusCode, result);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new
+            {
+                message = ex.Message,
+                details = ex.ToString()
+            });
+        }
     }
 
     [HttpGet]

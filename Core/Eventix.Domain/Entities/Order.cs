@@ -16,5 +16,7 @@ namespace Eventix.Domain.Entities
 
         public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
         public DateTime OrderDate { get; set; } = DateTime.UtcNow;
+        public Guid UserId { get; set; }
+        public AppUser User { get; set; } = null!;
     }
 }

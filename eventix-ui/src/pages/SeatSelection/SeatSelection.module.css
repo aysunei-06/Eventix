@@ -107,19 +107,16 @@
 }
 
 .tooltip {
-  width: 230px;
-  margin: 18px auto 30px;
-  background: #1e293b;
-  color: white;
-  border-radius: 14px;
-  padding: 15px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid rgba(255,255,255,.06);
-  box-shadow: 0 15px 40px rgba(0,0,0,.35);
+  position: fixed;
+  z-index: 9999;
+  background: #1d2333;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #6d28d9;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
 }
-
 .tooltip strong {
   font-size: 18px;
 }

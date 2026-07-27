@@ -11,6 +11,7 @@ namespace Eventix.Domain.Enums
         Reserved = 1,
         Paid,
         Cancelled,
-        Used
+        Used,
+        Active
     }
 }

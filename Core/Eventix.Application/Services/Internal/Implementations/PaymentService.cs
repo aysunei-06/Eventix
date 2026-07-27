@@ -2,6 +2,9 @@
 using Eventix.Application.Services.External.Interfaces;
 using Eventix.Application.Services.Internal.Implementations;
 using Eventix.Application.Settings;
+using Eventix.Domain.Enums;
+using Eventix.Domain.Interfaces.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Shopify.Application.Responses;
 using Stripe;
@@ -11,46 +14,132 @@ namespace Eventix.Application.Services.External.Implementations;
 
 public class PaymentService : IPaymentService
 {
+    private readonly ISeatRepository _seatRepository;
+    private readonly ITicketRepository _ticketRepository;
+    private readonly IPaymentRepository _paymentRepository;
     private readonly StripeSettings _stripe;
-    private readonly ICartService _cartService;
+    private readonly IOrderRepository _orderRepository;
 
     public PaymentService(
         IOptions<StripeSettings> stripeOptions,
-        ICartService cartService)
+        IOrderRepository orderRepository,
+        ISeatRepository seatRepository,
+        ITicketRepository ticketRepository,
+        IPaymentRepository paymentRepository)
     {
         _stripe = stripeOptions.Value;
-        _cartService = cartService;
+
+        _orderRepository = orderRepository;
+        _seatRepository = seatRepository;
+        _ticketRepository = ticketRepository;
+        _paymentRepository = paymentRepository;
 
         StripeConfiguration.ApiKey = _stripe.SecretKey;
     }
 
-    public async Task<ApiResponse> CreateCheckoutSessionAsync()
+    public async Task<ApiResponse> ConfirmPaymentAsync(string sessionId)
     {
-        var cartResult = await _cartService.GetCartAsync();
+        var sessionService = new SessionService();
 
-        if (cartResult.Data is not CartResponseDto cart)
+        var session = await sessionService.GetAsync(sessionId);
+
+        if (session.PaymentStatus != "paid")
         {
             return new ApiResponse
             {
                 StatusCode = 400,
-                Message = "Cart is empty."
+                Message = "Payment not completed."
+            };
+        }
+
+        var orderId = Guid.Parse(session.Metadata["OrderId"]);
+
+        var order = await _orderRepository.GetByIdAsync(
+            orderId,
+            include: q => q
+                .Include(x => x.OrderItems)
+                    .ThenInclude(x => x.Seat)
+                        .ThenInclude(x => x.TicketType));
+
+        if (order == null)
+        {
+            return new ApiResponse
+            {
+                StatusCode = 404,
+                Message = "Order not found."
+            };
+        }
+
+        order.Status = OrderStatus.Completed;
+
+        await _paymentRepository.AddAsync(new Payment
+        {
+            OrderId = order.Id,
+            Amount = order.TotalPrice,
+            TransactionId = session.PaymentIntentId!,
+            Status = PaymentStatus.Completed
+        });
+
+        foreach (var item in order.OrderItems)
+        {
+            item.Seat.IsAvailable = false;
+
+            await _ticketRepository.AddAsync(new Ticket
+            {
+                SeatId = item.SeatId,
+                TicketTypeId = item.Seat.TicketTypeId,
+                Status = TicketStatus.Active,
+                QrCode = Guid.NewGuid().ToString()
+            });
+        }
+
+        await _orderRepository.SaveChangesAsync();
+
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Message = "Payment confirmed successfully."
+        };
+    }
+    public async Task<ApiResponse> CreateCheckoutSessionAsync(Guid orderId)
+    {
+        var order = await _orderRepository.GetByIdAsync(
+            orderId,
+            include: q => q
+                .Include(x => x.OrderItems)
+                    .ThenInclude(x => x.Seat)
+                        .ThenInclude(x => x.TicketType)
+                            .ThenInclude(x => x.Event)
+        );
+
+        if (order == null)
+        {
+            return new ApiResponse
+            {
+                StatusCode = 404,
+                Message = "Order not found."
             };
         }
 
         var lineItems = new List<SessionLineItemOptions>();
 
-        foreach (var item in cart.Items)
+        foreach (var item in order.OrderItems)
         {
             lineItems.Add(new SessionLineItemOptions
             {
-                Quantity = item.Quantity,
+                Quantity = 1,
+
                 PriceData = new SessionLineItemPriceDataOptions
                 {
                     Currency = "azn",
+
                     UnitAmountDecimal = item.Price * 100,
+
                     ProductData = new SessionLineItemPriceDataProductDataOptions
                     {
-                        Name = item.EventName
+                        Name = item.Seat.TicketType.Event.Name,
+
+                        Description = $"Seat {item.Seat.Row}-{item.Seat.Number}"
                     }
                 }
             });
@@ -59,13 +148,22 @@ public class PaymentService : IPaymentService
         var options = new SessionCreateOptions
         {
             Mode = "payment",
-            SuccessUrl = "http://localhost:5173/payment-success",
-            CancelUrl = "http://localhost:5173/cart",
-            LineItems = lineItems
+
+            SuccessUrl = "https://localhost:5173/payment/success?session_id={CHECKOUT_SESSION_ID}",
+
+            CancelUrl = "https://localhost:5173/payment/cancel",
+
+            LineItems = lineItems,
+
+            Metadata = new Dictionary<string, string>
+    {
+        { "OrderId", order.Id.ToString() }
+    }
         };
 
-        var sessionService = new SessionService();
-        var session = await sessionService.CreateAsync(options);
+        var service = new SessionService();
+
+        var session = await service.CreateAsync(options);
 
         return new ApiResponse
         {

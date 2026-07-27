@@ -6,7 +6,6 @@ import Footer from "../../components/Footer/Footer";
 
 import seatService from "../../services/seatService";
 import cartService from "../../services/cartService";
-
 import styles from "./SeatSelection.module.css";
 
 export default function SeatSelection() {
@@ -50,7 +49,7 @@ export default function SeatSelection() {
 
     try {
 
-      const data = await seatService.getByEvent(id);
+      const data = await seatService.getSeatsByEvent(id);
 
       setSeatData(groupSeats(data));
 
@@ -157,11 +156,15 @@ export default function SeatSelection() {
 
     } catch (error) {
 
-      console.log(error);
+        console.log(error);
 
-      alert("Failed to add seats to cart.");
+        console.log(error.response);
 
-    }
+        console.log(error.response?.data);
+
+        alert(error.response?.data?.message ?? "Failed to add seats to cart.");
+
+      }
 
   };
   return (

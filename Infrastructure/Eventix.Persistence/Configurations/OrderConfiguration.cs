@@ -10,5 +10,15 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
     {
         builder.Property(x => x.TotalPrice)
                .HasColumnType("decimal(18,2)");
+
+        builder.HasOne(x => x.User)
+               .WithMany()
+               .HasForeignKey(x => x.UserId)
+               .OnDelete(DeleteBehavior.NoAction);
+
+        builder.HasMany(x => x.OrderItems)
+               .WithOne(x => x.Order)
+               .HasForeignKey(x => x.OrderId)
+               .OnDelete(DeleteBehavior.Cascade);
     }
 }

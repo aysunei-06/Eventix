@@ -2,9 +2,9 @@
 
 public record GetOrderItemDto
 (
-    Guid TicketId,
-    string TicketNumber,
-    string EventTitle,
+    Guid SeatId,
+    string SeatNumber,
+    string EventName,
     string TicketType,
     decimal Price
 );

@@ -4,7 +4,7 @@ namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IOrderService
 {
-    Task<ApiResponse> CreateAsync(CreateOrderDto dto);
+    Task<ApiResponse> CreateAsync();
 
     Task<ApiResponse> GetAllAsync();
 

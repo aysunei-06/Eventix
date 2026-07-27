@@ -20,21 +20,21 @@ export default function Cart() {
     loadCart();
   }, []);
 
-  const loadCart = async () => {
+ const loadCart = async () => {
 
-    try {
+  try {
 
-      const data = await cartService.getCart();
+    const data = await cartService.getCart();
 
-      setCart(data);
+    setCart(data.items ?? []);
 
-    } catch (err) {
+  } catch (err) {
 
-      console.log(err);
+    console.log(err);
 
-    }
+  }
 
-  };
+};
 
   const removeSeat = async (seatId) => {
 
@@ -115,18 +115,9 @@ export default function Cart() {
 
                     <h3>{item.eventName}</h3>
 
-                    <p>
-
-                      Seat {item.row}
-                      {item.number}
-
-                    </p>
-
-                    <small>
-
-                      {item.ticketType}
-
-                    </small>
+                  <p>
+                    Seat {item.seatNumber}
+                  </p>
 
                   </div>
 

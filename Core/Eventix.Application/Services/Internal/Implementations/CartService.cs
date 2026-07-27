@@ -43,9 +43,10 @@ public class CartService(
         var cart = await cartRepository.GetAsync(
             x => x.UserId == user.Id,
             include: q => q
-                .Include(x => x.CartItems)
-                .ThenInclude(x => x.Seat)
-                .ThenInclude(x => x.TicketType),
+    .Include(x => x.CartItems)
+        .ThenInclude(x => x.Seat)
+            .ThenInclude(x => x.TicketType)
+                .ThenInclude(x => x.Event),
             enableTracking: false);
 
         if (cart == null)
@@ -211,6 +212,7 @@ public class CartService(
 
         if (cart == null)
         {
+
             return new ApiResponse
             {
                 StatusCode = 404,

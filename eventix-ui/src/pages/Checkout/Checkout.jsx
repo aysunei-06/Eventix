@@ -5,8 +5,9 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 
 import cartService from "../../services/cartService";
-
-import styles from "./Checkout.module.css";
+import orderService from "../../services/orderService";
+import paymentService from "../../services/paymentService";
+import styles from "./Checkout.module.css"; 
 
 export default function Checkout() {
 
@@ -20,21 +21,32 @@ export default function Checkout() {
     loadCart();
   }, []);
 
-  const loadCart = async () => {
+const loadCart = async () => {
+  try {
+    const data = await cartService.getCart();
 
-    try {
+    setCart(data.items ?? []);
 
-      const data = await cartService.getCart();
+  } catch (err) {
+    console.log(err);
+  }
+};
+const handlePayment = async () => {
+  try {
+    const orderId = await orderService.createOrder();
 
-      setCart(data);
+    console.log("ORDER ID:", orderId);
 
-    } catch (err) {
+    const paymentUrl = await paymentService.checkout(orderId);
 
-      console.log(err);
+    window.location.href = paymentUrl;
 
-    }
-
-  };
+  } catch (error) {
+    console.log(error.response);
+    console.log(error.response?.config?.url);
+    console.log(error.response?.data);
+  }
+};
 
   const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -101,10 +113,7 @@ export default function Checkout() {
                   </strong>
 
                   <p>
-
-                    Seat {item.row}
-                    {item.number}
-
+                    Seat {item.seatNumber}
                   </p>
 
                 </div>
@@ -143,12 +152,12 @@ export default function Checkout() {
 
             </div>
 
-            <button
-              className={styles.payBtn}
-              onClick={() => navigate("/payment")}
-            >
-              Continue to Payment
-            </button>
+           <button
+            className={styles.payBtn}
+            onClick={handlePayment}
+          >
+            Pay Securely
+          </button>
 
           </div>
 

@@ -12,6 +12,7 @@ namespace Eventix.Domain.Enums
         Success,
         Failed,
         Refunded,
-        Completed
+        Completed,
+        Paid
     }
 }

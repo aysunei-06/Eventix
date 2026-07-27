@@ -13,6 +13,8 @@ import About from "../pages/About/About";
 import Contact from "../pages/Contact/Contact";
 import Profile from "../pages/Profile/Profile";
 import Cart from "../pages/Cart/Cart";
+import Checkout from "../pages/Checkout/Checkout";
+import PaymentSuccess from "../pages/PaymentSuccess/PaymentSuccess";
 
 export default function AppRouter() {
   return (
@@ -25,6 +27,11 @@ export default function AppRouter() {
         path="/events/:id/seats"
         element={<SeatSelection />}
       />
+      <Route
+          path="/payment/success"
+          element={<PaymentSuccess />}
+      />
+      <Route path="/checkout" element={<Checkout />} />
 
       <Route path="/cart" element={<Cart />} />
 

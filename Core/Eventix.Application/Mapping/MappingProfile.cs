@@ -1,5 +1,7 @@
 ﻿
 
+using Eventix.Application.Dtos.OrderItem.Response;
+
 namespace Eventix.Application.Mapping;
 
 public class MappingProfile : Profile
@@ -79,11 +81,23 @@ public class MappingProfile : Profile
         CreateMap<Ticket, UpdateTicketDto>().ReverseMap();
 
         // Order
-        CreateMap<Order, GetOrderListDto>().ReverseMap();
-        CreateMap<Order, GetOrderDetailDto>().ReverseMap();
+        CreateMap<Order, GetOrderListDto>();
+
+        CreateMap<Order, GetOrderDetailDto>();
+
         CreateMap<Order, CreateOrderDto>().ReverseMap();
 
-        // OrderItem
+        CreateMap<OrderItem, GetOrderItemDto>()
+       .ForCtorParam("SeatId",
+           opt => opt.MapFrom(x => x.SeatId))
+       .ForCtorParam("SeatNumber",
+           opt => opt.MapFrom(x => $"{x.Seat.Row}-{x.Seat.Number}"))
+       .ForCtorParam("EventName",
+           opt => opt.MapFrom(x => x.Seat.TicketType.Event.Name))
+       .ForCtorParam("TicketType",
+           opt => opt.MapFrom(x => x.Seat.TicketType.Name))
+       .ForCtorParam("Price",
+           opt => opt.MapFrom(x => x.Price));
         CreateMap<OrderItem, CreateOrderItemDto>().ReverseMap();
 
         // Payment
