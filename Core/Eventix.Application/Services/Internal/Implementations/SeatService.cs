@@ -5,6 +5,7 @@ using Eventix.Application.Exceptions;
 using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Entities;
 using Eventix.Domain.Interfaces.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
@@ -77,5 +78,20 @@ public class SeatService : ISeatService
         await _seatRepository.SaveChangesAsync();
 
         return new ApiResponse(200, null, "Deleted successfully.");
+    }
+    public async Task<ApiResponse> GetByEventAsync(Guid eventId)
+    {
+        var seats = await _seatRepository.GetAllAsync(
+            x => x.TicketType.EventId == eventId,
+            include: q => q.Include(x => x.TicketType)
+        );
+
+        var data = _mapper.Map<List<GetSeatListDto>>(seats);
+
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Data = data
+        };
     }
 }

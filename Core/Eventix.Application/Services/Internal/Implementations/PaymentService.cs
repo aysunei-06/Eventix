@@ -1,63 +1,76 @@
-﻿using AutoMapper;
-using Eventix.Application.Dtos.Payment.Response;
-using Eventix.Application.Exceptions;
-using Eventix.Application.Services.Internal.Interfaces;
-using Eventix.Domain.Enums;
-using Eventix.Domain.Interfaces.Repositories;
+﻿using Eventix.Application.Dtos.Cart.Response;
+using Eventix.Application.Services.External.Interfaces;
+using Eventix.Application.Services.Internal.Implementations;
+using Eventix.Application.Settings;
+using Microsoft.Extensions.Options;
 using Shopify.Application.Responses;
+using Stripe;
+using Stripe.Checkout;
 
-namespace Eventix.Application.Services.Internal.Implementations;
+namespace Eventix.Application.Services.External.Implementations;
 
 public class PaymentService : IPaymentService
 {
-    private readonly IPaymentRepository _paymentRepository;
-    private readonly IMapper _mapper;
+    private readonly StripeSettings _stripe;
+    private readonly ICartService _cartService;
 
     public PaymentService(
-        IPaymentRepository paymentRepository,
-        IMapper mapper)
+        IOptions<StripeSettings> stripeOptions,
+        ICartService cartService)
     {
-        _paymentRepository = paymentRepository;
-        _mapper = mapper;
+        _stripe = stripeOptions.Value;
+        _cartService = cartService;
+
+        StripeConfiguration.ApiKey = _stripe.SecretKey;
     }
 
-    public async Task<ApiResponse> GetAllAsync()
+    public async Task<ApiResponse> CreateCheckoutSessionAsync()
     {
-        var payments = await _paymentRepository.GetAllAsync();
+        var cartResult = await _cartService.GetCartAsync();
 
-        var data = _mapper.Map<List<GetPaymentListDto>>(payments);
+        if (cartResult.Data is not CartResponseDto cart)
+        {
+            return new ApiResponse
+            {
+                StatusCode = 400,
+                Message = "Cart is empty."
+            };
+        }
 
-        return new ApiResponse(200, data, null);
-    }
+        var lineItems = new List<SessionLineItemOptions>();
 
-    public async Task<ApiResponse> GetByIdAsync(Guid id)
-    {
-        var payment = await _paymentRepository.GetByIdAsync(id);
+        foreach (var item in cart.Items)
+        {
+            lineItems.Add(new SessionLineItemOptions
+            {
+                Quantity = item.Quantity,
+                PriceData = new SessionLineItemPriceDataOptions
+                {
+                    Currency = "azn",
+                    UnitAmountDecimal = item.Price * 100,
+                    ProductData = new SessionLineItemPriceDataProductDataOptions
+                    {
+                        Name = item.EventName
+                    }
+                }
+            });
+        }
 
-        if (payment is null)
-            throw new NotFoundException("Payment not found.");
+        var options = new SessionCreateOptions
+        {
+            Mode = "payment",
+            SuccessUrl = "http://localhost:5173/payment-success",
+            CancelUrl = "http://localhost:5173/cart",
+            LineItems = lineItems
+        };
 
-        var data = _mapper.Map<GetPaymentDetailDto>(payment);
+        var sessionService = new SessionService();
+        var session = await sessionService.CreateAsync(options);
 
-        return new ApiResponse(200, data, null);
-    }
-
-    public async Task<ApiResponse> VerifyPaymentAsync(Guid paymentId)
-    {
-        var payment = await _paymentRepository.GetByIdAsync(paymentId);
-
-        if (payment is null)
-            throw new NotFoundException("Payment not found.");
-
-        if (payment.Status == PaymentStatus.Completed)
-            throw new BadRequestException("Payment has already been verified.");
-
-        payment.Status = PaymentStatus.Completed;
-
-        _paymentRepository.Update(payment);
-
-        await _paymentRepository.SaveChangesAsync();
-
-        return new ApiResponse(200, null, "Payment verified successfully.");
+        return new ApiResponse
+        {
+            StatusCode = 200,
+            Data = session.Url
+        };
     }
 }

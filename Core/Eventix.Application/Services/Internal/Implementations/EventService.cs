@@ -81,7 +81,14 @@ public class EventService : IEventService
 
     public async Task<ApiResponse> GetByIdAsync(Guid id)
     {
-        var entity = await _eventRepository.GetByIdAsync(id);
+        var entity = await _eventRepository.GetByIdAsync(
+            id,
+            include: q => q
+                .Include(x => x.Category)
+                .Include(x => x.Organizer)
+                .Include(x => x.Venue)
+                .Include(x => x.Hall)
+        );
 
         if (entity is null)
             throw new NotFoundException("Event not found.");

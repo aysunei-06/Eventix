@@ -1,6 +1,7 @@
 ﻿using Eventix.Application.Dtos.Seat.Request;
 using Eventix.Application.Dtos.Seat.Response;
 using Eventix.Application.Services.Internal.Interfaces;
+using Shopify.Application.Responses;
 
 public interface ISeatService
     : IGenericService<
@@ -9,4 +10,5 @@ public interface ISeatService
         GetSeatListDto,
         GetSeatListDto>
 {
+    Task<ApiResponse> GetByEventAsync(Guid eventId);
 }

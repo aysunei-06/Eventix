@@ -123,15 +123,12 @@ export default function EventDetail() {
 
               <div className={styles.buttons}>
 
-                <button
-                  className={styles.buy}
-                  onClick={() =>
-                    navigate(`/seat-selection/${event.id}`)
-                  }
-                >
-                  Buy Ticket
-                </button>
-
+              <button
+                className={styles.buy}
+                onClick={() => navigate(`/events/${event.id}/seats`)}
+              >
+                Buy Ticket
+              </button>
                 <button className={styles.favorite}>
                   ❤ Favorite
                 </button>

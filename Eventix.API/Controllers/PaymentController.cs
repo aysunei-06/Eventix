@@ -1,39 +1,26 @@
-﻿using Eventix.Application.Services.Internal.Interfaces;
+﻿using Eventix.Application.Services.External.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Eventix.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class PaymentController : ControllerBase
 {
-    private readonly IPaymentService _service;
+    private readonly IPaymentService _paymentService;
 
-    public PaymentController(IPaymentService service)
+    public PaymentController(IPaymentService paymentService)
     {
-        _service = service;
+        _paymentService = paymentService;
     }
 
-    [HttpGet]
-    public async Task<IActionResult> GetAll()
+    [HttpPost("checkout")]
+    public async Task<IActionResult> Checkout()
     {
-        var result = await _service.GetAllAsync();
+        var result = await _paymentService.CreateCheckoutSessionAsync();
 
         return StatusCode(result.StatusCode, result);
     }
-
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(Guid id)
-    {
-        var result = await _service.GetByIdAsync(id);
-
-        return StatusCode(result.StatusCode, result);
-    }
-    [HttpPatch("{id}/verify")]
-public async Task<IActionResult> Verify(Guid id)
-{
-    var result = await _service.VerifyPaymentAsync(id);
-
-    return StatusCode(result.StatusCode, result);
-}
 }

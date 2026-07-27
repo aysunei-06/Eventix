@@ -374,7 +374,7 @@ namespace Eventix.Persistence.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<Guid>("TicketId")
+                    b.Property<Guid>("SeatId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -384,7 +384,7 @@ namespace Eventix.Persistence.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.HasIndex("TicketId");
+                    b.HasIndex("SeatId");
 
                     b.ToTable("OrderItems");
                 });
@@ -926,15 +926,15 @@ namespace Eventix.Persistence.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("Eventix.Domain.Entities.Ticket", "Ticket")
+                    b.HasOne("Eventix.Domain.Entities.Seat", "Seat")
                         .WithMany()
-                        .HasForeignKey("TicketId")
+                        .HasForeignKey("SeatId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Order");
 
-                    b.Navigation("Ticket");
+                    b.Navigation("Seat");
                 });
 
             modelBuilder.Entity("Eventix.Domain.Entities.Payment", b =>

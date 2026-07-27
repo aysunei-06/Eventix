@@ -16,7 +16,7 @@ public class SeatController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateSeatDto dto)
+    public async Task<IActionResult> Create([FromForm] CreateSeatDto dto)
     {
         var result = await _service.CreateAsync(dto);
 
@@ -24,7 +24,7 @@ public class SeatController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateSeatDto dto)
+    public async Task<IActionResult> Update(Guid id, [FromForm] UpdateSeatDto dto)
     {
         dto = dto with { Id = id };
 
@@ -54,6 +54,13 @@ public class SeatController : ControllerBase
     {
         var result = await _service.GetByIdAsync(id);
 
+        return StatusCode(result.StatusCode, result);
+    }
+
+    [HttpGet("event/{eventId}")]
+    public async Task<IActionResult> GetByEvent(Guid eventId)
+    {
+        var result = await _service.GetByEventAsync(eventId);
         return StatusCode(result.StatusCode, result);
     }
 }

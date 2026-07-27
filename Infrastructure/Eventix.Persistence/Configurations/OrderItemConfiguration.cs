@@ -16,9 +16,9 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
                .HasForeignKey(x => x.OrderId)
                .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasOne(x => x.Ticket)
+        builder.HasOne(x => x.Seat)
                .WithMany()
-               .HasForeignKey(x => x.TicketId)
+               .HasForeignKey(x => x.SeatId)
                .OnDelete(DeleteBehavior.NoAction);
     }
 }

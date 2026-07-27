@@ -30,16 +30,35 @@ public class MappingProfile : Profile
         CreateMap<Hall, UpdateHallDto>().ReverseMap();
 
         // Seat
-        CreateMap<Seat, GetSeatListDto>().ReverseMap();
+        CreateMap<Seat, GetSeatListDto>()
+          .ForCtorParam(
+              "TicketType",
+              opt => opt.MapFrom(x => x.TicketType.Name)
+          )
+          .ForCtorParam(
+              "Price",
+              opt => opt.MapFrom(x => x.TicketType.Price)
+          );
         CreateMap<Seat, CreateSeatDto>().ReverseMap();
         CreateMap<Seat, UpdateSeatDto>().ReverseMap();
 
         // Event
         CreateMap<Event, GetEventListDto>()
-    .ForCtorParam("VenueName",
-        opt => opt.MapFrom(x => x.Venue.Name));
-        CreateMap<Event, GetEventDetailDto>().ReverseMap();
+            .ForCtorParam("VenueName",
+                opt => opt.MapFrom(x => x.Venue.Name));
+
+        CreateMap<Event, GetEventDetailDto>()
+            .ForCtorParam("Category",
+                opt => opt.MapFrom(x => x.Category.Name))
+            .ForCtorParam("Organizer",
+                opt => opt.MapFrom(x => x.Organizer.CompanyName))
+            .ForCtorParam("Venue",
+                opt => opt.MapFrom(x => x.Venue.Name))
+            .ForCtorParam("Hall",
+                opt => opt.MapFrom(x => x.Hall.Name));
+
         CreateMap<Event, CreateEventDto>().ReverseMap();
+
         CreateMap<Event, UpdateEventDto>().ReverseMap();
 
         // EventImage

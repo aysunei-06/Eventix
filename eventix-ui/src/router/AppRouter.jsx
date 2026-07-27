@@ -8,10 +8,11 @@ import ResetPassword from "../pages/ResetPassword/ResetPassword";
 import VerifyEmail from "../pages/VerifyEmail/VerifyEmail";
 import Events from "../pages/Events/Events";
 import EventDetail from "../pages/EventDetail/EventDetail";
+import SeatSelection from "../pages/SeatSelection/SeatSelection";
 import About from "../pages/About/About";
 import Contact from "../pages/Contact/Contact";
 import Profile from "../pages/Profile/Profile";
-import SeatSelection from "../pages/SeatSelection/SeatSelection";
+import Cart from "../pages/Cart/Cart";
 
 export default function AppRouter() {
   return (
@@ -20,6 +21,12 @@ export default function AppRouter() {
 
       <Route path="/events" element={<Events />} />
       <Route path="/event/:id" element={<EventDetail />} />
+      <Route
+        path="/events/:id/seats"
+        element={<SeatSelection />}
+      />
+
+      <Route path="/cart" element={<Cart />} />
 
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
@@ -43,10 +50,6 @@ export default function AppRouter() {
 
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
-      <Route
-        path="/events/:id/seats"
-        element={<SeatSelection />}
-      />
     </Routes>
   );
 }

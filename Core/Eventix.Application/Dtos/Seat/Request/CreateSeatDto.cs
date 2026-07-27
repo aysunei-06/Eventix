@@ -4,5 +4,6 @@ public record CreateSeatDto
 (
     string Row,
     int Number,
-    Guid HallId
+    Guid HallId,
+    Guid TicketTypeId
 );

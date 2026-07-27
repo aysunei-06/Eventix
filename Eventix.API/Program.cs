@@ -23,7 +23,8 @@ namespace Eventix.API
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
 
-            
+            builder.Services.Configure<StripeSettings>(
+    builder.Configuration.GetSection("Stripe"));
             builder.Services.AddSwaggerGen(options =>
             {
                 options.SwaggerDoc("v1", new OpenApiInfo { Title = "Eventix API", Version = "v1" });
