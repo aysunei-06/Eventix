@@ -1,0 +1,38 @@
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:32px;
+    margin-bottom:8px;
+    color:#0f172a;
+}
+
+.header p{
+    color:#64748b;
+}
+
+.button{
+    background:#7c3aed;
+    color:white;
+
+    border:none;
+
+    padding:14px 22px;
+
+    border-radius:12px;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.button:hover{
+    background:#6d28d9;
+}

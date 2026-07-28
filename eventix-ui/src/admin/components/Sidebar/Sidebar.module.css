@@ -1,0 +1,123 @@
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  width: 270px;
+  height: 100vh;
+
+  background: #0f172a;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px 18px;
+
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding-bottom:28px;
+    margin-bottom:30px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo small{
+    display:block;
+    color:#94A3B8;
+    font-size:12px;
+    margin-top:2px;
+}
+
+.logo span{
+    width:52px;
+    height:52px;
+    min-width:52px;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#7C3AED,#9333EA);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#fff;
+    font-size:24px;
+    font-weight:700;
+}
+
+.logo h2{
+    margin:0;
+    color:white;
+    font-size:28px;
+    font-weight:700;
+}
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    flex:1;
+}
+
+.link{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    height:50px;
+
+    padding:0 16px;
+
+    color:#CBD5E1;
+    text-decoration:none;
+
+    border-radius:12px;
+
+    transition:.25s;
+}
+
+.link:hover{
+    background:#1E293B;
+    color:white;
+}
+
+.active{
+    background:linear-gradient(135deg,#7C3AED,#9333EA);
+    color:white;
+    box-shadow:0 8px 20px rgba(124,58,237,.35);
+}
+
+.logout{
+    margin-top:20px;
+
+    height:50px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#DC2626;
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+
+    cursor:pointer;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.logout:hover{
+    background:#B91C1C;
+}

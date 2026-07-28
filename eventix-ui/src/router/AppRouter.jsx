@@ -15,6 +15,11 @@ import Profile from "../pages/Profile/Profile";
 import Cart from "../pages/Cart/Cart";
 import Checkout from "../pages/Checkout/Checkout";
 import PaymentSuccess from "../pages/PaymentSuccess/PaymentSuccess";
+import AdminLayout from "../admin/layout/AdminLayout";
+import Dashboard from "../admin/pages/Dashboard/Dashboard";
+import Category from "../admin/pages/Category/Category";
+import Event from "../admin/pages/Event/Event";
+
 
 export default function AppRouter() {
   return (
@@ -57,6 +62,12 @@ export default function AppRouter() {
 
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
+
+      <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="events" element={<Event />} />
+          <Route path="categories" element={<Category />} />
+      </Route>
     </Routes>
   );
 }
