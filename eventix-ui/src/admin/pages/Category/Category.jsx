@@ -1,16 +1,10 @@
 import { Search, Plus, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import styles from "./Category.module.css";
-import {
-  getCategories,
-  createCategory,
-  updateCategory,
-  deleteCategory,
-} from "../../../services/categoryService";
+import categoryService from "../../../services/categoryService";
 
 import CategoryModal from "../../components/CategoryModal/CategoryModal";
 import DeleteModal from "../../components/DeleteModal/DeleteModal";
-
 
 export default function Category() {
   const [categories, setCategories] = useState([]);
@@ -22,7 +16,6 @@ export default function Category() {
   const [selectedCategory, setSelectedCategory] = useState(null);
 
   const [deleteOpen, setDeleteOpen] = useState(false);
-
   const [deleteId, setDeleteId] = useState(null);
 
   useEffect(() => {
@@ -31,8 +24,8 @@ export default function Category() {
 
   const loadCategories = async () => {
     try {
-      const response = await getCategories();
-      setCategories(response.data);
+      const response = await categoryService.getAll();
+      setCategories(response);
     } catch (error) {
       console.error(error);
     } finally {
@@ -43,36 +36,35 @@ export default function Category() {
   const handleSave = async (category) => {
     try {
       if (category.id) {
-        await updateCategory(category.id, {
+        await categoryService.update(category.id, {
           name: category.name,
         });
       } else {
-        await createCategory({
+        await categoryService.create({
           name: category.name,
         });
       }
 
       setOpen(false);
       setSelectedCategory(null);
-
       loadCategories();
     } catch (error) {
       console.error(error);
     }
   };
 
-const confirmDelete = async () => {
-  try {
-    await deleteCategory(deleteId);
+  const confirmDelete = async () => {
+    try {
+      await categoryService.delete(deleteId);
 
-    setDeleteOpen(false);
-    setDeleteId(null);
+      setDeleteOpen(false);
+      setDeleteId(null);
 
-    loadCategories();
-  } catch (error) {
-    console.error(error);
-  }
-};
+      loadCategories();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const filteredCategories = categories.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
@@ -129,7 +121,6 @@ const confirmDelete = async () => {
               filteredCategories.map((item) => (
                 <tr key={item.id}>
                   <td>{item.id}</td>
-
                   <td>{item.name}</td>
 
                   <td>
@@ -144,15 +135,15 @@ const confirmDelete = async () => {
                         <Pencil size={17} />
                       </button>
 
-                    <button
+                      <button
                         className={styles.delete}
                         onClick={() => {
-                            setDeleteId(item.id);
-                            setDeleteOpen(true);
+                          setDeleteId(item.id);
+                          setDeleteOpen(true);
                         }}
-                        >
+                      >
                         <Trash2 size={17} />
-                    </button>
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -177,14 +168,15 @@ const confirmDelete = async () => {
         }}
         onSave={handleSave}
       />
+
       <DeleteModal
         open={deleteOpen}
         onClose={() => {
-            setDeleteOpen(false);
-            setDeleteId(null);
+          setDeleteOpen(false);
+          setDeleteId(null);
         }}
         onConfirm={confirmDelete}
-        />
+      />
     </div>
   );
 }

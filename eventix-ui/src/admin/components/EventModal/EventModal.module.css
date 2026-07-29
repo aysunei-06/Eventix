@@ -1,0 +1,160 @@
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+}
+
+.modal{
+    width:700px;
+    max-width:90%;
+    max-height:90vh;
+    overflow-y:auto;
+    background:#1f2937;
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h2{
+    color:#fff;
+    font-size:24px;
+    font-weight:700;
+}
+
+.closeBtn{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:10px;
+    background:#374151;
+    color:#fff;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+.closeBtn:hover{
+    background:#ef4444;
+}
+
+.body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.group{
+    display:flex;
+    flex-direction:column;
+}
+
+.group label{
+    color:#d1d5db;
+    font-size:14px;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.group input,
+.group textarea,
+.group select{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #374151;
+    border-radius:10px;
+    background:#111827;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    transition:.3s;
+}
+
+.group textarea{
+    resize:vertical;
+    min-height:110px;
+}
+
+.group textarea,
+.group:first-child{
+    grid-column:1/3;
+}
+
+.group input:focus,
+.group textarea:focus,
+.group select:focus{
+    border-color:#3b82f6;
+}
+
+.footer{
+    margin-top:28px;
+    display:flex;
+    justify-content:flex-end;
+    gap:14px;
+}
+
+.cancelBtn{
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    background:#374151;
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cancelBtn:hover{
+    background:#4b5563;
+}
+
+.saveBtn{
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:#fff;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.saveBtn:hover{
+    background:#1d4ed8;
+}
+
+@media(max-width:768px){
+
+    .modal{
+        width:95%;
+        padding:18px;
+    }
+
+    .body{
+        grid-template-columns:1fr;
+    }
+
+    .group textarea,
+    .group:first-child{
+        grid-column:auto;
+    }
+
+    .footer{
+        flex-direction:column;
+    }
+
+    .cancelBtn,
+    .saveBtn{
+        width:100%;
+    }
+
+}

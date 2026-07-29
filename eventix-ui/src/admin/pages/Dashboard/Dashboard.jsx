@@ -7,6 +7,7 @@ import {
 
 import StatCard from "../../components/StatCard/StatCard";
 import styles from "./Dashboard.module.css";
+import RevenueChart from "../../components/RevenueChart/RevenueChart";
 
 export default function Dashboard() {
   return (
@@ -57,9 +58,7 @@ export default function Dashboard() {
         <div className={styles.bigCard}>
           <h3>Revenue Overview</h3>
 
-          <div className={styles.chartPlaceholder}>
-            Revenue Chart
-          </div>
+          <RevenueChart />
         </div>
 
         <div className={styles.smallCard}>
@@ -122,7 +121,7 @@ export default function Dashboard() {
             </tr>
 
             <tr>
-              <td>Leyla</td>
+              <td>Fatime</td>
               <td>Jazz Night</td>
               <td><span className={styles.success}>Paid</span></td>
               <td>$95</td>

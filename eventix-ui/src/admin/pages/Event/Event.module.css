@@ -1,0 +1,188 @@
+.events{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+}
+
+.header h1{
+    font-size:32px;
+    color:#111827;
+    margin-bottom:6px;
+}
+
+.header p{
+    color:#6b7280;
+    font-size:15px;
+}
+
+.createBtn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    border:none;
+    outline:none;
+
+    background:#7c3aed;
+    color:#fff;
+
+    padding:12px 22px;
+    border-radius:12px;
+
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.createBtn:hover{
+    background:#6d28d9;
+}
+
+.toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.searchBox{
+    width:420px;
+    height:50px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    background:#fff;
+
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+
+    padding:0 18px;
+}
+
+.searchBox input{
+    flex:1;
+
+    border:none;
+    outline:none;
+
+    background:transparent;
+
+    font-size:15px;
+}
+.tableCard{
+    background:#fff;
+
+    border-radius:18px;
+
+    border:1px solid #ececec;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#f9fafb;
+}
+
+th{
+    padding:18px;
+    text-align:left;
+    color:#6b7280;
+    font-size:14px;
+    font-weight:600;
+}
+
+td{
+    padding:18px;
+    border-top:1px solid #f3f4f6;
+    color:#111827;
+    vertical-align:middle;
+}
+
+tbody tr{
+    transition:.25s;
+}
+
+tbody tr:hover{
+    background:#f8fafc;
+}
+
+.poster{
+    width:75px;
+    height:95px;
+
+    border-radius:12px;
+
+    object-fit:cover;
+}
+
+.active{
+
+    background:#dcfce7;
+    color:#16a34a;
+
+    font-weight:600;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+.editBtn,
+.deleteBtn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.editBtn{
+    background:#eff6ff;
+    color:#2563eb;
+}
+
+.editBtn:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+.deleteBtn{
+    background:#fef2f2;
+    color:#dc2626;
+}
+
+.deleteBtn:hover{
+    background:#dc2626;
+    color:#fff;
+}

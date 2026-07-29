@@ -1,22 +1,31 @@
-import axios from "axios";
+import api from "./api";
 
-const API_URL = "https://localhost:7192/api/categories"; // Öz API portunu yaz
+const categoryService = {
 
-export const getCategories = async () => {
-  const response = await axios.get(API_URL);
-  return response.data;
+    getAll: async () => {
+        const { data } = await api.get("/Category");
+        return data;
+    },
+
+    getById: async (id) => {
+        const { data } = await api.get(`/Category/${id}`);
+        return data;
+    },
+
+    create: async (payload) => {
+        const { data } = await api.post("/Category", payload);
+        return data;
+    },
+
+    update: async (id, payload) => {
+        const { data } = await api.put(`/Category/${id}`, payload);
+        return data;
+    },
+
+    delete: async (id) => {
+        await api.delete(`/Category/${id}`);
+    }
+
 };
 
-export const createCategory = async (data) => {
-  const response = await axios.post(API_URL, data);
-  return response.data;
-};
-
-export const updateCategory = async (id, data) => {
-  const response = await axios.put(`${API_URL}/${id}`, data);
-  return response.data;
-};
-
-export const deleteCategory = async (id) => {
-  await axios.delete(`${API_URL}/${id}`);
-};
+export default categoryService;
