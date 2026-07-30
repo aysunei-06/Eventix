@@ -13,13 +13,10 @@ export default function Topbar() {
       </div>
 
       <div className={styles.right}>
-        <button className={styles.createBtn}>
-          <Plus size={18} />
-          Create Event
-        </button>
-
         <div className={styles.profile}>
-          <UserCircle2 size={44} />
+          <div className={styles.avatar}>
+            A
+          </div>
 
           <div>
             <h4>Admin</h4>

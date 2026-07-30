@@ -30,18 +30,20 @@ export default function Sidebar() {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}>
-        <span>E</span>
-        <div>
-            <h2>Eventix</h2>
-            <small>Admin Panel</small>
+        <div className={styles.logoIcon}>🎟️</div>
+
+        <div className={styles.logoText}>
+          <h2>Eventix</h2>
+          <small>Management</small>
         </div>
-      </div>     
+      </div>
 
       <nav className={styles.menu}>
         {menus.map((item) => (
           <NavLink
             key={item.title}
             to={item.path}
+            end={item.path === "/admin"}
             className={({ isActive }) =>
               isActive
                 ? `${styles.link} ${styles.active}`
@@ -56,7 +58,7 @@ export default function Sidebar() {
 
       <button className={styles.logout}>
         <LogOut size={18} />
-        Logout
+        <span>Logout</span>
       </button>
     </aside>
   );

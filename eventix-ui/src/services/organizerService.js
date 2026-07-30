@@ -1,7 +1,7 @@
 import api from "./api";
 
 const organizerService = {
-        getAll: async () => {
+    getAll: async () => {
         const response = await api.get("/Organizer");
         return response.data.data;
     },
@@ -24,7 +24,7 @@ const organizerService = {
     delete: async (id) => {
         const response = await api.delete(`/Organizer/${id}`);
         return response.data;
-    },
+    }
 };
 
 export default organizerService;

@@ -1,25 +1,22 @@
 import api from "./api";
 
+const endpoint = "/Order";
+
 const orderService = {
+    getAll: async () => {
+        const response = await api.get(endpoint);
+        return response.data.data;
+    },
 
-  createOrder: async () => {
-    const response = await api.post("/Order");
+    getById: async (id) => {
+        const response = await api.get(`${endpoint}/${id}`);
+        return response.data.data;
+    },
 
-    return response.data.data;
-  },
-
-  getOrders: async () => {
-    const response = await api.get("/Order");
-
-    return response.data.data;
-  },
-
-  getOrderById: async (id) => {
-    const response = await api.get(`/Order/${id}`);
-
-    return response.data.data;
-  },
-
+    delete: async (id) => {
+        const response = await api.delete(`${endpoint}/${id}`);
+        return response.data;
+    },
 };
 
 export default orderService;

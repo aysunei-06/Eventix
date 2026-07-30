@@ -12,10 +12,17 @@ public record GetEventDetailDto
     EventStatus Status,
     DateTime StartDate,
     DateTime EndDate,
+
+    Guid CategoryId,
+    Guid OrganizerId,
+    Guid VenueId,
+    Guid HallId,
+
     string Category,
     string Organizer,
     string Venue,
     string Hall,
+
     DateTime TicketSaleStart,
     DateTime TicketSaleEnd
 );

@@ -4,5 +4,7 @@ public record GetHallListDto
 (
     Guid Id,
     string Name,
-    int Capacity
+    int Capacity,
+    Guid VenueId,
+    string Venue
 );

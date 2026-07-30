@@ -1,5 +1,6 @@
 ﻿using Eventix.Application.Exceptions;
 using Eventix.Domain.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
@@ -27,7 +28,9 @@ public class HallService : IHallService
 
     public async Task<ApiResponse> GetAllAsync()
     {
-        var halls = await _hallRepository.GetAllAsync();
+        var halls = await _hallRepository.GetAllAsync(
+             include: q => q.Include(x => x.Venue)
+         );
 
         var data = _mapper.Map<List<GetHallListDto>>(halls);
 
@@ -36,12 +39,15 @@ public class HallService : IHallService
 
     public async Task<ApiResponse> GetByIdAsync(Guid id)
     {
-        var hall = await _hallRepository.GetByIdAsync(id);
+        var hall = await _hallRepository.GetByIdAsync(
+            id,
+            include: q => q.Include(x => x.Venue)
+        );
 
         if (hall is null)
             throw new NotFoundException("Hall not found.");
 
-        var data = _mapper.Map<GetHallListDto>(hall);
+        var data = _mapper.Map<GetHallDetailDto>(hall);
 
         return new ApiResponse(200, data, null);
     }

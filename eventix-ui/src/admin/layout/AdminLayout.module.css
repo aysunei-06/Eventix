@@ -1,18 +1,63 @@
-.wrapper {
-  display: flex;
+/* AdminLayout.module.css */
+
+.layout {
+  position: relative;
+  width: 100%;
   min-height: 100vh;
-  background: #f8fafc;
+  /* Assuming your --bg-page variable from variables.css is your dark background */
+  background: var(--bg-page, #0b0f19); 
 }
 
 .content {
-  flex: 1;
-  margin-left: 270px;
+  /* Push everything to the right to clear the fixed sidebar */
+  margin-left: 280px;
+  width: calc(100% - 280px);
+  
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  
+  /* Smooth transition in case you ever add a sidebar toggle button */
+  transition: margin-left 0.3s ease, width 0.3s ease;
 }
 
 .main {
-  flex: 1;
+  flex: 1; /* Makes the main section stretch to fill vertical space */
   padding: 32px;
+  overflow-x: hidden;
+}
+
+.page {
+  /* Optional: Caps the width on ultra-wide monitors so tables don't stretch too far */
+  width: 100%;
+  max-width: 1600px; 
+  margin: 0 auto;
+  
+  /* Adds a smooth fade-in animation for your page transitions */
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+  .content {
+    /* Matches the narrowed sidebar width from your sidebar CSS */
+    margin-left: 88px;
+    width: calc(100% - 88px);
+  }
+  
+  .main {
+    padding: 24px 16px;
+  }
+}
+
+/* Page load animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

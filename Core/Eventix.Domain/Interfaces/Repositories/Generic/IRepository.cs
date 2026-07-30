@@ -55,7 +55,7 @@ public interface IRepository<TEntity> where TEntity : BaseEntity, new()
 
     Task AddRangeAsync(IEnumerable<TEntity> entities);
 
-    void Update(TEntity entity);
+    void Update(TEntity entity);    
 
     void UpdateRange(IEnumerable<TEntity> entities);
     void Delete(TEntity entity);

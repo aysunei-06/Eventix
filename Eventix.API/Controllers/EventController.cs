@@ -16,7 +16,7 @@ public class EventController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromForm] CreateEventDto dto)
+    public async Task<IActionResult> Create(CreateEventDto dto)
     {
         var result = await _service.CreateAsync(dto);
         return StatusCode(result.StatusCode, result);
@@ -25,10 +25,17 @@ public class EventController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateEventDto dto)
     {
-        dto = dto with { Id = id };
+        try
+        {
+            dto = dto with { Id = id };
 
-        var result = await _service.UpdateAsync(dto);
-        return StatusCode(result.StatusCode, result);
+            var result = await _service.UpdateAsync(dto);
+            return StatusCode(result.StatusCode, result);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 
     [HttpDelete("{id}")]

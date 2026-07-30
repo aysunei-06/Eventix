@@ -25,76 +25,132 @@ export default function Dashboard() {
 
       <div className={styles.cards}>
         <StatCard
-          title="Revenue"
-          value="$24,580"
-          icon={<DollarSign />}
-          color="#7C3AED"
+            title="Revenue"
+            value="$24,580"
+            icon={<DollarSign />}
+            color="#A855F7"
+            change="+18%"
         />
 
         <StatCard
-          title="Events"
-          value="124"
-          icon={<CalendarDays />}
-          color="#2563EB"
+            title="Events"
+            value="124"
+            icon={<CalendarDays />}
+            color="#3B82F6"
+            change="+9%"
         />
 
         <StatCard
-          title="Users"
-          value="1,250"
-          icon={<Users />}
-          color="#10B981"
+            title="Users"
+            value="1,250"
+            icon={<Users />}
+            color="#22C55E"
+            change="+14%"
         />
 
         <StatCard
-          title="Orders"
-          value="356"
-          icon={<ShoppingCart />}
-          color="#F59E0B"
+            title="Orders"
+            value="356"
+            icon={<ShoppingCart />}
+            color="#F59E0B"
+            change="+6%"
         />
       </div>
 
       <div className={styles.grid}>
 
-        <div className={styles.bigCard}>
-          <h3>Revenue Overview</h3>
+      <div className={styles.bigCard}>
 
-          <RevenueChart />
-        </div>
+          <div className={styles.chartHeader}>
+    
+              <div>
 
-        <div className={styles.smallCard}>
+                  <h3>Revenue Overview</h3>
+
+                  <p>Last 7 months performance</p>
+
+              </div>
+
+              <span className={styles.live}>
+                  ● Live
+              </span>
+
+          </div>
+
+          <RevenueChart/>
+
+      </div>
+
+      <div className={styles.smallCard}>
+
+        <div className={styles.cardTitle}>
           <h3>Upcoming Events</h3>
 
-          <div className={styles.event}>
-            🎤 Rock Festival
-            <span>Today</span>
+          <span>4 Events</span>
+        </div>
+
+        <div className={styles.eventCard}>
+
+          <div>
+            <h4>🎤 Rock Festival</h4>
+            <p>Today • 18:30</p>
           </div>
 
-          <div className={styles.event}>
-            ⚽ Football Match
-            <span>Tomorrow</span>
+          <strong>120 Left</strong>
+
+          <div className={styles.progress}>
+            <div style={{ width: "78%" }}></div>
           </div>
 
-          <div className={styles.event}>
-            🎭 Theatre Night
-            <span>Friday</span>
+        </div>
+
+        <div className={styles.eventCard}>
+
+          <div>
+            <h4>⚽ Football Match</h4>
+            <p>Tomorrow • 20:00</p>
           </div>
 
-          <div className={styles.event}>
-            🎼 Symphony
-            <span>Saturday</span>
+          <strong>82% Sold</strong>
+
+          <div className={styles.progress}>
+            <div style={{ width: "82%" }}></div>
           </div>
+
+        </div>
+
+        <div className={styles.eventCard}>
+
+          <div>
+            <h4>🎭 Theatre Night</h4>
+            <p>Friday • 19:00</p>
+          </div>
+
+          <strong>65 Left</strong>
+
+          <div className={styles.progress}>
+            <div style={{ width: "65%" }}></div>
+          </div>
+
         </div>
 
       </div>
 
+      </div>
+
       <div className={styles.tableCard}>
+
         <div className={styles.tableHeader}>
-          <h3>Recent Orders</h3>
+          <div>
+            <h3>Recent Orders</h3>
+            <p>Latest ticket purchases</p>
+          </div>
 
           <button>View All</button>
         </div>
 
-        <table>
+        <table className={styles.table}>
+
           <thead>
             <tr>
               <th>Customer</th>
@@ -107,28 +163,90 @@ export default function Dashboard() {
           <tbody>
 
             <tr>
-              <td>Aysun</td>
+
+              <td>
+
+                <div className={styles.customer}>
+
+                  <div className={styles.avatar}>A</div>
+
+                  <div>
+                    <strong>Aysun</strong>
+                    <span>aysun@gmail.com</span>
+                  </div>
+
+                </div>
+
+              </td>
+
               <td>Rock Festival</td>
-              <td><span className={styles.success}>Paid</span></td>
-              <td>$120</td>
+
+              <td>
+                <span className={styles.success}>Paid</span>
+              </td>
+
+              <td className={styles.price}>$120</td>
+
             </tr>
 
             <tr>
-              <td>Ali</td>
+
+              <td>
+
+                <div className={styles.customer}>
+
+                  <div className={styles.avatar}>F</div>
+
+                  <div>
+                    <strong>Fatime</strong>
+                    <span>fatime@gmail.com</span>
+                  </div>
+
+                </div>
+
+              </td>
+
               <td>Football Match</td>
-              <td><span className={styles.pending}>Pending</span></td>
-              <td>$80</td>
+
+              <td>
+                <span className={styles.pending}>Pending</span>
+              </td>
+
+              <td className={styles.price}>$80</td>
+
             </tr>
 
             <tr>
-              <td>Fatime</td>
+
+              <td>
+
+                <div className={styles.customer}>
+
+                  <div className={styles.avatar}>M</div>
+
+                  <div>
+                    <strong>Murad</strong>
+                    <span>murad@gmail.com</span>
+                  </div>
+
+                </div>
+
+              </td>
+
               <td>Jazz Night</td>
-              <td><span className={styles.success}>Paid</span></td>
-              <td>$95</td>
+
+              <td>
+                <span className={styles.success}>Paid</span>
+              </td>
+
+              <td className={styles.price}>$95</td>
+
             </tr>
 
           </tbody>
+
         </table>
+
       </div>
 
     </div>

@@ -1,0 +1,185 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(10px);
+
+  z-index: 999;
+}
+
+.modal {
+  width: 100%;
+  max-width: 600px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 22px;
+
+  box-shadow: var(--shadow-lg);
+
+  overflow: hidden;
+
+  animation: modalShow .25s ease;
+}
+
+/* Header */
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 22px 28px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  font-size: 22px;
+  color: var(--text);
+}
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  background: rgba(255,255,255,.06);
+  color: white;
+}
+
+/* Body */
+
+.modal-body {
+  padding: 28px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 20px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Footer */
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+
+  padding: 22px 28px;
+
+  border-top: 1px solid var(--border);
+}
+
+/* Sizes */
+
+.modal-sm {
+  max-width: 420px;
+}
+
+.modal-md {
+  max-width: 600px;
+}
+
+.modal-lg {
+  max-width: 850px;
+}
+
+.modal-xl {
+  max-width: 1100px;
+}
+
+/* Divider */
+
+.modal-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* Loading */
+
+.modal-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+/* Animation */
+
+@keyframes modalShow {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(-20px) scale(.96);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+  }
+
+}
+
+@media (max-width:768px){
+
+  .modal{
+    max-width:100%;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer{
+    padding:20px;
+  }
+
+  .modal-footer{
+    flex-direction:column-reverse;
+  }
+
+  .modal-footer .btn{
+    width:100%;
+  }
+
+}

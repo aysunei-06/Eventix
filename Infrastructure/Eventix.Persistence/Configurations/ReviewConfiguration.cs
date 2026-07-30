@@ -15,6 +15,5 @@ public class ReviewConfiguration : IEntityTypeConfiguration<Review>
                .WithMany()
                .HasForeignKey(x => x.EventId)
                .OnDelete(DeleteBehavior.NoAction);
-
     }
 }

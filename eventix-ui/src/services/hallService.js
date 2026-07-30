@@ -1,7 +1,7 @@
 import api from "./api";
 
 const hallService = {
-        getAll: async () => {
+    getAll: async () => {
         const response = await api.get("/Hall");
         return response.data.data;
     },
@@ -24,5 +24,7 @@ const hallService = {
     delete: async (id) => {
         const response = await api.delete(`/Hall/${id}`);
         return response.data;
-    },
-}
+    }
+};
+
+export default hallService;

@@ -24,13 +24,13 @@
 }
 
 .header h2 {
-    color: white;
+    color: rgb(36, 27, 27);
 }
 
 .closeBtn {
     border: none;
     background: transparent;
-    color: white;
+    color: rgb(49, 34, 34);
     font-size: 22px;
     cursor: pointer;
 }

@@ -1,63 +1,49 @@
 import {
   ResponsiveContainer,
-  LineChart,
-  Line,
+  AreaChart,
+  Area,
   XAxis,
-  YAxis,
   Tooltip,
-  CartesianGrid,
 } from "recharts";
 
-import styles from "./RevenueChart.module.css";
-
 const data = [
-  { month: "Jan", revenue: 4200 },
-  { month: "Feb", revenue: 6100 },
-  { month: "Mar", revenue: 5300 },
-  { month: "Apr", revenue: 8900 },
+  { month: "Jan", revenue: 4000 },
+  { month: "Feb", revenue: 6200 },
+  { month: "Mar", revenue: 5200 },
+  { month: "Apr", revenue: 8100 },
   { month: "May", revenue: 7600 },
-  { month: "Jun", revenue: 11200 },
+  { month: "Jun", revenue: 9800 },
+  { month: "Jul", revenue: 11200 },
 ];
 
 export default function RevenueChart() {
   return (
-    <div className={styles.chart}>
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data}>
-          <CartesianGrid stroke="#2A2D35" strokeDasharray="3 3" />
+    <ResponsiveContainer width="100%" height={320}>
+      <AreaChart data={data}>
+        <defs>
+          <linearGradient id="revenue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#8B5CF6" stopOpacity={0.55} />
+            <stop offset="100%" stopColor="#8B5CF6" stopOpacity={0} />
+          </linearGradient>
+        </defs>
 
-          <XAxis
-            dataKey="month"
-            stroke="#9CA3AF"
-            tickLine={false}
-            axisLine={false}
-          />
+        <XAxis
+          dataKey="month"
+          stroke="#64748B"
+          tickLine={false}
+          axisLine={false}
+        />
 
-          <YAxis
-            stroke="#9CA3AF"
-            tickLine={false}
-            axisLine={false}
-          />
+        <Tooltip />
 
-          <Tooltip
-            contentStyle={{
-              background: "#1F2937",
-              border: "1px solid #374151",
-              borderRadius: "10px",
-              color: "#fff",
-            }}
-          />
-
-          <Line
-            type="monotone"
-            dataKey="revenue"
-            stroke="#7C3AED"
-            strokeWidth={3}
-            dot={{ r: 4 }}
-            activeDot={{ r: 6 }}
-          />
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
+        <Area
+          type="monotone"
+          dataKey="revenue"
+          stroke="#8B5CF6"
+          strokeWidth={4}
+          fill="url(#revenue)"
+        />
+      </AreaChart>
+    </ResponsiveContainer>
   );
 }

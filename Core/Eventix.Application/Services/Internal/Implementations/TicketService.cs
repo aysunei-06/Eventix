@@ -86,7 +86,8 @@ public class TicketService : ITicketService
 
     public async Task<ApiResponse> ValidateTicketAsync(Guid id)
     {
-        var ticket = await _ticketRepository.GetByIdAsync(
+        var ticket = await _ticketRepository.
+            GetByIdAsync(
             id,
             include: x => x
                 .Include(t => t.TicketType)

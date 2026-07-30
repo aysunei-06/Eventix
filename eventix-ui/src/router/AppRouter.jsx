@@ -20,9 +20,14 @@ import Dashboard from "../admin/pages/Dashboard/Dashboard";
 import Category from "../admin/pages/Category/Category";
 import Event from "../admin/pages/Event/Event";
 import Venue from "../admin/pages/Venue/Venue";
+import Hall from "../admin/pages/Hall/Hall";
+import Organizer from "../admin/pages/Organizer/Organizer";
+import TicketTypes from "../admin/pages/TicketTypes/TicketTypes";
+import Orders from "../admin/pages/Order/Order";
+import Reviews from "../admin/pages/Reviews/Reviews";
 
 
-export default function AppRouter() {
+export default function AppRouter() { 
   return (
     <Routes>
       <Route path="/" element={<Home />} />
@@ -69,6 +74,11 @@ export default function AppRouter() {
           <Route path="events" element={<Event />} />
           <Route path="categories" element={<Category />} />
           <Route path="venues" element={<Venue />}/>
+          <Route path="halls" element={<Hall />} />
+          <Route path="organizers" element={<Organizer />} />
+          <Route path="ticket-types" element={<TicketTypes />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="reviews" element={<Reviews />} />
       </Route>
     </Routes>
   );

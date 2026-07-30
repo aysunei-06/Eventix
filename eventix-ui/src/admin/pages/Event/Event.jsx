@@ -67,7 +67,6 @@ export default function Event() {
                     <h1>Events</h1>
                     <p>Manage all events from here.</p>
                 </div>
-
                 <button
                     className={styles.createBtn}
                     onClick={() => {

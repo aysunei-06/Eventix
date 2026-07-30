@@ -149,9 +149,9 @@ public class PaymentService : IPaymentService
         {
             Mode = "payment",
 
-            SuccessUrl = "https://localhost:5173/payment/success?session_id={CHECKOUT_SESSION_ID}",
+            SuccessUrl = "http://localhost:5173/payment/success?session_id={CHECKOUT_SESSION_ID}",
 
-            CancelUrl = "https://localhost:5173/payment/cancel",
+            CancelUrl = "http://localhost:5173/payment/cancel",
 
             LineItems = lineItems,
 
