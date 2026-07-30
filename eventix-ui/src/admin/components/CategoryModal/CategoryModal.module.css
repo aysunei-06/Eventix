@@ -1,95 +1,101 @@
-.overlay{
-    position:fixed;
-    inset:0;
-
-    background:rgba(15,23,42,.55);
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    z-index:999;
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
 }
 
-.modal{
-    width:430px;
-
-    background:white;
-
-    border-radius:18px;
-
-    padding:30px;
-
-    animation:show .25s ease;
+.modal {
+    width: 500px;
+    background: #1f2937;
+    border-radius: 18px;
+    overflow: hidden;
 }
 
-@keyframes show{
-
-from{
-transform:scale(.9);
-opacity:0;
+.header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #374151;
 }
 
-to{
-transform:scale(1);
-opacity:1;
+.header h2 {
+    color: white;
 }
 
+.closeBtn {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
 }
 
-.modal h2{
-    margin-bottom:25px;
+.body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-label{
-    display:block;
-
-    margin-bottom:8px;
-
-    font-weight:600;
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-input{
-    width:100%;
-    height:48px;
-
-    padding:0 16px;
-
-    border:1px solid #ddd;
-
-    border-radius:10px;
-
-    margin-bottom:25px;
+.group label {
+    color: #d1d5db;
+    font-size: 14px;
 }
 
-.buttons{
-    display:flex;
-    justify-content:flex-end;
-    gap:12px;
+.group input,
+.group textarea {
+    background: #111827;
+    border: 1px solid #374151;
+    color: white;
+    border-radius: 10px;
+    padding: 12px;
+    outline: none;
+    resize: none;
 }
 
-.cancel{
-    padding:10px 18px;
-
-    border:none;
-
-    background:#e5e7eb;
-
-    border-radius:10px;
-
-    cursor:pointer;
+.group input:focus,
+.group textarea:focus {
+    border-color: #7c3aed;
 }
 
-.save{
-    padding:10px 22px;
+.footer {
+    padding: 20px 24px;
+    border-top: 1px solid #374151;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
 
-    border:none;
+.cancelBtn,
+.saveBtn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
 
-    background:#7c3aed;
+.cancelBtn {
+    background: #374151;
+    color: white;
+}
 
-    color:white;
+.saveBtn {
+    background: #7c3aed;
+    color: white;
+}
 
-    border-radius:10px;
-
-    cursor:pointer;
+.saveBtn:hover {
+    background: #6d28d9;
 }

@@ -27,6 +27,33 @@ export default function Event() {
         }
     };
 
+    const handleEdit = async (id) => {
+        try {
+            const data = await eventService.getById(id);
+
+            setSelectedEvent(data);
+            setIsEdit(true);
+            setOpenModal(true);
+
+        } catch (error) {
+            console.error(error);
+        }
+        const data = await eventService.getById(id);
+
+        console.log(data);
+    };
+    const handleDelete = async (id) => {
+        try {
+            if (!window.confirm("Are you sure you want to delete this event?"))
+                return;
+
+            await eventService.delete(id);
+            loadEvents();
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
     const filteredEvents = events.filter((event) =>
         event.name.toLowerCase().includes(search.toLowerCase())
     );
@@ -125,16 +152,15 @@ export default function Event() {
 
                                            <button
                                                 className={styles.editBtn}
-                                                onClick={() => {
-                                                    setSelectedEvent(event);
-                                                    setIsEdit(true);
-                                                    setOpenModal(true);
-                                                }}
+                                                onClick={() => handleEdit(event.id)}
                                             >
                                                 <Pencil size={18} />
                                             </button>
 
-                                            <button className={styles.deleteBtn}>
+                                            <button
+                                                className={styles.deleteBtn}
+                                                onClick={() => handleDelete(event.id)}
+                                            >
                                                 <Trash2 size={18} />
                                             </button>
 

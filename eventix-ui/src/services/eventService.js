@@ -7,13 +7,13 @@ const eventService = {
   },
 
   getById: async (id) => {
-    const response = await api.get(`/Event/${id}`);
-    return response.data.data;
+  const response = await api.get(`/Event/${id}`);
+  return response.data.data;
   },
 
   create: async (data) => {
     const response = await api.post("/Event", data);
-    return response.data;
+    return response.data.data;
   },
 
   update: async (id, data) => {

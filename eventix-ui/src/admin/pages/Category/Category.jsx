@@ -1,182 +1,172 @@
-import { Search, Plus, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import styles from "./Category.module.css";
-import categoryService from "../../../services/categoryService";
+import { Search, Pencil, Trash2 } from "lucide-react";
 
+import categoryService from "../../../services/categoryService";
 import CategoryModal from "../../components/CategoryModal/CategoryModal";
-import DeleteModal from "../../components/DeleteModal/DeleteModal";
+
+import styles from "./Category.module.css";
 
 export default function Category() {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+    const [categories, setCategories] = useState([]);
+    const [search, setSearch] = useState("");
 
-  const [search, setSearch] = useState("");
+    const [openModal, setOpenModal] = useState(false);
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [isEdit, setIsEdit] = useState(false);
 
-  const [open, setOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState(null);
+    useEffect(() => {
+        loadCategories();
+    }, []);
 
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [deleteId, setDeleteId] = useState(null);
+    const loadCategories = async () => {
+        try {
+            const data = await categoryService.getAll();
+            setCategories(data);
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
-  useEffect(() => {
-    loadCategories();
-  }, []);
+    const handleEdit = async (id) => {
+        try {
+            const data = await categoryService.getById(id);
 
-  const loadCategories = async () => {
-    try {
-      const response = await categoryService.getAll();
-      setCategories(response);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+            setSelectedCategory(data);
+            setIsEdit(true);
+            setOpenModal(true);
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
-  const handleSave = async (category) => {
-    try {
-      if (category.id) {
-        await categoryService.update(category.id, {
-          name: category.name,
-        });
-      } else {
-        await categoryService.create({
-          name: category.name,
-        });
-      }
+    const handleDelete = async (id) => {
+        try {
+            if (!window.confirm("Delete this category?")) return;
 
-      setOpen(false);
-      setSelectedCategory(null);
-      loadCategories();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+            await categoryService.delete(id);
+            loadCategories();
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
-  const confirmDelete = async () => {
-    try {
-      await categoryService.delete(deleteId);
+    const filteredCategories = categories.filter((category) =>
+        category.name.toLowerCase().includes(search.toLowerCase())
+    );
 
-      setDeleteOpen(false);
-      setDeleteId(null);
+    return (
+        <div className={styles.categories}>
 
-      loadCategories();
-    } catch (error) {
-      console.error(error);
-    }
-  };
+            <div className={styles.header}>
+                <div>
+                    <h1>Categories</h1>
+                    <p>Manage all categories.</p>
+                </div>
 
-  const filteredCategories = categories.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
-  );
+                <button
+                    className={styles.createBtn}
+                    onClick={() => {
+                        setSelectedCategory(null);
+                        setIsEdit(false);
+                        setOpenModal(true);
+                    }}
+                >
+                    Create Category
+                </button>
+            </div>
 
-  if (loading) {
-    return <h2>Loading...</h2>;
-  }
+            <div className={styles.toolbar}>
+                <div className={styles.searchBox}>
+                    <Search size={18} />
 
-  return (
-    <div className={styles.page}>
-      <div className={styles.header}>
-        <div>
-          <h1>Categories</h1>
-          <p>Manage all event categories</p>
+                    <input
+                        type="text"
+                        placeholder="Search category..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                </div>
+            </div>
+
+            <div className={styles.tableCard}>
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {filteredCategories.length > 0 ? (
+
+                            filteredCategories.map((category) => (
+
+                                <tr key={category.id}>
+
+                                    <td>{category.name}</td>
+                                    <td>{category.description}</td>
+
+                                    <td>
+
+                                        <div className={styles.actions}>
+
+                                            <button
+                                                className={styles.editBtn}
+                                                onClick={() => handleEdit(category.id)}
+                                            >
+                                                <Pencil size={18} />
+                                            </button>
+
+                                            <button
+                                                className={styles.deleteBtn}
+                                                onClick={() => handleDelete(category.id)}
+                                            >
+                                                <Trash2 size={18} />
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            ))
+
+                        ) : (
+
+                            <tr>
+                                <td
+                                    colSpan={3}
+                                    style={{
+                                        textAlign: "center",
+                                        padding: "40px"
+                                    }}
+                                >
+                                    No categories found.
+                                </td>
+                            </tr>
+
+                        )}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+            <CategoryModal
+                open={openModal}
+                onClose={() => {
+                    setOpenModal(false);
+                    loadCategories();
+                }}
+                isEdit={isEdit}
+                category={selectedCategory}
+            />
+
         </div>
-
-        <button
-          className={styles.addBtn}
-          onClick={() => {
-            setSelectedCategory(null);
-            setOpen(true);
-          }}
-        >
-          <Plus size={18} />
-          Add Category
-        </button>
-      </div>
-
-      <div className={styles.toolbar}>
-        <div className={styles.search}>
-          <Search size={18} />
-          <input
-            type="text"
-            placeholder="Search category..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
-      </div>
-
-      <div className={styles.tableCard}>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th width="150">Actions</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {filteredCategories.length > 0 ? (
-              filteredCategories.map((item) => (
-                <tr key={item.id}>
-                  <td>{item.id}</td>
-                  <td>{item.name}</td>
-
-                  <td>
-                    <div className={styles.actions}>
-                      <button
-                        className={styles.edit}
-                        onClick={() => {
-                          setSelectedCategory(item);
-                          setOpen(true);
-                        }}
-                      >
-                        <Pencil size={17} />
-                      </button>
-
-                      <button
-                        className={styles.delete}
-                        onClick={() => {
-                          setDeleteId(item.id);
-                          setDeleteOpen(true);
-                        }}
-                      >
-                        <Trash2 size={17} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="3" className={styles.empty}>
-                  No categories found.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <CategoryModal
-        open={open}
-        category={selectedCategory}
-        onClose={() => {
-          setOpen(false);
-          setSelectedCategory(null);
-        }}
-        onSave={handleSave}
-      />
-
-      <DeleteModal
-        open={deleteOpen}
-        onClose={() => {
-          setDeleteOpen(false);
-          setDeleteId(null);
-        }}
-        onConfirm={confirmDelete}
-      />
-    </div>
-  );
+    );
 }

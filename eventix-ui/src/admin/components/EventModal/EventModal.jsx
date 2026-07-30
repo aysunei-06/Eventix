@@ -43,6 +43,9 @@ export default function EventModal({
             loadData();
         }
     }, [open]);
+    useEffect(() => {
+        console.log(formData);
+    }, [formData]);
 
     useEffect(() => {
 
@@ -116,22 +119,28 @@ const handleChange = (e) => {
 };
 
 const handleSubmit = async () => {
-    alert("HandleSubmit başladı");
-    alert(JSON.stringify(formData, null, 2));
+    try {
 
-    console.log("FORM DATA:", formData);
+        const data = {
+            ...formData,
+            minPrice: Number(formData.minPrice),
+            status: Number(formData.status)
+        };
 
-    const data = {
-        ...formData,
-        minPrice: Number(formData.minPrice),
-        status: Number(formData.status)
-    };
+        if (isEdit) {
+            await eventService.update(event.id, {
+                id: event.id,
+                ...data
+            });
+        } else {
+            await eventService.create(data);
+        }
 
-    console.log("DATA:", data);
+        onClose();
 
-    return; // <-- müvəqqəti
-
-    // await eventService.create(data);
+    } catch (error) {
+        console.error(error);
+    }
 };
 
 if (!open) return null;

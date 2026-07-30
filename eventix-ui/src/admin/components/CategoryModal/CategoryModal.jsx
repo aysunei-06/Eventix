@@ -1,67 +1,155 @@
 import { useEffect, useState } from "react";
+
+import categoryService from "../../../services/categoryService";
+
 import styles from "./CategoryModal.module.css";
 
 export default function CategoryModal({
-  open,
-  onClose,
-  onSave,
-  category,
+    open,
+    onClose,
+    isEdit,
+    category
 }) {
-  const [name, setName] = useState("");
 
-  useEffect(() => {
-    if (category) {
-      setName(category.name);
-    } else {
-      setName("");
-    }
-  }, [category]);
+    const emptyForm = {
+        name: "",
+        description: ""
+    };
 
-  if (!open) return null;
+    const [formData, setFormData] = useState(emptyForm);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+    useEffect(() => {
 
-    onSave({
-      id: category?.id,
-      name,
-    });
-  };
+        if (!open) return;
 
-  return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
-        <h2>
-          {category ? "Edit Category" : "Add Category"}
-        </h2>
+        if (isEdit && category) {
 
-        <form onSubmit={handleSubmit}>
-          <label>Category Name</label>
+            setFormData({
+                name: category.name || "",
+                description: category.description || ""
+            });
 
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Concert"
-          />
+        } else {
 
-          <div className={styles.buttons}>
-            <button
-              type="button"
-              className={styles.cancel}
-              onClick={onClose}
-            >
-              Cancel
-            </button>
+            setFormData(emptyForm);
 
-            <button
-              type="submit"
-              className={styles.save}
-            >
-              Save
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
+        }
+
+    }, [open, isEdit, category]);
+
+    const handleChange = (e) => {
+
+        setFormData((prev) => ({
+            ...prev,
+            [e.target.name]: e.target.value
+        }));
+
+    };
+
+    const handleSubmit = async () => {
+
+        try {
+
+            if (isEdit) {
+
+                await categoryService.update(category.id, {
+                    id: category.id,
+                    ...formData
+                });
+
+            } else {
+
+                await categoryService.create(formData);
+
+            }
+
+            onClose();
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    };
+
+    if (!open) return null;
+
+    return (
+
+        <div className={styles.overlay}>
+
+            <div className={styles.modal}>
+
+                <div className={styles.header}>
+
+                    <h2>
+                        {isEdit ? "Edit Category" : "Create Category"}
+                    </h2>
+
+                    <button
+                        className={styles.closeBtn}
+                        onClick={onClose}
+                    >
+                        ✕
+                    </button>
+
+                </div>
+
+                <div className={styles.body}>
+
+                    <div className={styles.group}>
+
+                        <label>Name</label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            placeholder="Category name"
+                        />
+
+                    </div>
+
+                    <div className={styles.group}>
+
+                        <label>Description</label>
+
+                        <textarea
+                            rows="4"
+                            name="description"
+                            value={formData.description}
+                            onChange={handleChange}
+                            placeholder="Category description"
+                        />
+
+                    </div>
+
+                </div>
+
+                <div className={styles.footer}>
+
+                    <button
+                        className={styles.cancelBtn}
+                        onClick={onClose}
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        className={styles.saveBtn}
+                        onClick={handleSubmit}
+                    >
+                        {isEdit ? "Update Category" : "Save Category"}
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    );
+
 }

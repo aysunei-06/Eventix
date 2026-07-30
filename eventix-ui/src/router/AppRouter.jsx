@@ -19,6 +19,7 @@ import AdminLayout from "../admin/layout/AdminLayout";
 import Dashboard from "../admin/pages/Dashboard/Dashboard";
 import Category from "../admin/pages/Category/Category";
 import Event from "../admin/pages/Event/Event";
+import Venue from "../admin/pages/Venue/Venue";
 
 
 export default function AppRouter() {
@@ -67,6 +68,7 @@ export default function AppRouter() {
           <Route index element={<Dashboard />} />
           <Route path="events" element={<Event />} />
           <Route path="categories" element={<Category />} />
+          <Route path="venues" element={<Venue />}/>
       </Route>
     </Routes>
   );

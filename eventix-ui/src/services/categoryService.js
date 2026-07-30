@@ -1,31 +1,30 @@
 import api from "./api";
 
 const categoryService = {
-
     getAll: async () => {
-        const { data } = await api.get("/Category");
-        return data;
+        const response = await api.get("/Category");
+        return response.data.data;
     },
 
     getById: async (id) => {
-        const { data } = await api.get(`/Category/${id}`);
-        return data;
+        const response = await api.get(`/Category/${id}`);
+        return response.data.data;
     },
 
-    create: async (payload) => {
-        const { data } = await api.post("/Category", payload);
-        return data;
+    create: async (data) => {
+        const response = await api.post("/Category", data);
+        return response.data;
     },
 
-    update: async (id, payload) => {
-        const { data } = await api.put(`/Category/${id}`, payload);
-        return data;
+    update: async (id, data) => {
+        const response = await api.put(`/Category/${id}`, data);
+        return response.data;
     },
 
     delete: async (id) => {
-        await api.delete(`/Category/${id}`);
-    }
-
+        const response = await api.delete(`/Category/${id}`);
+        return response.data;
+    },
 };
 
 export default categoryService;
