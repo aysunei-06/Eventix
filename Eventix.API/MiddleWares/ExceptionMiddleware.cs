@@ -60,7 +60,7 @@ public class ExceptionMiddleware
             context.Response.StatusCode = 500;
 
             await context.Response.WriteAsJsonAsync(
-                new ApiResponse(500, null, ex.Message));
+                new ApiResponse(500, null, ex.ToString()));
         }
     }
 }

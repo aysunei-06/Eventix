@@ -83,10 +83,17 @@ public class MappingProfile : Profile
         CreateMap<EventImage, UpdateEventImageDto>().ReverseMap();
 
         // TicketType
-        CreateMap<TicketType, GetTicketTypeListDto>().ReverseMap();
-        CreateMap<TicketType, GetTicketTypeDetailDto>().ReverseMap();
-        CreateMap<TicketType, CreateTicketTypeDto>().ReverseMap();
-        CreateMap<TicketType, UpdateTicketTypeDto>().ReverseMap();
+        CreateMap<TicketType, GetTicketTypeListDto>();
+
+        CreateMap<TicketType, GetTicketTypeDetailDto>()
+        .ForCtorParam(
+            "EventTitle",
+            opt => opt.MapFrom(x => x.Event.Name)
+        );
+
+        CreateMap<CreateTicketTypeDto, TicketType>();
+
+        CreateMap<UpdateTicketTypeDto, TicketType>();
 
         // Ticket
         CreateMap<Ticket, GetTicketListDto>().ReverseMap();

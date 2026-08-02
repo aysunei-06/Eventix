@@ -1,47 +1,100 @@
-.header{
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:center;
+    z-index:1000;
 }
 
-.info{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:22px;
+.modal{
+    width:500px;
+    max-width:90%;
+    background:#1f2937;
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.modal h2{
+    color:#fff;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.modal form{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.modal input{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #374151;
+    border-radius:10px;
+    background:#111827;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    transition:.3s;
+}
+
+.modal input:focus{
+    border-color:#3b82f6;
+}
+
+.buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
     margin-top:10px;
 }
 
-.info div{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
+.cancelBtn{
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    background:#374151;
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
 }
 
-.info span{
-    color:#6b7280;
-    font-size:14px;
+.cancelBtn:hover{
+    background:#4b5563;
 }
 
-.info strong{
-    color:#111827;
-    font-size:16px;
+.saveBtn{
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
 }
 
-.full{
-    grid-column:1 / -1;
+.saveBtn:hover{
+    background:#1d4ed8;
 }
 
-.full p{
-    margin:0;
-    line-height:1.7;
-    color:#374151;
-    background:#f9fafb;
-    padding:16px;
-    border-radius:12px;
-}
+@media(max-width:768px){
 
-.rating{
-    display:flex;
-    align-items:center;
-    gap:8px;
+    .modal{
+        width:95%;
+        padding:18px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .cancelBtn,
+    .saveBtn{
+        width:100%;
+    }
+
 }

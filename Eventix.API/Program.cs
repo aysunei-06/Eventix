@@ -1,9 +1,13 @@
+using Eventix.API.Hubs;
 using Eventix.API.Middlewares;
+using Eventix.API.Services;
 using Eventix.Application;
+using Eventix.Application.Services.External.Interfaces;
 using Eventix.Application.Settings;
 using Eventix.Persistence;
 using Eventix.Persistence.contexts;
 using Eventix.Persistence.Seed;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -21,10 +25,15 @@ namespace Eventix.API
 
             // Add services to the container.
             builder.Services.AddControllers();
+            builder.Services.AddHangfire(config =>
+             config.UseSqlServerStorage(
+                builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddHangfireServer();
             builder.Services.AddEndpointsApiExplorer();
 
             builder.Services.Configure<StripeSettings>(
-    builder.Configuration.GetSection("Stripe"));
+            builder.Configuration.GetSection("Stripe"));
             builder.Services.AddSwaggerGen(options =>
             {
                 options.SwaggerDoc("v1", new OpenApiInfo { Title = "Eventix API", Version = "v1" });
@@ -78,10 +87,14 @@ namespace Eventix.API
             {
                 options.AddPolicy("AllowReactApp",
                     policyBuilder => policyBuilder
-                        .WithOrigins("http://localhost:5173") // Vite UI adresi
+                        .WithOrigins("http://localhost:5173")
                         .AllowAnyMethod()
-                        .AllowAnyHeader());
+                        .AllowAnyHeader()
+                        .AllowCredentials());
             });
+
+            builder.Services.AddSignalR();
+            builder.Services.AddScoped<ISignalRNotificationService, SignalRNotificationService>();
 
             var app = builder.Build();
 
@@ -104,7 +117,13 @@ namespace Eventix.API
 
             app.UseAuthorization();
 
+            app.UseHangfireDashboard("/hangfire");
+
+            app.MapHangfireDashboard();
+
             app.MapControllers();
+
+            app.MapHub<NotificationHub>("/notificationHub");
 
             using (var scope = app.Services.CreateScope())
             {

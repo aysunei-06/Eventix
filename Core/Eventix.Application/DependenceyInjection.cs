@@ -1,4 +1,5 @@
-﻿using Eventix.Application.Services.External.Implementations;
+﻿using Eventix.Application.Services.Background;
+using Eventix.Application.Services.External.Implementations;
 using Eventix.Application.Services.External.Interfaces;
 using Eventix.Application.Services.Internal.Implementations;
 using Eventix.Application.Services.Internal.Interfaces;
@@ -43,6 +44,7 @@ namespace Eventix.Application
             services.AddScoped<IAuthService, AuthService>();
 
             services.AddScoped<ICartService,CartService>();
+            services.AddScoped<IEventNotificationJob, EventNotificationJob>();
 
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);
 

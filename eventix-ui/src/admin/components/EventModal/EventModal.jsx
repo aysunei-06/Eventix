@@ -119,8 +119,9 @@ const handleChange = (e) => {
 };
 
 const handleSubmit = async () => {
-    try {
+    console.log(formData);
 
+    try {
         const data = {
             ...formData,
             minPrice: Number(formData.minPrice),

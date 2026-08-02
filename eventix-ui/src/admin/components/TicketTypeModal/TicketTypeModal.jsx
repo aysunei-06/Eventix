@@ -34,37 +34,39 @@ export default function TicketTypeModal({ open, onClose, ticketType, isEdit }) {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+  
 
-    try {
-      if (isEdit) {
-        await ticketTypeService.update(ticketType.id, {
-          name: form.name,
-          price: Number(form.price),
-          quantity: Number(form.quantity),
-        });
-      } else {
-        await ticketTypeService.create({
-          name: form.name,
-          price: Number(form.price),
-          quantity: Number(form.quantity),
-          eventId: form.eventId,
-        });
-      }
-
-      onClose();
-    } catch (err) {
-      console.error(err);
+  try {
+    if (isEdit) {
+      await ticketTypeService.update(ticketType.id, {
+        id: ticketType.id,
+        name: form.name,
+        price: Number(form.price),
+        quantity: Number(form.quantity),
+      });
+    } else {
+      await ticketTypeService.create({
+        name: form.name,
+        price: Number(form.price),
+        quantity: Number(form.quantity),
+        eventId: form.eventId,
+      });
     }
-  };
+
+    onClose();
+  } catch (err) {
+    console.error(err.response?.data || err);
+  }
+};
 
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
         <h2>{isEdit ? "Edit Ticket Type" : "Create Ticket Type"}</h2>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={ handleSubmit }>
           <input
             type="text"
             name="name"

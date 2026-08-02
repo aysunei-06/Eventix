@@ -1,11 +1,11 @@
-﻿using AutoMapper;
-using Eventix.Application.Dtos.Event.Request;
-using Eventix.Application.Dtos.Event.Response;
-using Eventix.Application.Exceptions;
+﻿using Eventix.Application.Exceptions;
+using Eventix.Application.Services.Background;
+using Eventix.Application.Services.External.Interfaces;
 using Eventix.Application.Services.Internal.Interfaces;
-using Eventix.Domain.Entities;
 using Eventix.Domain.Interfaces;
 using Eventix.Domain.Interfaces.Repositories;
+using Hangfire;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
 
@@ -19,22 +19,36 @@ public class EventService : IEventService
     private readonly IVenueRepository _venueRepository;
     private readonly IHallRepository _hallRepository;
     private readonly IMapper _mapper;
+    private readonly ISignalRNotificationService _signalRNotificationService;
+    private readonly ITicketTypeRepository _ticketTypeRepository;
+    private readonly IMailService _mailService;
+    private readonly UserManager<AppUser> _userManager;
 
     public EventService(
-        IEventRepository eventRepository,
-        ICategoryRepository categoryRepository,
-        IOrganizerRepository organizerRepository,
-        IVenueRepository venueRepository,
-        IHallRepository hallRepository,
-        IMapper mapper)
+     IEventRepository eventRepository,
+     ICategoryRepository categoryRepository,
+     IOrganizerRepository organizerRepository,
+     IVenueRepository venueRepository,
+     IHallRepository hallRepository,
+     ITicketTypeRepository ticketTypeRepository,
+     IMapper mapper,
+     ISignalRNotificationService signalRNotificationService,
+     IMailService mailService,
+     UserManager<AppUser> userManager
+        )
     {
         _eventRepository = eventRepository;
         _categoryRepository = categoryRepository;
         _organizerRepository = organizerRepository;
         _venueRepository = venueRepository;
         _hallRepository = hallRepository;
+        _ticketTypeRepository = ticketTypeRepository;
         _mapper = mapper;
+        _signalRNotificationService = signalRNotificationService;
+        _mailService = mailService;
+        _userManager = userManager;
     }
+
 
     public async Task<ApiResponse> CreateAsync(CreateEventDto dto)
     {
@@ -51,9 +65,48 @@ public class EventService : IEventService
             throw new NotFoundException("Hall not found.");
 
         Event entity = _mapper.Map<Event>(dto);
+        bool exists = await _eventRepository.AnyAsync(x =>
+            x.Name.ToLower() == dto.Name.ToLower() &&
+            x.StartDate == dto.StartDate);
+
+        if (exists)
+            throw new BadRequestException("An event with the same name and date already exists.");
 
         await _eventRepository.AddAsync(entity);
         await _eventRepository.SaveChangesAsync();
+
+        BackgroundJob.Schedule<IEventNotificationJob>(
+            job => job.NotifyTicketSaleStarted(entity.Id),
+            entity.TicketSaleStart
+        );
+
+        await _signalRNotificationService.SendToAllAsync(
+            $"{entity.Name} event has been added."
+        );
+        var users = _userManager.Users.ToList();
+
+        foreach (var user in users)
+        {
+            if (string.IsNullOrWhiteSpace(user.Email))
+                continue;
+
+            _mailService.SendMail(
+                user.Email,
+                "🎉 New Event Added",
+                $@"
+                <h2>New Event Added</h2>
+
+                <p>A new event has been added to Eventix.</p>
+
+                <p><strong>{entity.Name}</strong></p>
+
+                <p>{entity.Description}</p>
+
+                <p><strong>Date:</strong> {entity.StartDate:dd.MM.yyyy HH:mm}</p>
+
+                <p>Visit Eventix and book your ticket.</p>
+                ");
+        }
 
         var createdDto = _mapper.Map<GetEventDetailDto>(entity);
 
@@ -104,7 +157,7 @@ public class EventService : IEventService
 
     public async Task<ApiResponse> UpdateAsync(UpdateEventDto dto)
     {
-        var entity = await _eventRepository.GetByIdAsync(dto.Id);
+        var entity = await _eventRepository.GetByIdAsync(dto.Id, enableTracking: true);
 
         if (entity is null)
             throw new NotFoundException("Event not found.");
@@ -135,12 +188,14 @@ public class EventService : IEventService
 
     public async Task<ApiResponse> DeleteAsync(Guid id)
     {
-        var entity = await _eventRepository.GetByIdAsync(id);
+        var entity = await _eventRepository.GetByIdAsync(id, enableTracking: true);
 
         if (entity is null)
             throw new NotFoundException("Event not found.");
 
-        _eventRepository.Delete(entity);
+        entity.IsDeleted = true;
+
+        _eventRepository.Update(entity);
         await _eventRepository.SaveChangesAsync();
 
         return new ApiResponse
@@ -149,7 +204,6 @@ public class EventService : IEventService
             Message = "Event deleted successfully."
         };
     }
-
     public async Task<ApiResponse> SearchAsync(string keyword)
     {
         string term = keyword?.Trim().ToLower() ?? string.Empty;
