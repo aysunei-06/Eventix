@@ -1,11 +1,12 @@
-import { useState } from "react";
-import { Bot, Send, X } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Sparkles, Send, X } from "lucide-react";
 import styles from "./AIChat.module.css";
+import chatService from "../../services/chatService";
 
 export default function AIChat() {
   const [open, setOpen] = useState(false);
-
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [messages, setMessages] = useState([
     {
@@ -14,37 +15,41 @@ export default function AIChat() {
     },
   ]);
 
+  const messagesEndRef = useRef(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, loading]);
+
   const sendMessage = async () => {
-    if (!message.trim()) return;
+    const text = message.trim();
+    if (!text || loading) return;
 
-    const userMessage = {
-      sender: "user",
-      text: message,
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-
+    setMessages((prev) => [...prev, { sender: "user", text }]);
     setMessage("");
+    setLoading(true);
 
     try {
-      // Backend hazır olanda buraya API gələcək
-
-      setTimeout(() => {
-        setMessages((prev) => [
-          ...prev,
-          {
-            sender: "ai",
-            text: "I'm still under development. Soon I'll answer using Eventix AI 🤖",
-          },
-        ]);
-      }, 700);
+      const answer = await chatService.ask(text);
+      setMessages((prev) => [...prev, { sender: "ai", text: answer }]);
     } catch (err) {
-      console.log(err);
+      console.error(err);
+      setMessages((prev) => [
+        ...prev,
+        { sender: "ai", text: "Something went wrong. Please try again." },
+      ]);
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
       sendMessage();
     }
   };
@@ -55,42 +60,85 @@ export default function AIChat() {
         <button
           className={styles.chatButton}
           onClick={() => setOpen(true)}
+          aria-label="Open Eventix AI Chat"
         >
-          <Bot size={28} />
+          <Sparkles size={24} />
+          <span className={styles.onlineBadge} />
         </button>
       )}
 
       {open && (
         <div className={styles.chatBox}>
+          {/* Header */}
           <div className={styles.header}>
-            <div>
-              <h3>Eventix AI</h3>
-              <span>Always ready to help</span>
+            <div className={styles.headerInfo}>
+              <div className={styles.headerAvatar}>
+                <Sparkles size={18} />
+              </div>
+              <div>
+                <h3>Eventix AI</h3>
+                <span className={styles.statusText}>
+                  <span className={styles.dot} /> Active now
+                </span>
+              </div>
             </div>
 
             <button
               className={styles.closeBtn}
               onClick={() => setOpen(false)}
+              aria-label="Close Chat"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
           </div>
 
+          {/* Messages Area */}
           <div className={styles.messages}>
             {messages.map((msg, index) => (
               <div
                 key={index}
                 className={
                   msg.sender === "user"
-                    ? styles.userMessage
-                    : styles.aiMessage
+                    ? styles.userMessageRow
+                    : styles.aiMessageRow
                 }
               >
-                {msg.text}
+                {msg.sender === "ai" && (
+                  <div className={styles.aiMsgAvatar}>
+                    <Sparkles size={12} />
+                  </div>
+                )}
+                <div
+                  className={
+                    msg.sender === "user"
+                      ? styles.userMessage
+                      : styles.aiMessage
+                  }
+                >
+                  {msg.text}
+                </div>
               </div>
             ))}
+
+            {loading && (
+              <div className={styles.aiMessageRow}>
+                <div className={styles.aiMsgAvatar}>
+                  <Sparkles size={12} />
+                </div>
+                <div className={styles.aiMessage}>
+                  <div className={styles.typingIndicator}>
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
           </div>
 
+          {/* Footer Input */}
           <div className={styles.footer}>
             <input
               type="text"
@@ -100,8 +148,13 @@ export default function AIChat() {
               onKeyDown={handleKeyDown}
             />
 
-            <button onClick={sendMessage}>
-              <Send size={18} />
+            <button
+              className={styles.sendBtn}
+              onClick={sendMessage}
+              disabled={!message.trim()}
+              aria-label="Send Message"
+            >
+              <Send size={15} />
             </button>
           </div>
         </div>
