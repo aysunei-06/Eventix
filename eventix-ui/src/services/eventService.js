@@ -7,17 +7,27 @@ const eventService = {
   },
 
   getById: async (id) => {
-  const response = await api.get(`/Event/${id}`);
-  return response.data.data;
+    const response = await api.get(`/Event/${id}`);
+    return response.data.data;
   },
 
   create: async (data) => {
-    const response = await api.post("/Event", data);
+    const response = await api.post("/Event", data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
     return response.data.data;
   },
 
   update: async (id, data) => {
-    const response = await api.put(`/Event/${id}`, data);
+    const response = await api.put(`/Event/${id}`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
     return response.data;
   },
 

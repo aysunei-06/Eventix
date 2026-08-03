@@ -148,8 +148,11 @@ export default function Organizer() {
 
                                         <img
                                             src={
-                                                organizer.logoUrl ||
-                                                "https://placehold.co/60x60"
+                                                organizer.logoUrl
+                                                    ? organizer.logoUrl.startsWith("http")
+                                                        ? organizer.logoUrl
+                                                        : `https://localhost:7192${organizer.logoUrl}`
+                                                    : "https://placehold.co/60x60"
                                             }
                                             alt={organizer.companyName}
                                             style={{
@@ -159,7 +162,6 @@ export default function Organizer() {
                                                 objectFit: "cover"
                                             }}
                                         />
-
                                     </td>
 
                                     <td>{organizer.companyName}</td>

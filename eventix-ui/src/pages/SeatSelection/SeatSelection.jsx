@@ -46,19 +46,19 @@ export default function SeatSelection() {
   }, []);
 
   const loadSeats = async () => {
-
     try {
-
       const data = await seatService.getSeatsByEvent(id);
 
-      setSeatData(groupSeats(data));
+      console.log("Seats:", data);
 
+      const grouped = groupSeats(data);
+
+      console.log("Grouped:", grouped);
+
+      setSeatData(grouped);
     } catch (err) {
-
       console.log(err);
-
     }
-
   };
 
   const groupSeats = (seats) => {
@@ -156,313 +156,309 @@ export default function SeatSelection() {
 
     } catch (error) {
 
-        console.log(error);
+      console.log(error);
 
-        console.log(error.response);
+      console.log(error.response);
 
-        console.log(error.response?.data);
+      console.log(error.response?.data);
 
-        alert(error.response?.data?.message ?? "Failed to add seats to cart.");
+      alert(error.response?.data?.message ?? "Failed to add seats to cart.");
 
-      }
+    }
 
   };
   return (
-  <>
-    <Navbar />
+    <>
+      <Navbar />
 
-    <section className={styles.page}>
-      <div className={styles.container}>
+      <section className={styles.page}>
+        <div className={styles.container}>
 
-        <div className={styles.left}>
+          <div className={styles.left}>
 
-          <div className={styles.screen}>
-            SCREEN
-          </div>
+            <div className={styles.screen}>
+              SCREEN
+            </div>
 
-          {seatData.map((group) => (
+            {seatData.map((group) => (
 
-            <div key={group.title}>
+              <div key={group.title}>
 
-              <h3 className={styles.title}>
-                {group.title} • {group.price} ₼
-              </h3>
+                <h3 className={styles.title}>
+                  {group.title} • {group.price} ₼
+                </h3>
 
-              <div className={styles.row}>
+                <div className={styles.row}>
 
-                {group.seats
-                  .slice(0, Math.ceil(group.seats.length / 2))
-                  .map((seat) => {
+                  {group.seats
+                    .slice(0, Math.ceil(group.seats.length / 2))
+                    .map((seat) => {
 
-                    const active = selected.some(
-                      x => x.id === seat.id
-                    );
+                      const active = selected.some(
+                        x => x.id === seat.id
+                      );
 
-                    return (
+                      return (
 
-                      <button
-                        key={seat.id}
-                        disabled={seat.sold}
-                        onClick={() =>
-                          toggleSeat(
-                            seat,
-                            group.price
-                          )
-                        }
-                        onMouseEnter={() =>
-                          setHoveredSeat({
+                        <button
+                          key={seat.id}
+                          disabled={seat.sold}
+                          onClick={() =>
+                            toggleSeat(
+                              seat,
+                              group.price
+                            )
+                          }
+                          onMouseEnter={() =>
+                            setHoveredSeat({
 
-                            ...seat,
+                              ...seat,
 
-                            price: group.price,
+                              price: group.price,
 
-                            type: group.title,
+                              type: group.title,
 
-                          })
-                        }
-                        onMouseLeave={() =>
-                          setHoveredSeat(null)
-                        }
-                        className={`
+                            })
+                          }
+                          onMouseLeave={() =>
+                            setHoveredSeat(null)
+                          }
+                          className={`
                           ${styles.seat}
                           ${styles[group.color]}
-                          ${
-                            seat.sold
+                          ${seat.sold
                               ? styles.sold
                               : ""
-                          }
-                          ${
-                            active
+                            }
+                          ${active
                               ? styles.selected
                               : ""
-                          }
+                            }
                         `}
-                      >
+                        >
 
-                        {seat.row}
-                        {seat.number}
+                          {seat.row}
+                          {seat.number}
 
-                      </button>
+                        </button>
 
-                    );
+                      );
 
-                  })}
+                    })}
 
-                <div className={styles.aisle}></div>
+                  <div className={styles.aisle}></div>
 
-                {group.seats
-                  .slice(Math.ceil(group.seats.length / 2))
-                  .map((seat) => {
+                  {group.seats
+                    .slice(Math.ceil(group.seats.length / 2))
+                    .map((seat) => {
 
-                    const active = selected.some(
-                      x => x.id === seat.id
-                    );
+                      const active = selected.some(
+                        x => x.id === seat.id
+                      );
 
-                    return (
+                      return (
 
-                      <button
-                        key={seat.id}
-                        disabled={seat.sold}
-                        onClick={() =>
-                          toggleSeat(
-                            seat,
-                            group.price
-                          )
-                        }
-                        onMouseEnter={() =>
-                          setHoveredSeat({
+                        <button
+                          key={seat.id}
+                          disabled={seat.sold}
+                          onClick={() =>
+                            toggleSeat(
+                              seat,
+                              group.price
+                            )
+                          }
+                          onMouseEnter={() =>
+                            setHoveredSeat({
 
-                            ...seat,
+                              ...seat,
 
-                            price: group.price,
+                              price: group.price,
 
-                            type: group.title,
+                              type: group.title,
 
-                          })
-                        }
-                        onMouseLeave={() =>
-                          setHoveredSeat(null)
-                        }
-                        className={`
+                            })
+                          }
+                          onMouseLeave={() =>
+                            setHoveredSeat(null)
+                          }
+                          className={`
                           ${styles.seat}
                           ${styles[group.color]}
-                          ${
-                            seat.sold
+                          ${seat.sold
                               ? styles.sold
                               : ""
-                          }
-                          ${
-                            active
+                            }
+                          ${active
                               ? styles.selected
                               : ""
-                          }
+                            }
                         `}
-                      >
+                        >
 
-                        {seat.row}
-                        {seat.number}
+                          {seat.row}
+                          {seat.number}
 
-                      </button>
+                        </button>
 
-                    );
+                      );
 
-                  })}
-
-              </div>
-
-              {hoveredSeat && (
-
-                <div className={styles.tooltip}>
-
-                  <strong>
-
-                    {hoveredSeat.row}
-                    {hoveredSeat.number}
-
-                  </strong>
-
-                  <span>
-                    {hoveredSeat.type}
-                  </span>
-
-                  <span>
-                    {hoveredSeat.price} ₼
-                  </span>
+                    })}
 
                 </div>
 
-              )}
+                {hoveredSeat && (
 
-            </div>
+                  <div className={styles.tooltip}>
 
-          ))}
+                    <strong>
 
-          <div className={styles.legend}>
+                      {hoveredSeat.row}
+                      {hoveredSeat.number}
 
-            <div>
-              <span className={styles.vipBox}></span>
-              VIP
-            </div>
+                    </strong>
 
-            <div>
-              <span className={styles.goldBox}></span>
-              Gold
-            </div>
+                    <span>
+                      {hoveredSeat.type}
+                    </span>
 
-            <div>
-              <span className={styles.standardBox}></span>
-              Standard
-            </div>
+                    <span>
+                      {hoveredSeat.price} ₼
+                    </span>
 
-            <div>
-              <span className={styles.selectedBox}></span>
-              Selected
-            </div>
+                  </div>
 
-            <div>
-              <span className={styles.soldBox}></span>
-              Sold
-            </div>
+                )}
 
-          </div>
+              </div>
 
-        </div>
-                {/* RIGHT PANEL */}
+            ))}
 
-        <div className={styles.right}>
-
-          <div className={styles.timer}>
-
-            <h3>Reservation Time</h3>
-
-            <span>
-
-              {Math.floor(seconds / 60)}:
-
-              {String(seconds % 60).padStart(2, "0")}
-
-            </span>
-
-          </div>
-
-          <h2>Selected Seats</h2>
-
-          {selected.length === 0 && (
-
-            <p className={styles.empty}>
-              No seat selected.
-            </p>
-
-          )}
-
-          {selected.map((seat) => (
-
-            <div
-              key={seat.id}
-              className={styles.card}
-            >
+            <div className={styles.legend}>
 
               <div>
+                <span className={styles.vipBox}></span>
+                VIP
+              </div>
 
-                <strong>
-                  {seat.row}
-                  {seat.number}
-                </strong>
+              <div>
+                <span className={styles.goldBox}></span>
+                Gold
+              </div>
 
-                <small>
-                  {seat.price} ₼
-                </small>
+              <div>
+                <span className={styles.standardBox}></span>
+                Standard
+              </div>
+
+              <div>
+                <span className={styles.selectedBox}></span>
+                Selected
+              </div>
+
+              <div>
+                <span className={styles.soldBox}></span>
+                Sold
+              </div>
+
+            </div>
+
+          </div>
+          {/* RIGHT PANEL */}
+
+          <div className={styles.right}>
+
+            <div className={styles.timer}>
+
+              <h3>Reservation Time</h3>
+
+              <span>
+
+                {Math.floor(seconds / 60)}:
+
+                {String(seconds % 60).padStart(2, "0")}
+
+              </span>
+
+            </div>
+
+            <h2>Selected Seats</h2>
+
+            {selected.length === 0 && (
+
+              <p className={styles.empty}>
+                No seat selected.
+              </p>
+
+            )}
+
+            {selected.map((seat) => (
+
+              <div
+                key={seat.id}
+                className={styles.card}
+              >
+
+                <div>
+
+                  <strong>
+                    {seat.row}
+                    {seat.number}
+                  </strong>
+
+                  <small>
+                    {seat.price} ₼
+                  </small>
+
+                </div>
+
+              </div>
+
+            ))}
+
+            <div className={styles.summary}>
+
+              <div className={styles.summaryRow}>
+
+                <span>Subtotal</span>
+
+                <strong>{total} ₼</strong>
+
+              </div>
+
+              <div className={styles.summaryRow}>
+
+                <span>Service Fee</span>
+
+                <strong>{fee} ₼</strong>
+
+              </div>
+
+              <div className={styles.total}>
+
+                <span>Total</span>
+
+                <strong>{grandTotal} ₼</strong>
 
               </div>
 
             </div>
 
-          ))}
-
-          <div className={styles.summary}>
-
-            <div className={styles.summaryRow}>
-
-              <span>Subtotal</span>
-
-              <strong>{total} ₼</strong>
-
-            </div>
-
-            <div className={styles.summaryRow}>
-
-              <span>Service Fee</span>
-
-              <strong>{fee} ₼</strong>
-
-            </div>
-
-            <div className={styles.total}>
-
-              <span>Total</span>
-
-              <strong>{grandTotal} ₼</strong>
-
-            </div>
+            <button
+              className={styles.cartBtn}
+              onClick={handleContinue}
+            >
+              Continue
+            </button>
 
           </div>
 
-          <button
-            className={styles.cartBtn}
-            onClick={handleContinue}
-          >
-            Continue
-          </button>
-
         </div>
 
-      </div>
+      </section>
 
-    </section>
+      <Footer />
 
-    <Footer />
+    </>
 
-  </>
-
-);
+  );
 }

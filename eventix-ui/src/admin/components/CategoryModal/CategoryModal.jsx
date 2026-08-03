@@ -1,155 +1,139 @@
 import { useEffect, useState } from "react";
-
-import categoryService from "../../../services/categoryService";
+import { X } from "lucide-react";
 
 import styles from "./CategoryModal.module.css";
+import categoryService from "../../../services/categoryService";
 
-export default function CategoryModal({
-    open,
-    onClose,
-    isEdit,
-    category
-}) {
+export default function CategoryModal({ open, onClose, isEdit, category }) {
+  const emptyForm = {
+    name: "",
+    description: "",
+  };
 
-    const emptyForm = {
-        name: "",
-        description: ""
-    };
+  const [formData, setFormData] = useState(emptyForm);
+  const [loading, setLoading] = useState(false);
 
-    const [formData, setFormData] = useState(emptyForm);
+  useEffect(() => {
+    if (!open) return;
 
-    useEffect(() => {
+    if (isEdit && category) {
+      setFormData({
+        name: category.name || "",
+        description: category.description || "",
+      });
+    } else {
+      setFormData(emptyForm);
+    }
+  }, [open, isEdit, category]);
 
-        if (!open) return;
+  const handleChange = (e) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
 
-        if (isEdit && category) {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
 
-            setFormData({
-                name: category.name || "",
-                description: category.description || ""
-            });
+    try {
+      if (isEdit) {
+        await categoryService.update(category.id, {
+          id: category.id,
+          ...formData,
+        });
+      } else {
+        await categoryService.create(formData);
+      }
 
-        } else {
+      onClose();
+    } catch (error) {
+      console.error("Failed to save category:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-            setFormData(emptyForm);
+  if (!open) return null;
 
-        }
+  return (
+    <div className={styles.overlay} onClick={onClose}>
+      <div
+        className={styles.modal}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
+        {/* Header */}
+        <div className={styles.header}>
+          <div>
+            <h2>{isEdit ? "Edit Category" : "Create Category"}</h2>
+            <p className={styles.subtitle}>
+              {isEdit ? "Update category information" : "Add a new category for events"}
+            </p>
+          </div>
 
-    }, [open, isEdit, category]);
-
-    const handleChange = (e) => {
-
-        setFormData((prev) => ({
-            ...prev,
-            [e.target.name]: e.target.value
-        }));
-
-    };
-
-    const handleSubmit = async () => {
-
-        try {
-
-            if (isEdit) {
-
-                await categoryService.update(category.id, {
-                    id: category.id,
-                    ...formData
-                });
-
-            } else {
-
-                await categoryService.create(formData);
-
-            }
-
-            onClose();
-
-        } catch (error) {
-
-            console.error(error);
-
-        }
-
-    };
-
-    if (!open) return null;
-
-    return (
-
-        <div className={styles.overlay}>
-
-            <div className={styles.modal}>
-
-                <div className={styles.header}>
-
-                    <h2>
-                        {isEdit ? "Edit Category" : "Create Category"}
-                    </h2>
-
-                    <button
-                        className={styles.closeBtn}
-                        onClick={onClose}
-                    >
-                        ✕
-                    </button>
-
-                </div>
-
-                <div className={styles.body}>
-
-                    <div className={styles.group}>
-
-                        <label>Name</label>
-
-                        <input
-                            type="text"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            placeholder="Category name"
-                        />
-
-                    </div>
-
-                    <div className={styles.group}>
-
-                        <label>Description</label>
-
-                        <textarea
-                            rows="4"
-                            name="description"
-                            value={formData.description}
-                            onChange={handleChange}
-                            placeholder="Category description"
-                        />
-
-                    </div>
-
-                </div>
-
-                <div className={styles.footer}>
-
-                    <button
-                        className={styles.cancelBtn}
-                        onClick={onClose}
-                    >
-                        Cancel
-                    </button>
-
-                    <button
-                        className={styles.saveBtn}
-                        onClick={handleSubmit}
-                    >
-                        {isEdit ? "Update Category" : "Save Category"}
-                    </button>
-
-                </div>
-
-            </div>
-
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={onClose}
+            aria-label="Close modal"
+          >
+            <X size={16} />
+          </button>
         </div>
 
-    );
+        {/* Form Body */}
+        <form onSubmit={handleSubmit}>
+          <div className={styles.body}>
+            <div className={styles.group}>
+              <label htmlFor="categoryName">Category Name</label>
+              <input
+                id="categoryName"
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="e.g. Concerts, Conferences"
+                required
+              />
+            </div>
 
+            <div className={styles.group}>
+              <label htmlFor="categoryDescription">Description</label>
+              <textarea
+                id="categoryDescription"
+                name="description"
+                rows="3"
+                value={formData.description}
+                onChange={handleChange}
+                placeholder="Brief category description..."
+              />
+            </div>
+          </div>
+
+          {/* Footer */}
+          <div className={styles.footer}>
+            <button
+              type="button"
+              className={styles.cancelBtn}
+              onClick={onClose}
+              disabled={loading}
+            >
+              Cancel
+            </button>
+
+            <button type="submit" className={styles.saveBtn} disabled={loading}>
+              {loading
+                ? "Saving..."
+                : isEdit
+                ? "Update Category"
+                : "Save Category"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 }

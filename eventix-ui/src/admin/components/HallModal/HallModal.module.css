@@ -1,101 +1,226 @@
+/* --- Overlay Backdrop --- */
 .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* --- Modal Card Container --- */
 .modal {
-    width: 500px;
-    background: #1f2937;
-    border-radius: 18px;
-    overflow: hidden;
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-card, #131927);
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.06));
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* --- Header --- */
 .header {
-    padding: 20px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #374151;
+  padding: 24px 28px 18px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-soft, rgba(255, 255, 255, 0.06));
 }
 
 .header h2 {
-    color: white;
+  color: var(--text-primary, #ffffff);
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  color: var(--text-secondary, #8b949e);
+  font-size: 13px;
+  margin: 0;
 }
 
 .closeBtn {
-    border: none;
-    background: transparent;
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.06));
+  color: var(--text-secondary, #8b949e);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #ffffff);
+}
+
+/* --- Body --- */
 .body {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .group label {
-    color: #d1d5db;
-    font-size: 14px;
+  color: var(--text-secondary, #8b949e);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-.group input,
-.group textarea {
-    background: #111827;
-    border: 1px solid #374151;
-    color: white;
-    border-radius: 10px;
-    padding: 12px;
-    outline: none;
-    resize: none;
+.group input {
+  height: 48px;
+  background: var(--bg-input, #06090f);
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.06));
+  color: var(--text-primary, #ffffff);
+  border-radius: 14px;
+  padding: 0 16px;
+  font-size: 15px;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s ease;
 }
 
-.group input:focus,
-.group textarea:focus {
-    border-color: #7c3aed;
+.group input::placeholder {
+  color: #475569;
 }
 
+.group input:focus {
+  border-color: var(--border-focus, #f43f5e);
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Custom Styled Select Dropdown --- */
+.selectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.selectWrapper select {
+  width: 100%;
+  height: 48px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 0 40px 0 16px;
+  background: var(--bg-input, #06090f);
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.06));
+  border-radius: 14px;
+  color: var(--text-primary, #ffffff);
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s ease;
+}
+
+.selectWrapper select:focus {
+  border-color: var(--border-focus, #f43f5e);
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.selectWrapper select option {
+  background-color: var(--bg-card, #131927);
+  color: var(--text-primary, #ffffff);
+  padding: 12px;
+}
+
+.selectArrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary, #8b949e);
+  pointer-events: none;
+}
+
+/* --- Footer --- */
 .footer {
-    padding: 20px 24px;
-    border-top: 1px solid #374151;
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
+  padding: 18px 28px 24px 28px;
+  border-top: 1px solid var(--border-soft, rgba(255, 255, 255, 0.06));
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 .cancelBtn,
 .saveBtn {
-    border: none;
-    padding: 12px 20px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 600;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cancelBtn {
-    background: #374151;
-    color: white;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.06));
+  color: var(--text-secondary, #8b949e);
+}
+
+.cancelBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #ffffff);
 }
 
 .saveBtn {
-    background: #7c3aed;
-    color: white;
+  background: var(--accent-gradient, linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%));
+  color: #ffffff;
+  box-shadow: 0 6px 20px var(--accent-glow, rgba(244, 63, 94, 0.35));
 }
 
 .saveBtn:hover {
-    background: #6d28d9;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px var(--accent-glow, rgba(244, 63, 94, 0.35));
+  filter: brightness(1.1);
+}
+
+.saveBtn:active {
+  transform: translateY(0);
+}
+
+.saveBtn:disabled,
+.cancelBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Entrance Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

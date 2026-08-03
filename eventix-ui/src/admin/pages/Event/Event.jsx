@@ -7,7 +7,6 @@ import EventModal from "../../components/EventModal/EventModal";
 import styles from "./Event.module.css";
 
 export default function Event() {
-
     const [events, setEvents] = useState([]);
     const [search, setSearch] = useState("");
     const [openModal, setOpenModal] = useState(false);
@@ -21,53 +20,62 @@ export default function Event() {
     const loadEvents = async () => {
         try {
             const data = await eventService.getAll();
-            setEvents(data);
+            setEvents(Array.isArray(data) ? data : data.data || []);
         } catch (error) {
-            console.error(error);
+            console.error("Failed to fetch events:", error);
         }
     };
 
     const handleEdit = async (id) => {
         try {
             const data = await eventService.getById(id);
-
             setSelectedEvent(data);
             setIsEdit(true);
             setOpenModal(true);
-
         } catch (error) {
-            console.error(error);
+            console.error("Failed to fetch event details:", error);
         }
-        const data = await eventService.getById(id);
-
-        console.log(data);
     };
+
     const handleDelete = async (id) => {
         try {
-            if (!window.confirm("Are you sure you want to delete this event?"))
-                return;
+            if (!window.confirm("Are you sure you want to delete this event?")) return;
 
             await eventService.delete(id);
             loadEvents();
         } catch (error) {
-            console.error(error);
+            console.error("Failed to delete event:", error);
         }
     };
 
     const filteredEvents = events.filter((event) =>
-        event.name.toLowerCase().includes(search.toLowerCase())
+        event.name?.toLowerCase().includes(search.toLowerCase())
     );
+
+    const renderStatusBadge = (event) => {
+        const isPublished = event.isPublished ?? event.published ?? true;
+
+        return (
+            <span
+                className={`${styles.statusBadge} ${
+                    isPublished ? styles.statusActive : styles.statusCancelled
+                }`}
+            >
+                {isPublished ? "Published" : "Draft"}
+            </span>
+        );
+    };
 
     return (
         <div className={styles.events}>
-
             <div className={styles.header}>
-
                 <div>
                     <h1>Events</h1>
                     <p>Manage all events from here.</p>
                 </div>
+
                 <button
+                    type="button"
                     className={styles.createBtn}
                     onClick={() => {
                         setSelectedEvent(null);
@@ -77,30 +85,22 @@ export default function Event() {
                 >
                     Create Event
                 </button>
-
             </div>
 
             <div className={styles.toolbar}>
-
                 <div className={styles.searchBox}>
-
                     <Search size={18} />
-
                     <input
                         type="text"
                         placeholder="Search events..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
-
                 </div>
-
             </div>
 
             <div className={styles.tableCard}>
-
                 <table>
-
                     <thead>
                         <tr>
                             <th>Poster</th>
@@ -114,86 +114,74 @@ export default function Event() {
                     </thead>
 
                     <tbody>
-
                         {filteredEvents.length > 0 ? (
-
                             filteredEvents.map((event) => (
-
                                 <tr key={event.id}>
-
                                     <td>
                                         <img
-                                            src={event.posterUrl}
-                                            alt={event.name}
+                                            src={
+                                                event.posterUrl
+                                                    ? `https://localhost:7192${event.posterUrl}`
+                                                    : "https://via.placeholder.com/100x60?text=No+Poster"
+                                            }
+                                            alt={event.name || "Event poster"}
                                             className={styles.poster}
+                                            onError={(e) => {
+                                                e.target.onerror = null;
+                                                e.target.src = "https://via.placeholder.com/100x60?text=No+Poster";
+                                            }}
                                         />
                                     </td>
 
                                     <td>{event.name}</td>
 
-                                    <td>{event.venueName}</td>
+                                    <td>{event.venueName || "N/A"}</td>
 
                                     <td>
-                                        {new Date(event.startDate).toLocaleDateString()}
+                                        {event.startDate
+                                            ? new Date(event.startDate).toLocaleDateString()
+                                            : "N/A"}
                                     </td>
 
-                                    <td>${event.minPrice}</td>
+                                    <td>${event.minPrice ?? 0}</td>
+
+                                    <td>{renderStatusBadge(event)}</td>
 
                                     <td>
-                                        <span className={styles.active}>
-                                            Active
-                                        </span>
-                                    </td>
-
-                                    <td>
-
                                         <div className={styles.actions}>
-
-                                           <button
+                                            <button
+                                                type="button"
                                                 className={styles.editBtn}
                                                 onClick={() => handleEdit(event.id)}
+                                                aria-label="Edit event"
                                             >
                                                 <Pencil size={18} />
                                             </button>
 
                                             <button
+                                                type="button"
                                                 className={styles.deleteBtn}
                                                 onClick={() => handleDelete(event.id)}
+                                                aria-label="Delete event"
                                             >
                                                 <Trash2 size={18} />
                                             </button>
-
                                         </div>
-
                                     </td>
-
                                 </tr>
-
                             ))
-
                         ) : (
-
                             <tr>
-                                <td
-                                    colSpan="7"
-                                    style={{
-                                        textAlign: "center",
-                                        padding: "40px"
-                                    }}
-                                >
+                                <td colSpan="7" className={styles.noEvents}>
                                     No events found.
                                 </td>
                             </tr>
-
                         )}
-
                     </tbody>
-
                 </table>
-
             </div>
 
-           <EventModal
+            <EventModal
                 open={openModal}
                 onClose={() => {
                     setOpenModal(false);
@@ -202,7 +190,6 @@ export default function Event() {
                 isEdit={isEdit}
                 event={selectedEvent}
             />
-
         </div>
     );
 }

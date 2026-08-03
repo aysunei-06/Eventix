@@ -33,21 +33,24 @@ const loadCart = async () => {
 };
 const handlePayment = async () => {
   try {
+    console.log("1. Payment başladı");
+
     const orderId = await orderService.createOrder();
 
-    console.log("ORDER ID:", orderId);
+    console.log("2. ORDER ID:", orderId);
 
     const paymentUrl = await paymentService.checkout(orderId);
 
-    window.location.href = paymentUrl;
+    console.log("3. PAYMENT URL:", paymentUrl);
 
+    window.location.href = paymentUrl;
   } catch (error) {
-    console.log(error.response);
-    console.log(error.response?.config?.url);
-    console.log(error.response?.data);
+    console.log("ERROR:", error);
+    console.log("STATUS:", error.response?.status);
+    console.log("URL:", error.response?.config?.url);
+    console.log("DATA:", error.response?.data);
   }
 };
-
   const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0

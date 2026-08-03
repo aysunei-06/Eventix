@@ -1,65 +1,180 @@
-.section{
-    padding:80px 0;
-    background:#0f172a;
+/* Core Section Layout & Dark Theme */
+.section {
+  position: relative;
+  padding: 100px 0;
+  background-color: #0b0f19; /* Deep luxury dark background */
+  overflow: hidden;
+  color: #f8fafc;
 }
 
-.header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-bottom:35px;
+.container {
+  position: relative;
+  z-index: 2;
 }
 
-.header h2{
-
-    color:white;
-
-    font-size:34px;
+/* Ambient Background Light Orbs */
+.ambientGlowTop {
+  position: absolute;
+  top: -100px;
+  right: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(60px);
+  pointer-events: none;
 }
 
-.header button{
-
-    background:#7c3aed;
-
-    color:white;
-
-    border:none;
-
-    padding:12px 22px;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    transition:.3s;
+.ambientGlowBottom {
+  position: absolute;
+  bottom: -150px;
+  left: 5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
 }
 
-.header button:hover{
-
-    background:#6d28d9;
+/* Header Section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
 }
 
-.grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(4,1fr);
-
-    gap:25px;
+.titleWrapper {
+  max-width: 640px;
 }
 
-.viewAll {
-  color: #7c3aed;
-  text-decoration: none;
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #a855f7;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.title {
+  color: #ffffff;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.subtitle {
+  color: #94a3b8;
   font-size: 16px;
-  font-weight: 600;
-  transition: 0.3s;
+  line-height: 1.6;
+  margin-top: 10px;
 }
 
-.viewAll:hover {
-  color: #9333ea;
+/* Premium "View All" Button with Pill Effect */
+.viewAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.arrowIcon {
+  transition: transform 0.3s ease;
+}
+
+.viewAllBtn:hover {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.4);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+
+.viewAllBtn:hover .arrowIcon {
+  transform: translateX(4px);
+}
+
+/* Grid Layout & Hover Elevators */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.cardWrapper {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cardWrapper:hover {
+  transform: translateY(-6px);
+}
+
+/* Empty State */
+.emptyState {
+  padding: 60px 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .viewAllBtn {
+    width: 100%;
+    justify-content: center;
+  }
 }

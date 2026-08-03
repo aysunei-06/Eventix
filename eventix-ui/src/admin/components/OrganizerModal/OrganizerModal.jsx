@@ -14,7 +14,7 @@ export default function OrganizerModal({
     const emptyForm = {
         companyName: "",
         description: "",
-        logoUrl: ""
+        logo: null
     };
 
     const [formData, setFormData] = useState(emptyForm);
@@ -28,7 +28,7 @@ export default function OrganizerModal({
             setFormData({
                 companyName: organizer.companyName || "",
                 description: organizer.description || "",
-                logoUrl: organizer.logoUrl || ""
+                logo: null
             });
 
         } else {
@@ -41,27 +41,37 @@ export default function OrganizerModal({
 
     const handleChange = (e) => {
 
+        const { name, value, files } = e.target;
+
         setFormData(prev => ({
             ...prev,
-            [e.target.name]: e.target.value
+            [name]: files ? files[0] : value
         }));
 
     };
 
     const handleSubmit = async () => {
-
         try {
+
+            const data = new FormData();
+
+            data.append("companyName", formData.companyName);
+            data.append("description", formData.description);
+
+            if (formData.logo) {
+                data.append("logo", formData.logo);
+            }
 
             if (isEdit) {
 
-                await organizerService.update(organizer.id, {
-                    id: organizer.id,
-                    ...formData
-                });
+                await organizerService.update(
+                    organizer.id,
+                    data
+                );
 
             } else {
 
-                await organizerService.create(formData);
+                await organizerService.create(data);
 
             }
 
@@ -72,7 +82,6 @@ export default function OrganizerModal({
             console.error(err);
 
         }
-
     };
 
     if (!open) return null;
@@ -130,16 +139,14 @@ export default function OrganizerModal({
 
                     <div className={styles.group}>
 
-                        <label>Logo Url</label>
+                        <label>Logo</label>
 
                         <input
-                            type="text"
-                            name="logoUrl"
-                            value={formData.logoUrl}
+                            type="file"
+                            name="logo"
+                            accept="image/*"
                             onChange={handleChange}
-                            placeholder="https://..."
                         />
-
                     </div>
 
                     {formData.logoUrl && (
@@ -151,18 +158,6 @@ export default function OrganizerModal({
                                 marginTop: "10px"
                             }}
                         >
-
-                            <img
-                                src={formData.logoUrl}
-                                alt="Preview"
-                                style={{
-                                    width: 120,
-                                    height: 120,
-                                    objectFit: "cover",
-                                    borderRadius: 12,
-                                    border: "1px solid #374151"
-                                }}
-                            />
 
                         </div>
 

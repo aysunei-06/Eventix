@@ -1,35 +1,34 @@
-/* --- Premium Theme Variables --- */
 :root {
     --bg-page: #0b0f19;
     --bg-card: #131927;
     --bg-input: #06090f;
     
-    --border-soft: rgba(255, 255, 255, 0.06);
+    --border-soft: rgba(255, 255, 255, 0.08);
     --border-focus: #f43f5e;
     
     --text-primary: #ffffff;
     --text-secondary: #8b949e;
     
-    /* Vibrant Sunset Gradient */
     --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%);
     --accent-glow: rgba(244, 63, 94, 0.35);
     
-    --btn-edit-bg: rgba(56, 189, 248, 0.1);
+    --btn-edit-bg: rgba(56, 189, 248, 0.15);
     --btn-edit-text: #38bdf8;
-    --btn-delete-bg: rgba(244, 63, 94, 0.1);
+    --btn-delete-bg: rgba(244, 63, 94, 0.15);
     --btn-delete-text: #f43f5e;
 }
 
-/* --- Layout --- */
 .events {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 28px;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    padding: 24px;
+    padding: 32px;
+    background-color: var(--bg-page);
+    min-height: 100vh;
+    color: var(--text-primary);
 }
 
-/* --- Header Section --- */
 .header {
     display: flex;
     justify-content: space-between;
@@ -37,48 +36,37 @@
 }
 
 .header h1 {
-    font-size: 38px;
+    font-size: 32px;
     font-weight: 800;
-    margin: 0 0 8px 0;
-    letter-spacing: -1px;
-    background: linear-gradient(to right, #ffffff, #94a3b8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.5px;
+    color: #ffffff;
 }
 
 .header p {
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: 15px;
     margin: 0;
-    font-weight: 400;
 }
 
-/* --- Primary Call-to-Action Button --- */
 .createBtn {
     background: var(--accent-gradient);
     color: #ffffff;
     border: none;
-    padding: 14px 28px;
-    border-radius: 14px;
-    font-size: 15px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.5px;
     cursor: pointer;
-    box-shadow: 0 8px 24px var(--accent-glow);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px var(--accent-glow);
+    transition: all 0.2s ease;
 }
 
 .createBtn:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 12px 32px var(--accent-glow);
-    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-glow);
 }
 
-.createBtn:active {
-    transform: translateY(0) scale(0.98);
-}
-
-/* --- Toolbar & Search --- */
 .toolbar {
     display: flex;
     align-items: center;
@@ -87,22 +75,19 @@
 .searchBox {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: 420px;
-    height: 52px;
-    padding: 0 20px;
+    gap: 10px;
+    width: 360px;
+    height: 46px;
+    padding: 0 16px;
     background: var(--bg-input);
     border: 1px solid var(--border-soft);
-    border-radius: 14px;
+    border-radius: 12px;
     color: var(--text-secondary);
-    transition: all 0.3s ease;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s ease;
 }
 
 .searchBox:focus-within {
     border-color: var(--border-focus);
-    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.2);
-    color: var(--border-focus);
 }
 
 .searchBox input {
@@ -111,98 +96,87 @@
     border: none;
     outline: none;
     color: var(--text-primary);
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .searchBox input::placeholder {
     color: #475569;
 }
 
-/* --- Table Container (FIXED) --- */
 .tableCard {
     background: var(--bg-card);
     border: 1px solid var(--border-soft);
-    border-radius: 20px;
-    padding: 12px;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 8px 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     overflow-x: auto;
 }
 
-/* 
-  CRITICAL FIX: Explicitly removing background and forcing colors 
-  to prevent global styles from injecting white backgrounds 
-*/
-table {
+.tableCard table {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0;
-    background: transparent !important; 
-}
-
-thead, tbody, tr {
+    border-spacing: 0 12px;
     background: transparent !important;
 }
 
-/* --- Table Headers (FIXED) --- */
-th {
+.tableCard th {
     text-align: left;
-    padding: 18px 24px;
+    padding: 14px 16px;
     color: var(--text-secondary) !important;
-    background: transparent !important;
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     border-bottom: 1px solid var(--border-soft);
 }
 
-/* --- Table Rows & Cells (FIXED) --- */
-td {
-    padding: 16px 24px;
-    color: var(--text-primary) !important; 
-    background: transparent !important;
-    font-size: 15px;
+.tableCard td {
+    padding: 16px;
+    color: var(--text-primary) !important;
+    font-size: 14px;
     font-weight: 500;
     vertical-align: middle;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
-    transition: background-color 0.2s ease;
+    background: rgba(255, 255, 255, 0.02);
 }
 
-tbody tr:last-child td {
-    border-bottom: none;
+.tableCard tr td:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
 }
 
-tbody tr td:first-child {
-    border-top-left-radius: 12px;
-    border-bottom-left-radius: 12px;
-}
-tbody tr td:last-child {
-    border-top-right-radius: 12px;
-    border-bottom-right-radius: 12px;
+.tableCard tr td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
 }
 
-/* Restored the hover effect properly */
-tbody tr:hover td {
-    background: rgba(255, 255, 255, 0.04) !important;
+.tableCard tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.05);
 }
 
-/* --- Action Buttons --- */
+.poster {
+    width: 100px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
 .actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
 }
 
 .editBtn,
 .deleteBtn {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     display: flex;
     justify-content: center;
     align-items: center;
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s ease;
 }
 
 .editBtn {
@@ -213,8 +187,6 @@ tbody tr:hover td {
 .editBtn:hover {
     background: #38bdf8;
     color: #ffffff;
-    transform: scale(1.08);
-    box-shadow: 0 8px 16px rgba(56, 189, 248, 0.25);
 }
 
 .deleteBtn {
@@ -225,7 +197,32 @@ tbody tr:hover td {
 .deleteBtn:hover {
     background: #f43f5e;
     color: #ffffff;
-    transform: scale(1.08);
-    box-shadow: 0 8px 16px rgba(244, 63, 94, 0.25);
 }
 
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.statusActive {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.statusCancelled {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.noEvents {
+    text-align: center;
+    padding: 40px !important;
+    color: var(--text-secondary) !important;
+}

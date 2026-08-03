@@ -1,38 +1,52 @@
+import { useEffect, useState } from "react";
 import Navbar from "../../components/Navbar/Navbar";
 import HeroBanner from "../../components/HeroBanner/HeroBanner";
-import SearchBar from "../../components/SearchBar/SearchBar";
 import CategorySection from "../../components/CategorySection/CategorySection";
 import EventSection from "../../components/EventSection/EventSection";
-import { trendingEvents, upcomingEvents } from "../../data/events";
-
-import concert1 from "../../assets/images/concert1.jpg";
-import concert2 from "../../assets/images/concert2.jpg";
-import theatre from "../../assets/images/theatre.jpg";
-import sport from "../../assets/images/sport.jpg";
-import festival from "../../assets/images/festival.jpg";
-import comedy from "../../assets/images/comedy.jpg";
 import PopularVenues from "../../components/PopularVenues/PopularVenues";
 import Footer from "../../components/Footer/Footer";
 
-
+import eventService from "../../services/eventService";
 
 export default function Home() {
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    loadEvents();
+  }, []);
+
+  const loadEvents = async () => {
+    try {
+      const data = await eventService.getAll();
+      setEvents(data);
+    } catch (error) {
+      console.error("Failed to load events:", error);
+    }
+  };
+
   return (
-   <>
-    <Navbar />
-    <HeroBanner />
-    <SearchBar />
-    <CategorySection />
-    <EventSection
-        title="Trending Events"
-        events={trendingEvents}
-    />
-    <EventSection
+    <>
+      <Navbar />
+
+      <HeroBanner />
+
+      <CategorySection />
+
+      <EventSection
+        title="Featured Events"
+        subtitle="Discover the most popular events happening right now."
+        events={events.slice(0, 4)}
+      />
+
+      <EventSection
         title="Upcoming Events"
-        events={upcomingEvents}
-    />
-    <PopularVenues />
-    <Footer />
-   </>
+        subtitle="Don't miss what's coming next."
+        events={events.slice(4, 8)}
+      />
+
+      <PopularVenues />
+      
+      <Footer />
+    </>
   );
 }

@@ -26,6 +26,7 @@ import TicketTypes from "../admin/pages/TicketTypes/TicketTypes";
 import Orders from "../admin/pages/Order/Order";
 import Reviews from "../admin/pages/Reviews/Reviews";
 import Chat from "../components/Chat/AIChat";
+import ProtectedRoute from "./ProtectedRoute";
 
 
 export default function AppRouter() {
@@ -62,7 +63,14 @@ export default function AppRouter() {
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
 
-                <Route path="/admin" element={<AdminLayout />}>
+                <Route
+                    path="/admin"
+                    element={
+                        <ProtectedRoute>
+                            <AdminLayout />
+                        </ProtectedRoute>
+                    }
+                >
                     <Route index element={<Dashboard />} />
                     <Route path="events" element={<Event />} />
                     <Route path="categories" element={<Category />} />

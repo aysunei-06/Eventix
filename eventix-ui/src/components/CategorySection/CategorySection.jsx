@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./CategorySection.module.css";
 
 import concert from "../../assets/images/concert1.jpg";
@@ -7,50 +8,46 @@ import comedy from "../../assets/images/comedy.jpg";
 import festival from "../../assets/images/festival.jpg";
 
 const categories = [
-  {
-    id: 1,
-    title: "Concerts",
-    image: concert,
-  },
-  {
-    id: 2,
-    title: "Theatre",
-    image: theatre,
-  },
-  {
-    id: 3,
-    title: "Sports",
-    image: sport,
-  },
-  {
-    id: 4,
-    title: "Comedy",
-    image: comedy,
-  },
-  {
-    id: 5,
-    title: "Festivals",
-    image: festival,
-  },
+  { id: "concerts", title: "Concerts", image: concert, icon: "🎵" },
+  { id: "theatre", title: "Theatre", image: theatre, icon: "🎭" },
+  { id: "sports", title: "Sports", image: sport, icon: "⚽" },
+  { id: "comedy", title: "Comedy", image: comedy, icon: "😂" },
+  { id: "festivals", title: "Festivals", image: festival, icon: "🎉" },
 ];
 
 export default function CategorySection() {
   return (
     <section className={styles.section}>
       <div className="container">
-        <h2 className={styles.heading}>Browse Categories</h2>
+        {/* Header */}
+        <header className={styles.header}>
+          <span className={styles.badge}>Categories</span>
+          <h2 className={styles.title}>Browse Categories</h2>
+          <p className={styles.subtitle}>
+            Find events that match your interests.
+          </p>
+        </header>
 
+        {/* Categories Grid */}
         <div className={styles.grid}>
           {categories.map((item) => (
-            <div
+            <Link
               key={item.id}
+              to={`/events?category=${item.id}`}
               className={styles.card}
               style={{ backgroundImage: `url(${item.image})` }}
             >
-              <div className={styles.overlay}></div>
+              <div className={styles.overlay} />
 
-              <h3>{item.title}</h3>
-            </div>
+              {/* Floating Icon Badge */}
+              <div className={styles.iconBadge}>{item.icon}</div>
+
+              {/* Bottom Content */}
+              <div className={styles.content}>
+                <h3>{item.title}</h3>
+                <span className={styles.arrow}>→</span>
+              </div>
+            </Link>
           ))}
         </div>
       </div>

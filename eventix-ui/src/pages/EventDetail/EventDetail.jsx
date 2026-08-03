@@ -84,15 +84,14 @@ export default function EventDetail() {
         <div className="container">
 
           <div className={styles.wrapper}>
-
             <div className={styles.imageSide}>
               <img
                 src={
                   event.posterUrl
-                    ? event.posterUrl
-                    : getEventImage({
-                        name: event.name,
-                      })
+                    ? event.posterUrl.startsWith("http")
+                      ? event.posterUrl
+                      : `https://localhost:7192${event.posterUrl}`
+                    : getEventImage({ name: event.name })
                 }
                 alt={event.name}
               />
@@ -123,12 +122,12 @@ export default function EventDetail() {
 
               <div className={styles.buttons}>
 
-              <button
-                className={styles.buy}
-                onClick={() => navigate(`/events/${event.id}/seats`)}
-              >
-                Buy Ticket
-              </button>
+                <button
+                  className={styles.buy}
+                  onClick={() => navigate(`/events/${event.id}/seats`)}
+                >
+                  Buy Ticket
+                </button>
                 <button className={styles.favorite}>
                   ❤ Favorite
                 </button>

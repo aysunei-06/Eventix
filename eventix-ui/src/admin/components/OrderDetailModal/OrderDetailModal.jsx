@@ -1,119 +1,156 @@
-import {
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    IconButton,
-    Typography,
-} from "@mui/material";
-
-import { X } from "lucide-react";
-
+import { X, Hash, Calendar, DollarSign, Tag, CheckCircle2, Clock, AlertCircle, XCircle } from "lucide-react";
 import styles from "./OrderDetailModal.module.css";
 
 export default function OrderDetailModal({ open, onClose, order }) {
+  if (!open || !order) return null;
 
-    if (!order) return null;
+  // Status mapping with visual indicators
+  const renderStatusBadge = (status) => {
+    switch (status) {
+      case 1:
+        return (
+          <span className={`${styles.badge} ${styles.badgePaid}`}>
+            <CheckCircle2 size={12} /> Paid
+          </span>
+        );
+      case 2:
+        return (
+          <span className={`${styles.badge} ${styles.badgeCompleted}`}>
+            <CheckCircle2 size={12} /> Completed
+          </span>
+        );
+      case 3:
+        return (
+          <span className={`${styles.badge} ${styles.badgeCancelled}`}>
+            <XCircle size={12} /> Cancelled
+          </span>
+        );
+      case 0:
+      default:
+        return (
+          <span className={`${styles.badge} ${styles.badgePending}`}>
+            <Clock size={12} /> Pending
+          </span>
+        );
+    }
+  };
 
-    const getStatusText = (status) => {
-        switch (status) {
-            case 0:
-                return "Pending";
-            case 1:
-                return "Paid";
-            case 2:
-                return "Completed";
-            case 3:
-                return "Cancelled";
-            default:
-                return "Pending";
-        }
-    };
+  return (
+    <div className={styles.overlay} onClick={onClose}>
+      <div
+        className={styles.modal}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
+        {/* Header */}
+        <div className={styles.header}>
+          <div>
+            <h2>Order Details</h2>
+            <p className={styles.subtitle}>Overview of customer order and items</p>
+          </div>
 
-    return (
-        <Dialog
-            open={open}
-            onClose={onClose}
-            fullWidth
-            maxWidth="md"
-        >
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={onClose}
+            aria-label="Close modal"
+          >
+            <X size={16} />
+          </button>
+        </div>
 
-            <DialogTitle className={styles.header}>
+        {/* Content Body */}
+        <div className={styles.body}>
+          {/* Key Metric Cards */}
+          <div className={styles.infoGrid}>
+            <div className={styles.card}>
+              <span className={styles.label}>
+                <Hash size={12} /> Order ID
+              </span>
+              <strong className={styles.value}>#{order.id}</strong>
+            </div>
 
-                <Typography variant="h6">
-                    Order Details
-                </Typography>
+            <div className={styles.card}>
+              <span className={styles.label}>Status</span>
+              <div>{renderStatusBadge(order.status)}</div>
+            </div>
 
-                <IconButton onClick={onClose}>
-                    <X size={20} />
-                </IconButton>
+            <div className={styles.card}>
+              <span className={styles.label}>
+                <Calendar size={12} /> Date
+              </span>
+              <strong className={styles.value}>
+                {order.orderDate
+                  ? new Date(order.orderDate).toLocaleDateString()
+                  : "N/A"}
+              </strong>
+            </div>
 
-            </DialogTitle>
+            <div className={styles.card}>
+              <span className={styles.label}>
+                <DollarSign size={12} /> Total Amount
+              </span>
+              <strong className={`${styles.value} ${styles.totalHighlight}`}>
+                ${order.totalPrice?.toFixed(2) || "0.00"}
+              </strong>
+            </div>
+          </div>
 
-            <DialogContent>
+          {/* Line Items Table */}
+          <div className={styles.tableWrapper}>
+            <div className={styles.tableHeader}>
+              <Tag size={14} /> Purchased Seats & Tickets
+            </div>
 
-                <div className={styles.info}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Seat</th>
+                  <th>Event</th>
+                  <th>Ticket Type</th>
+                  <th className={styles.textRight}>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {order.orderItems && order.orderItems.length > 0 ? (
+                  order.orderItems.map((item, index) => (
+                    <tr key={index}>
+                      <td>
+                        <span className={styles.seatBadge}>
+                          {item.seatNumber || "N/A"}
+                        </span>
+                      </td>
+                      <td className={styles.eventName}>{item.eventName}</td>
+                      <td>
+                        <span className={styles.ticketTypeBadge}>
+                          {item.ticketType}
+                        </span>
+                      </td>
+                      <td className={`${styles.textRight} ${styles.itemPrice}`}>
+                        ${item.price?.toFixed(2)}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="4" className={styles.emptyState}>
+                      No ticket items found for this order.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-                    <div>
-                        <span>Order ID</span>
-                        <strong>{order.id}</strong>
-                    </div>
-
-                    <div>
-                        <span>Status</span>
-                        <strong>{getStatusText(order.status)}</strong>
-                    </div>
-
-                    <div>
-                        <span>Order Date</span>
-                        <strong>
-                            {new Date(order.orderDate).toLocaleDateString()}
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Total Price</span>
-                        <strong>${order.totalPrice}</strong>
-                    </div>
-
-                </div>
-
-                <table className={styles.table}>
-
-                    <thead>
-
-                        <tr>
-                            <th>Seat</th>
-                            <th>Event</th>
-                            <th>Ticket Type</th>
-                            <th>Price</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        {order.orderItems.map((item, index) => (
-
-                            <tr key={index}>
-
-                                <td>{item.seatNumber}</td>
-
-                                <td>{item.eventName}</td>
-
-                                <td>{item.ticketType}</td>
-
-                                <td>${item.price}</td>
-
-                            </tr>
-
-                        ))}
-
-                    </tbody>
-
-                </table>
-
-            </DialogContent>
-
-        </Dialog>
-    );
+        {/* Footer */}
+        <div className={styles.footer}>
+          <button type="button" className={styles.closeModalBtn} onClick={onClose}>
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }

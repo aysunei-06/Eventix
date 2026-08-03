@@ -1,81 +1,101 @@
-import {
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    IconButton,
-    Typography,
-} from "@mui/material";
-
-import { X, Star } from "lucide-react";
-
+import { X, Star, User, Calendar } from "lucide-react";
 import styles from "./ReviewDetailModal.module.css";
 
-export default function ReviewDetailModal({
-    open,
-    onClose,
-    review,
-}) {
-    if (!review) return null;
+export default function ReviewDetailModal({ open, onClose, review }) {
+  if (!open || !review) return null;
 
-    return (
-        <Dialog
-            open={open}
-            onClose={onClose}
-            fullWidth
-            maxWidth="sm"
-        >
-            <DialogTitle className={styles.header}>
+  // Generate 5 stars dynamically
+  const renderStars = (rating = 0) => {
+    return Array.from({ length: 5 }, (_, index) => {
+      const isFilled = index < Math.floor(rating);
+      return (
+        <Star
+          key={index}
+          size={16}
+          className={isFilled ? styles.starFilled : styles.starEmpty}
+        />
+      );
+    });
+  };
 
-                <Typography variant="h6">
-                    Review Details
-                </Typography>
+  return (
+    <div className={styles.overlay} onClick={onClose}>
+      <div
+        className={styles.modal}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
+        {/* Header */}
+        <div className={styles.header}>
+          <div>
+            <h2>Review Details</h2>
+            <p className={styles.subtitle}>Feedback submitted by user</p>
+          </div>
 
-                <IconButton onClick={onClose}>
-                    <X size={20} />
-                </IconButton>
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={onClose}
+            aria-label="Close modal"
+          >
+            <X size={16} />
+          </button>
+        </div>
 
-            </DialogTitle>
+        {/* Content Body */}
+        <div className={styles.body}>
+          <div className={styles.infoGrid}>
+            {/* User */}
+            <div className={styles.card}>
+              <span className={styles.label}>
+                <User size={13} /> User
+              </span>
+              <strong className={styles.value}>
+                {review.userName || "Anonymous"}
+              </strong>
+            </div>
 
-            <DialogContent>
+            {/* Rating */}
+            <div className={styles.card}>
+              <span className={styles.label}>Rating</span>
+              <div className={styles.ratingRow}>
+                <div className={styles.stars}>{renderStars(review.rating)}</div>
+                <strong className={styles.ratingBadge}>
+                  {review.rating}/5
+                </strong>
+              </div>
+            </div>
 
-                <div className={styles.info}>
+            {/* Created At */}
+            <div className={`${styles.card} ${styles.fullWidth}`}>
+              <span className={styles.label}>
+                <Calendar size={13} /> Created At
+              </span>
+              <strong className={styles.value}>
+                {review.createdAt
+                  ? new Date(review.createdAt).toLocaleString()
+                  : "N/A"}
+              </strong>
+            </div>
 
-                    <div>
-                        <span>User</span>
-                        <strong>{review.userName}</strong>
-                    </div>
+            {/* Comment */}
+            <div className={`${styles.card} ${styles.fullWidth}`}>
+              <span className={styles.label}>Comment</span>
+              <div className={styles.commentBox}>
+                <p>{review.comment || "No comment provided."}</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                    <div>
-                        <span>Rating</span>
-
-                        <div className={styles.rating}>
-                            <Star
-                                size={18}
-                                fill="#facc15"
-                                color="#facc15"
-                            />
-                            <strong>{review.rating}/5</strong>
-                        </div>
-                    </div>
-
-                    <div className={styles.full}>
-                        <span>Comment</span>
-
-                        <p>{review.comment}</p>
-                    </div>
-
-                    <div>
-                        <span>Created At</span>
-
-                        <strong>
-                            {new Date(review.createdAt).toLocaleString()}
-                        </strong>
-                    </div>
-
-                </div>
-
-            </DialogContent>
-
-        </Dialog>
-    );
+        {/* Footer */}
+        <div className={styles.footer}>
+          <button type="button" className={styles.closeModalBtn} onClick={onClose}>
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }
