@@ -50,40 +50,43 @@ export default function OrganizerModal({
 
     };
 
-    const handleSubmit = async () => {
-        try {
+   const handleSubmit = async () => {
+    try {
 
-            const data = new FormData();
+        const data = new FormData();
 
-            data.append("companyName", formData.companyName);
-            data.append("description", formData.description);
+        if (isEdit) {
+            data.append("id", organizer.id);
+        }
 
-            if (formData.logo) {
-                data.append("logo", formData.logo);
-            }
+        data.append("companyName", formData.companyName);
+        data.append("description", formData.description);
 
-            if (isEdit) {
+        if (formData.logo) {
+            data.append("logo", formData.logo);
+        }
 
-                await organizerService.update(
-                    organizer.id,
-                    data
-                );
+        if (isEdit) {
 
-            } else {
+            await organizerService.update(
+                organizer.id,
+                data
+            );
 
-                await organizerService.create(data);
+        } else {
 
-            }
-
-            onClose();
-
-        } catch (err) {
-
-            console.error(err);
+            await organizerService.create(data);
 
         }
-    };
 
+        onClose();
+
+    } catch (err) {
+
+        console.error(err);
+
+    }
+};
     if (!open) return null;
 
     return (

@@ -39,15 +39,22 @@ export default function Event() {
 
     const handleDelete = async (id) => {
         try {
-            if (!window.confirm("Are you sure you want to delete this event?")) return;
 
-            await eventService.delete(id);
-            loadEvents();
+            console.log("Deleting:", id);
+
+            const result = await eventService.delete(id);
+
+            console.log("Delete result:", result);
+
+            await loadEvents();
+
         } catch (error) {
-            console.error("Failed to delete event:", error);
+
+            console.log(error);
+            console.log(error.response);
+
         }
     };
-
     const filteredEvents = events.filter((event) =>
         event.name?.toLowerCase().includes(search.toLowerCase())
     );
@@ -57,9 +64,8 @@ export default function Event() {
 
         return (
             <span
-                className={`${styles.statusBadge} ${
-                    isPublished ? styles.statusActive : styles.statusCancelled
-                }`}
+                className={`${styles.statusBadge} ${isPublished ? styles.statusActive : styles.statusCancelled
+                    }`}
             >
                 {isPublished ? "Published" : "Draft"}
             </span>
