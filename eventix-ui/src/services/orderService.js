@@ -15,7 +15,11 @@ const orderService = {
 
   createOrder: async () => {
     const response = await api.post(endpoint);
+    return response.data.data;
+  },
 
+  getMyOrders: async () => {
+    const response = await api.get(`${endpoint}/my-orders`);
     return response.data.data;
   },
 

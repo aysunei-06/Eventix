@@ -1,0 +1,22 @@
+.page {
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 140px 0 80px;
+}
+
+.page h1 {
+  color: white;
+  margin-bottom: 30px;
+}
+
+.empty {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+.empty p {
+  color: #cbd5e1;
+  font-size: 18px;
+}

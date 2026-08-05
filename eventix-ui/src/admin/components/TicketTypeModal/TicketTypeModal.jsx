@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-
+import eventService from "../../../services/eventService";
 import styles from "./TicketTypeModal.module.css";
 import ticketTypeService from "../../../services/ticketTypeService";
 
@@ -14,9 +14,12 @@ export default function TicketTypeModal({ open, onClose, ticketType, isEdit }) {
 
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
+  const [events, setEvents] = useState([]);
 
   useEffect(() => {
     if (!open) return;
+
+    loadEvents();
 
     if (ticketType && isEdit) {
       setForm({
@@ -31,6 +34,15 @@ export default function TicketTypeModal({ open, onClose, ticketType, isEdit }) {
   }, [open, ticketType, isEdit]);
 
   if (!open) return null;
+
+  const loadEvents = async () => {
+    try {
+      const data = await eventService.getAll();
+      setEvents(data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const handleChange = (e) => {
     setForm((prev) => ({
@@ -147,15 +159,21 @@ export default function TicketTypeModal({ open, onClose, ticketType, isEdit }) {
             {!isEdit && (
               <div className={`${styles.group} ${styles.fullWidth}`}>
                 <label htmlFor="eventId">Event ID</label>
-                <input
+                <select
                   id="eventId"
-                  type="text"
                   name="eventId"
                   value={form.eventId}
                   onChange={handleChange}
-                  placeholder="Enter associate Event ID"
                   required
-                />
+                >
+                  <option value="">Select Event</option>
+
+                  {events.map((event) => (
+                    <option key={event.id} value={event.id}>
+                      {event.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             )}
           </div>

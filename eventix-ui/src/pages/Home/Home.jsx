@@ -11,6 +11,21 @@ import Footer from "../../components/Footer/Footer";
 import eventService from "../../services/eventService";
 
 export default function Home() {
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    loadEvents();
+  }, []);
+
+  const loadEvents = async () => {
+    try {
+      const data = await eventService.getAll();
+      setEvents(data);
+    } catch (error) {
+      console.error("Failed to load events:", error);
+    }
+  };
+
   return (
     <div className={styles.home}>
       <Navbar />

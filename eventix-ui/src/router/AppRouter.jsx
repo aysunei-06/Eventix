@@ -27,6 +27,7 @@ import Orders from "../admin/pages/Order/Order";
 import Reviews from "../admin/pages/Reviews/Reviews";
 import Chat from "../components/Chat/AIChat";
 import ProtectedRoute from "./ProtectedRoute";
+import MyTickets from "../pages/MyTickets/MyTickets";
 
 
 export default function AppRouter() {
@@ -62,7 +63,7 @@ export default function AppRouter() {
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
-
+                <Route path="/my-tickets" element={<MyTickets />} />
                 <Route
                     path="/admin"
                     element={

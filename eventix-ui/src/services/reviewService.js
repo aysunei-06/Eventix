@@ -1,6 +1,6 @@
 import api from "./api";
 
-const endpoint = "/Reviews";
+const endpoint = "/Review";
 
 const reviewService = {
     getAll: async () => {
@@ -11,6 +11,11 @@ const reviewService = {
     getById: async (id) => {
         const response = await api.get(`${endpoint}/${id}`);
         return response.data.data;
+    },
+
+    create: async (data) => {
+        const response = await api.post(endpoint, data);
+        return response.data;
     },
 
     delete: async (id) => {

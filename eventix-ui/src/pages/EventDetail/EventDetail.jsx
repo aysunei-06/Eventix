@@ -133,7 +133,7 @@ export default function EventDetail() {
                 </button>
 
               </div>
-
+                
             </div>
 
           </div>

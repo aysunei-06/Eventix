@@ -32,8 +32,8 @@ export default function Contact() {
 
               <div className={styles.item}>
                 <h3>📧 Email</h3>
-                <a href="mailto:support@eventix.com">
-                  support@eventix.com
+                <a href="mailto:aysunisk06@gmail.com">
+                  aysunisk06@gmail.com
                 </a>
               </div>
 
