@@ -1,3 +1,4 @@
+import { MessageSquare } from "lucide-react";
 import { X, Star, User, Calendar } from "lucide-react";
 import styles from "./ReviewDetailModal.module.css";
 
@@ -28,19 +29,32 @@ export default function ReviewDetailModal({ open, onClose, review }) {
       >
         {/* Header */}
         <div className={styles.header}>
-          <div>
-            <h2>Review Details</h2>
-            <p className={styles.subtitle}>Feedback submitted by user</p>
+
+          <div className={styles.headerLeft}>
+
+            <div className={styles.avatar}>
+              <User size={24} />
+            </div>
+
+            <div>
+
+              <h2>Review Details</h2>
+
+              <p className={styles.subtitle}>
+                Feedback submitted by user
+              </p>
+
+            </div>
+
           </div>
 
           <button
-            type="button"
             className={styles.closeBtn}
             onClick={onClose}
-            aria-label="Close modal"
           >
-            <X size={16} />
+            <X size={18} />
           </button>
+
         </div>
 
         {/* Content Body */}
@@ -72,16 +86,22 @@ export default function ReviewDetailModal({ open, onClose, review }) {
               <span className={styles.label}>
                 <Calendar size={13} /> Created At
               </span>
-              <strong className={styles.value}>
+              <div className={styles.dateBadge}>
+                <Calendar size={18} />
+
                 {review.createdAt
                   ? new Date(review.createdAt).toLocaleString()
                   : "N/A"}
-              </strong>
+
+              </div>
             </div>
 
             {/* Comment */}
             <div className={`${styles.card} ${styles.fullWidth}`}>
-              <span className={styles.label}>Comment</span>
+              <span className={styles.label}>
+                <MessageSquare size={14} />
+                Comment
+              </span>
               <div className={styles.commentBox}>
                 <p>{review.comment || "No comment provided."}</p>
               </div>

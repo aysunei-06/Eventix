@@ -11,4 +11,6 @@ public interface IOrderService
     Task<ApiResponse> GetByIdAsync(Guid id);
 
     Task<ApiResponse> CancelAsync(Guid id);
+
+    Task<ApiResponse> GetMyOrdersAsync();
 }

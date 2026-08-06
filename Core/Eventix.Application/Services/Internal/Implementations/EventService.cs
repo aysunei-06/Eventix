@@ -5,6 +5,7 @@ using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Interfaces;
 using Eventix.Domain.Interfaces.Repositories;
 using Hangfire;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
@@ -23,19 +24,20 @@ public class EventService : IEventService
     private readonly ITicketTypeRepository _ticketTypeRepository;
     private readonly IMailService _mailService;
     private readonly UserManager<AppUser> _userManager;
+    private readonly IWebHostEnvironment _environment;
 
     public EventService(
-     IEventRepository eventRepository,
-     ICategoryRepository categoryRepository,
-     IOrganizerRepository organizerRepository,
-     IVenueRepository venueRepository,
-     IHallRepository hallRepository,
-     ITicketTypeRepository ticketTypeRepository,
-     IMapper mapper,
-     ISignalRNotificationService signalRNotificationService,
-     IMailService mailService,
-     UserManager<AppUser> userManager
-        )
+    IEventRepository eventRepository,
+    ICategoryRepository categoryRepository,
+    IOrganizerRepository organizerRepository,
+    IVenueRepository venueRepository,
+    IHallRepository hallRepository,
+    ITicketTypeRepository ticketTypeRepository,
+    IMapper mapper,
+    ISignalRNotificationService signalRNotificationService,
+    IMailService mailService,
+    UserManager<AppUser> userManager,
+    IWebHostEnvironment environment)
     {
         _eventRepository = eventRepository;
         _categoryRepository = categoryRepository;
@@ -47,8 +49,8 @@ public class EventService : IEventService
         _signalRNotificationService = signalRNotificationService;
         _mailService = mailService;
         _userManager = userManager;
+        _environment = environment;
     }
-
 
     public async Task<ApiResponse> CreateAsync(CreateEventDto dto)
     {
@@ -65,6 +67,35 @@ public class EventService : IEventService
             throw new NotFoundException("Hall not found.");
 
         Event entity = _mapper.Map<Event>(dto);
+
+        if (dto.Poster is not null)
+        {
+            string webRoot = _environment.WebRootPath;
+
+            if (string.IsNullOrWhiteSpace(webRoot))
+            {
+                webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+            }
+
+            string uploadsFolder = Path.Combine(
+                webRoot,
+                "uploads",
+                "events");
+
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
+
+            string fileName =
+                $"{Guid.NewGuid()}{Path.GetExtension(dto.Poster.FileName)}";
+
+            string filePath = Path.Combine(uploadsFolder, fileName);
+
+            using var stream = new FileStream(filePath, FileMode.Create);
+
+            await dto.Poster.CopyToAsync(stream);
+
+            entity.PosterUrl = $"/uploads/events/{fileName}";
+        }
         bool exists = await _eventRepository.AnyAsync(x =>
             x.Name.ToLower() == dto.Name.ToLower() &&
             x.StartDate == dto.StartDate);
@@ -121,8 +152,10 @@ public class EventService : IEventService
     public async Task<ApiResponse> GetAllAsync()
     {
         var events = await _eventRepository.GetAllAsync(
-                include: q => q.Include(x => x.Venue)
-            );
+            x => !x.IsDeleted,
+            include: q => q.Include(x => x.Venue)
+        );
+
         var data = _mapper.Map<List<GetEventListDto>>(events);
 
         return new ApiResponse
@@ -134,8 +167,8 @@ public class EventService : IEventService
 
     public async Task<ApiResponse> GetByIdAsync(Guid id)
     {
-        var entity = await _eventRepository.GetByIdAsync(
-            id,
+        var entity = await _eventRepository.GetAsync(
+            x => x.Id == id && !x.IsDeleted,
             include: q => q
                 .Include(x => x.Category)
                 .Include(x => x.Organizer)
@@ -173,6 +206,38 @@ public class EventService : IEventService
 
         if (!await _hallRepository.AnyAsync(x => x.Id == dto.HallId))
             throw new NotFoundException("Hall not found.");
+        if (dto.Poster is not null)
+        {
+            string webRoot = _environment.WebRootPath;
+
+            if (string.IsNullOrWhiteSpace(webRoot))
+            {
+                webRoot = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "wwwroot");
+            }
+
+            string uploadsFolder = Path.Combine(
+                webRoot,
+                "uploads",
+                "events");
+
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
+
+            string fileName =
+                $"{Guid.NewGuid()}{Path.GetExtension(dto.Poster.FileName)}";
+
+            string filePath = Path.Combine(
+                uploadsFolder,
+                fileName);
+
+            using var stream = new FileStream(filePath, FileMode.Create);
+
+            await dto.Poster.CopyToAsync(stream);
+
+            entity.PosterUrl = $"/uploads/events/{fileName}";
+        }
 
         _mapper.Map(dto, entity);
 

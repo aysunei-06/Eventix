@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 
 namespace Eventix.Application.Settings
 {
-    internal class OpenAISettings
+    public class GeminiSettings
     {
+        public string ApiKey { get; set; } = null!;
+        public string Model { get; set; } = "gpt-4.1-mini";
     }
 }

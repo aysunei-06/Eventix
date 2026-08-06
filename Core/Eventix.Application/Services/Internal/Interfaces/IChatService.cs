@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Eventix.Application.Dtos.Chat.Request;
+using Shopify.Application.Responses;
 
-namespace Eventix.Application.Services.Internal.Interfaces
+public interface IChatService
 {
-    internal interface IChatService
-    {
-    }
+    Task<ApiResponse> AskAsync(ChatRequestDto dto);
 }

@@ -3,6 +3,5 @@
 public record CreateReviewDto
 (
     int Rating,
-    string Comment,
-    Guid EventId
+    string Comment
 );

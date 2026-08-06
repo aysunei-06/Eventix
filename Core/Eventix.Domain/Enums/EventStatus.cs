@@ -8,8 +8,8 @@ namespace Eventix.Domain.Enums
 {
     public enum EventStatus
     {
-        Draft = 1,
-        Published,
+        Upcoming = 1,
+        Active,
         Cancelled,
         Completed
     }

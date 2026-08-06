@@ -72,9 +72,11 @@ public class MappingProfile : Profile
             .ForCtorParam("Hall",
                 opt => opt.MapFrom(x => x.Hall.Name));
 
-        CreateMap<Event, CreateEventDto>().ReverseMap();
+        CreateMap<Event, CreateEventDto>().ReverseMap()
+            .ForMember(x => x.PosterUrl, opt => opt.Ignore());
 
-        CreateMap<Event, UpdateEventDto>().ReverseMap();
+        CreateMap<Event, UpdateEventDto>().ReverseMap()
+            .ForMember(x => x.PosterUrl, opt => opt.Ignore());
 
         // EventImage
         CreateMap<EventImage, GetEventImageListDto>().ReverseMap();
@@ -129,10 +131,17 @@ public class MappingProfile : Profile
         CreateMap<Favorite, CreateFavoriteDto>().ReverseMap();
 
         // Review
-        CreateMap<Review, GetReviewListDto>().ReverseMap();
-        CreateMap<Review, GetReviewDetailDto>().ReverseMap();
-        CreateMap<Review, CreateReviewDto>().ReverseMap();
-        CreateMap<Review, UpdateReviewDto>().ReverseMap();
+        CreateMap<Review, GetReviewListDto>()
+            .ForCtorParam("UserName",
+                opt => opt.MapFrom(src => src.User.UserName));
+
+        CreateMap<Review, GetReviewDetailDto>()
+            .ForCtorParam("UserName",
+                opt => opt.MapFrom(src => src.User.UserName));
+
+        CreateMap<CreateReviewDto, Review>();
+
+        CreateMap<UpdateReviewDto, Review>();
 
         // Notification
         CreateMap<Notification, GetNotificationListDto>().ReverseMap();

@@ -59,4 +59,11 @@ public class OrderController : ControllerBase
 
         return StatusCode(result.StatusCode, result);
     }
+
+    [HttpGet("my-orders")]
+    public async Task<IActionResult> GetMyOrders()
+    {
+        var result = await _service.GetMyOrdersAsync();
+        return StatusCode(result.StatusCode, result);
+    }
 }

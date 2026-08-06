@@ -27,16 +27,26 @@ export default function Orders() {
     };
 
     const handleView = async (id) => {
+
+        console.log("Clicked:", id);
+
         try {
+
             const data = await orderService.getById(id);
 
-            setSelectedOrder(data);
-            setOpenModal(true);
-        } catch (error) {
-            console.error(error);
-        }
-    };
+            console.log(data);
 
+            setSelectedOrder(data);
+
+            setOpenModal(true);
+
+        } catch (err) {
+
+            console.log(err);
+
+        }
+
+    }
     const handleDelete = async (id) => {
         try {
             if (!window.confirm("Cancel this order?")) return;

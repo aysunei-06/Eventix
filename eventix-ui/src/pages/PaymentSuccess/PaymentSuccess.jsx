@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import reviewService from "../../services/reviewService";
 import paymentService from "../../services/paymentService";
 import styles from "./PaymentSuccess.module.css";
+import Swal from "sweetalert2";
 
 export default function PaymentSuccess() {
 
@@ -23,6 +24,7 @@ export default function PaymentSuccess() {
 
     confirm();
   }, []);
+
   const handleSubmitReview = async () => {
     try {
       await reviewService.create({
@@ -30,16 +32,36 @@ export default function PaymentSuccess() {
         comment,
       });
 
-      alert("Thank you for your feedback! ❤️");
-
       setRating(5);
       setComment("");
 
+      await Swal.fire({
+        icon: "success",
+        title: "Thank You! ❤️",
+        text: "Your review has been submitted successfully.",
+        background: "#111827",
+        color: "#ffffff",
+        confirmButtonColor: "#2563eb",
+        timer: 1800,
+        showConfirmButton: false,
+      });
+
+      navigate("/");
+
     } catch (err) {
-      console.log(err);
-      alert("Failed to submit review.");
+      console.error(err);
+
+      Swal.fire({
+        icon: "error",
+        title: "Oops!",
+        text: "Failed to submit your review.",
+        background: "#111827",
+        color: "#ffffff",
+        confirmButtonColor: "#ef4444",
+      });
     }
   };
+
   return (
     <div className={styles.page}>
       <div className={styles.card}>
@@ -71,12 +93,6 @@ export default function PaymentSuccess() {
 
         </div>
 
-        <button
-          className={styles.button}
-          onClick={() => navigate("/my-tickets")}
-        >
-          Go to My Tickets
-        </button>
         <div className={styles.reviewSection}>
           <h2>Share your experience</h2>
 
@@ -102,6 +118,12 @@ export default function PaymentSuccess() {
             onClick={handleSubmitReview}
           >
             Submit Review
+          </button>
+          <button
+            className={styles.skipButton}
+            onClick={() => navigate("/")}
+          >
+            Skip for now
           </button>
         </div>
 

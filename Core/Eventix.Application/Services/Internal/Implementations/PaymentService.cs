@@ -59,7 +59,8 @@ public class PaymentService : IPaymentService
             include: q => q
                 .Include(x => x.OrderItems)
                     .ThenInclude(x => x.Seat)
-                        .ThenInclude(x => x.TicketType));
+                        .ThenInclude(x => x.TicketType)
+                            .ThenInclude(x => x.Event));
 
         if (order == null)
         {
@@ -98,7 +99,11 @@ public class PaymentService : IPaymentService
         return new ApiResponse
         {
             StatusCode = 200,
-            Message = "Payment confirmed successfully."
+            Message = "Payment confirmed successfully.",
+            Data = new
+            {
+                EventId = order.OrderItems.First().Seat.TicketType.EventId
+            }
         };
     }
     public async Task<ApiResponse> CreateCheckoutSessionAsync(Guid orderId)

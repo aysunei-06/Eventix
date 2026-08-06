@@ -1,9 +1,13 @@
-﻿namespace Eventix.Application.Dtos.Organizer.Request;
+﻿
+using Microsoft.AspNetCore.Http;
+
+namespace Eventix.Application.Dtos.Organizer.Request;
+
 
 public record UpdateOrganizerDto
 (
     Guid Id,
     string CompanyName,
     string Description,
-    string? LogoUrl
+    IFormFile? Logo
 );

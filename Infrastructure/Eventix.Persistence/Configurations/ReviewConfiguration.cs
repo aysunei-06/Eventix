@@ -11,9 +11,5 @@ public class ReviewConfiguration : IEntityTypeConfiguration<Review>
         builder.Property(x => x.Comment)
                .HasMaxLength(500);
 
-        builder.HasOne(x => x.Event)
-               .WithMany()
-               .HasForeignKey(x => x.EventId)
-               .OnDelete(DeleteBehavior.NoAction);
     }
 }

@@ -11,18 +11,16 @@ public class UpdateEventValidator : AbstractValidator<UpdateEventDto>
             .NotEmpty();
 
         RuleFor(x => x.Name)
-            .NotEmpty()
+            .NotEmpty().WithMessage("Event name is required.")
             .MaximumLength(200);
 
         RuleFor(x => x.Description)
-            .NotEmpty()
+            .NotEmpty().WithMessage("Description is required.")
             .MaximumLength(1000);
 
-        RuleFor(x => x.PosterUrl)
-            .NotEmpty();
-
         RuleFor(x => x.MinPrice)
-            .GreaterThanOrEqualTo(0);
+            .GreaterThanOrEqualTo(0)
+            .WithMessage("Minimum price cannot be negative.");
 
         RuleFor(x => x.CategoryId)
             .NotEmpty();
@@ -36,13 +34,38 @@ public class UpdateEventValidator : AbstractValidator<UpdateEventDto>
         RuleFor(x => x.HallId)
             .NotEmpty();
 
+        RuleFor(x => x.StartDate)
+            .GreaterThan(DateTime.UtcNow)
+            .WithMessage("Start date must be in the future.");
+
         RuleFor(x => x.EndDate)
-            .GreaterThan(x => x.StartDate);
+            .GreaterThan(x => x.StartDate)
+            .WithMessage("End date must be after start date.");
 
         RuleFor(x => x.TicketSaleStart)
-            .LessThan(x => x.StartDate);
+            .LessThan(x => x.StartDate)
+            .WithMessage("Ticket sale must start before the event.");
 
         RuleFor(x => x.TicketSaleEnd)
-            .GreaterThan(x => x.TicketSaleStart);
+            .GreaterThan(x => x.TicketSaleStart)
+            .WithMessage("Ticket sale end must be after ticket sale start.");
+
+        RuleFor(x => x.TicketSaleEnd)
+            .LessThanOrEqualTo(x => x.StartDate)
+            .WithMessage("Ticket sale must end before the event starts.");
+
+        When(x => x.Poster != null, () =>
+        {
+            RuleFor(x => x.Poster!.Length)
+                .LessThanOrEqualTo(5 * 1024 * 1024)
+                .WithMessage("Poster size cannot exceed 5 MB.");
+
+            RuleFor(x => x.Poster!.ContentType)
+                .Must(type =>
+                    type == "image/jpeg" ||
+                    type == "image/png" ||
+                    type == "image/webp")
+                .WithMessage("Only JPG, PNG and WEBP images are allowed.");
+        });
     }
 }

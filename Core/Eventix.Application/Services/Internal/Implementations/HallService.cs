@@ -1,5 +1,7 @@
 ﻿using Eventix.Application.Exceptions;
+using Eventix.Domain.Enums;
 using Eventix.Domain.Interfaces;
+using Eventix.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
 
@@ -9,10 +11,15 @@ public class HallService : IHallService
 {
     private readonly IHallRepository _hallRepository;
     private readonly IMapper _mapper;
+    private readonly ISeatRepository _seatRepository;
 
-    public HallService(IHallRepository hallRepository, IMapper mapper)
+    public HallService(
+        IHallRepository hallRepository,
+        ISeatRepository seatRepository,
+        IMapper mapper)
     {
         _hallRepository = hallRepository;
+        _seatRepository = seatRepository;
         _mapper = mapper;
     }
 
@@ -22,6 +29,38 @@ public class HallService : IHallService
 
         await _hallRepository.AddAsync(hall);
         await _hallRepository.SaveChangesAsync();
+
+        var seats = new List<Seat>();
+
+        int columns = 10;
+        int rows = (int)Math.Ceiling((double)hall.Capacity / columns);
+
+        int seatNumber = 1;
+
+        for (int r = 0; r < rows; r++)
+        {
+            string row = ((char)('A' + r)).ToString();
+
+            for (int c = 1; c <= columns; c++)
+            {
+                if (seatNumber > hall.Capacity)
+                    break;
+
+                seats.Add(new Seat
+                {
+                    Row = row,
+                    Number = c,
+                    HallId = hall.Id,
+                    IsAvailable = true,
+                    Status = SeatStatus.Available
+                });
+
+                seatNumber++;
+            }
+        }
+
+        await _seatRepository.AddRangeAsync(seats);
+        await _seatRepository.SaveChangesAsync();
 
         return new ApiResponse(201, hall, "Hall created successfully.");
     }

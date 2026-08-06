@@ -14,7 +14,5 @@ public class CreateReviewValidator : AbstractValidator<CreateReviewDto>
             .NotEmpty()
             .MaximumLength(500);
 
-        RuleFor(x => x.EventId)
-            .NotEmpty();
     }
 }

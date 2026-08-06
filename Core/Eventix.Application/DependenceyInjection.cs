@@ -45,6 +45,8 @@ namespace Eventix.Application
 
             services.AddScoped<ICartService,CartService>();
             services.AddScoped<IEventNotificationJob, EventNotificationJob>();
+            services.AddHttpClient<IGeminiService, GeminiService>();
+            services.AddScoped<IChatService, ChatService>();
 
             services.AddAutoMapper(typeof(DependencyInjection).Assembly);
 

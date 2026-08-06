@@ -25,4 +25,8 @@
     <ProjectReference Include="..\Infrastructure\Eventix.Persistence\Eventix.Persistence.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
 </Project>

@@ -1,52 +1,120 @@
-.page {
-  min-height: 100vh;
-  padding: 50px 30px;
-  background:
-    radial-gradient(circle at top, #25294b 0%, #12182d 45%, #0b1020 100%);
+/* ===========================================================
+   EVENT SEATS
+   PART 1 — LAYOUT
+=========================================================== */
+
+.page{
+    min-height:100vh;
+    padding:55px 32px;
+    background:
+        radial-gradient(circle at top,#2a3358 0%,#171d33 45%,#0b1020 100%);
 }
 
-.container {
-  max-width: 1600px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 40px;
-  align-items: start;
+/* ===========================================================
+   CONTAINER
+=========================================================== */
+
+.container{
+
+    max-width:1700px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 380px;
+
+    gap:34px;
+
+    align-items:start;
 }
 
-.left {
-  background: rgba(17, 24, 39, .55);
-  border: 1px solid rgba(255,255,255,.05);
-  backdrop-filter: blur(18px);
-  border-radius: 28px;
-  padding: 40px;
-  box-shadow:
-    0 30px 80px rgba(0,0,0,.45);
+/* ===========================================================
+   LEFT PANEL
+=========================================================== */
+
+.left{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:46px;
+
+    border-radius:34px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(24,32,56,.92),
+            rgba(15,22,40,.92));
+
+    border:1px solid rgba(255,255,255,.06);
+
+    backdrop-filter:blur(24px);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.45);
 }
 
-.right {
-  position: sticky;
-  top: 90px;
+.left::before{
 
-  background: rgba(17,24,39,.75);
+    content:"";
 
-  border-radius: 28px;
+    position:absolute;
 
-  padding: 28px;
+    inset:0;
 
-  border:1px solid rgba(255,255,255,.05);
+    background:
 
-  backdrop-filter: blur(20px);
+    radial-gradient(
+        circle at top right,
+        rgba(99,102,241,.12),
+        transparent 45%);
 
-  box-shadow:
-  0 30px 80px rgba(0,0,0,.45);
+    pointer-events:none;
 }
+
+/* ===========================================================
+   RIGHT PANEL
+=========================================================== */
+
+.right{
+
+    position:sticky;
+
+    top:90px;
+
+    padding:30px;
+
+    border-radius:32px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(20,28,48,.95),
+            rgba(14,20,38,.95));
+
+    border:1px solid rgba(255,255,255,.06);
+
+    backdrop-filter:blur(22px);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.45);
+}
+
+/* ===========================================================
+   SCREEN
+=========================================================== */
 
 .screen{
 
-    width:70%;
+    position:relative;
 
-    margin:0 auto 70px;
+    width:72%;
+
+    margin:0 auto 60px;
 
     padding:18px;
 
@@ -56,36 +124,88 @@
 
     font-size:15px;
 
-    letter-spacing:10px;
+    letter-spacing:14px;
 
     font-weight:700;
 
-    border-radius:100px;
+    border-radius:999px;
 
     background:
-    linear-gradient(
-    180deg,
-    rgba(255,255,255,.15),
-    rgba(255,255,255,.04));
 
-    border-top:3px solid #60a5fa;
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.18),
+            rgba(255,255,255,.04));
+
+    border-top:3px solid #e6e9ed;
 
     box-shadow:
-    0 0 45px rgba(96,165,250,.3);
+        0 0 40px rgba(96,165,250,.35);
 }
 
+.screen::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    bottom:-26px;
+
+    width:88%;
+
+    height:26px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(96,165,250,.35),
+            transparent 70%);
+}
+
+/* ===========================================================
+   TITLES
+=========================================================== */
+
 .title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    margin:36px 0 18px;
 
     color:white;
 
     font-size:22px;
 
-    margin-bottom:22px;
-
-    margin-top:40px;
-
     font-weight:700;
 }
+
+.title::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(255,255,255,.12),
+            transparent);
+}
+/* ===========================================================
+   SEAT ROW
+=========================================================== */
 
 .row{
 
@@ -95,31 +215,47 @@
 
     align-items:center;
 
-    gap:18px;
+    gap:10px;
 
-    margin-bottom:20px;
+    margin-bottom:14px;
+
+    transition:.25s;
 }
+
+/* ===========================================================
+   AISLE
+=========================================================== */
 
 .aisle{
 
-    width:90px;
+    width:48px;
 }
+
+/* ===========================================================
+   SEAT
+=========================================================== */
 
 .seat{
 
     position:relative;
 
-    width:72px;
+    width:58px;
 
-    height:72px;
+    height:58px;
 
     border:none;
 
-    border-radius:20px;
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
 
     color:white;
 
-    font-size:18px;
+    font-size:14px;
 
     font-weight:700;
 
@@ -128,97 +264,151 @@
     transition:.28s ease;
 
     overflow:visible;
+
+    transform-origin:center;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.25);
+}
+
+.seat::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:5px;
+
+    border-radius:12px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,.16),
+        transparent);
+
+    pointer-events:none;
 }
 
 .seat:hover:not(:disabled){
 
-    transform:translateY(-8px);
+    transform:
+        translateY(-7px)
+        scale(1.05);
 
     filter:brightness(1.08);
 
+    z-index:20;
+
     box-shadow:
-    0 20px 40px rgba(0,0,0,.35);
+        0 18px 35px rgba(0,0,0,.35);
 }
-/* ===========================
-   Seat Colors
-=========================== */
+
+.seat:active{
+
+    transform:scale(.96);
+}
+
+/* ===========================================================
+   VIP
+=========================================================== */
 
 .vip{
-    background:linear-gradient(
+
+    background:
+
+    linear-gradient(
         180deg,
         #4f8cff,
-        #2358e8
-    );
+        #2563eb);
 
     box-shadow:
-        0 12px 28px rgba(37,99,235,.35);
+        0 12px 30px rgba(37,99,235,.35);
 }
+
+/* ===========================================================
+   PREMIUM
+=========================================================== */
 
 .gold{
 
-    background:linear-gradient(
+    background:
+
+    linear-gradient(
         180deg,
-        #f8a31a,
-        #d97706
-    );
+        #fbbf24,
+        #d97706);
 
     box-shadow:
-        0 12px 28px rgba(245,158,11,.35);
+        0 12px 30px rgba(245,158,11,.35);
 }
+
+/* ===========================================================
+   STANDARD
+=========================================================== */
 
 .standard{
 
-    background:linear-gradient(
+    background:
+
+    linear-gradient(
         180deg,
-        #18c98b,
-        #0d9b64
-    );
+        #22c55e,
+        #15803d);
 
     box-shadow:
-        0 12px 28px rgba(16,185,129,.35);
+        0 12px 30px rgba(34,197,94,.35);
 }
 
-/* ===========================
-   Selected Seat
-=========================== */
+/* ===========================================================
+   SELECTED
+=========================================================== */
 
 .selected{
 
-    background:linear-gradient(
+    background:
+
+    linear-gradient(
         180deg,
-        #b468ff,
-        #8b3dff
-    ) !important;
+        #c084fc,
+        #7c3aed) !important;
 
-    border:2px solid #fff;
+    border:2px solid white;
 
-    transform:translateY(-6px);
+    transform:
+        translateY(-6px)
+        scale(1.05);
 
     box-shadow:
-        0 0 0 5px rgba(180,104,255,.25),
-        0 20px 45px rgba(180,104,255,.45) !important;
+        0 0 0 4px rgba(192,132,252,.25),
+        0 18px 40px rgba(124,58,237,.45) !important;
 }
 
-/* ===========================
-   Sold Seat
-=========================== */
+/* ===========================================================
+   SOLD
+=========================================================== */
 
 .sold{
 
-    background:#2d3748 !important;
+    background:#2b3447 !important;
 
     color:#64748b !important;
-
-    box-shadow:none !important;
 
     cursor:not-allowed;
 
     opacity:.45;
+
+    box-shadow:none !important;
 }
 
-/* ===========================
-   Tooltip
-=========================== */
+.sold::before{
+
+    display:none;
+}
+/* ===========================================================
+   TOOLTIP
+=========================================================== */
 
 .tooltip{
 
@@ -228,22 +418,22 @@
 
     bottom:calc(100% + 14px);
 
-    transform:translateX(-50%) translateY(8px);
+    transform:translateX(-50%) translateY(10px);
 
-    min-width:150px;
+    min-width:170px;
 
-    padding:14px 18px;
+    padding:16px 18px;
+
+    border-radius:18px;
 
     background:rgba(15,23,42,.97);
 
-    border-radius:16px;
-
     border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
 
     box-shadow:
         0 20px 45px rgba(0,0,0,.45);
-
-    backdrop-filter:blur(20px);
 
     opacity:0;
 
@@ -253,7 +443,7 @@
 
     pointer-events:none;
 
-    z-index:100;
+    z-index:50;
 }
 
 .tooltip strong{
@@ -262,7 +452,7 @@
 
     color:white;
 
-    font-size:18px;
+    font-size:16px;
 
     margin-bottom:6px;
 }
@@ -312,32 +502,29 @@
     transform:translateX(-50%) translateY(0);
 }
 
-/* ===========================
-   Legend
-=========================== */
+/* ===========================================================
+   LEGEND
+=========================================================== */
 
 .legend{
 
-    margin-top:60px;
+    margin-top:50px;
 
     display:flex;
 
     justify-content:center;
 
-    gap:28px;
-
     flex-wrap:wrap;
 
-    padding:24px;
+    gap:18px;
 
-    border-radius:24px;
+    padding:22px;
 
-    background:rgba(17,24,39,.7);
+    border-radius:22px;
 
-    border:1px solid rgba(255,255,255,.05);
+    background:rgba(15,23,42,.65);
 
-    box-shadow:
-        0 20px 40px rgba(0,0,0,.25);
+    border:1px solid rgba(255,255,255,.06);
 }
 
 .legend div{
@@ -346,11 +533,11 @@
 
     align-items:center;
 
-    gap:12px;
+    gap:10px;
 
     color:#e2e8f0;
 
-    font-size:15px;
+    font-size:14px;
 
     font-weight:500;
 }
@@ -361,76 +548,84 @@
 .selectedBox,
 .soldBox{
 
-    width:18px;
+    width:16px;
 
-    height:18px;
+    height:16px;
 
-    border-radius:7px;
+    border-radius:6px;
 }
 
 .vipBox{
+
     background:#3b82f6;
 }
 
 .goldBox{
-    background:#f59e0b;
+
+    background: #f59e0b;
 }
 
 .standardBox{
+
     background:#10b981;
 }
 
 .selectedBox{
-    background:#a855f7;
+
+    background:#8b5cf6;
 }
 
 .soldBox{
 
-    background:#334155;
-
-    border:1px solid #64748b;
+    background:#475569;
 }
-/* ==========================================
-   Sidebar
-========================================== */
+
+/* ===========================================================
+   RIGHT TITLE
+=========================================================== */
 
 .right h2{
-    color:#fff;
+
+    color:white;
+
     font-size:24px;
-    margin-bottom:24px;
+
     font-weight:700;
+
+    margin-bottom:26px;
 }
 
-/* ==========================================
-   Timer
-========================================== */
+/* ===========================================================
+   TIMER
+=========================================================== */
 
 .timer{
 
     padding:22px;
 
+    margin-bottom:28px;
+
     border-radius:22px;
 
-    margin-bottom:30px;
+    text-align:center;
 
     background:
-    linear-gradient(
-        135deg,
-        rgba(239,68,68,.18),
-        rgba(127,29,29,.12));
+
+        linear-gradient(
+            135deg,
+            rgba(239,68,68,.16),
+            rgba(127,29,29,.10));
 
     border:1px solid rgba(239,68,68,.18);
-
-    text-align:center;
 }
 
 .timer h3{
 
     color:#fca5a5;
 
-    text-transform:uppercase;
-
     font-size:12px;
+
+    text-transform:uppercase;
 
     letter-spacing:2px;
 
@@ -446,40 +641,40 @@
     font-weight:800;
 
     font-variant-numeric:tabular-nums;
-
-    letter-spacing:2px;
 }
 
-/* ==========================================
-   Empty
-========================================== */
+/* ===========================================================
+   EMPTY
+=========================================================== */
 
 .empty{
+
+    padding:50px 10px;
 
     color:#94a3b8;
 
     text-align:center;
 
-    padding:40px 0;
+    line-height:28px;
 }
 
-/* ==========================================
-   Selected Seat Card
-========================================== */
+/* ===========================================================
+   SELECTED CARD
+=========================================================== */
 
 .card{
 
-    background:rgba(30,41,59,.55);
-
-    border:1px solid rgba(255,255,255,.06);
-
-    border-radius:18px;
+    margin-bottom:14px;
 
     padding:18px;
 
-    margin-bottom:14px;
+    border-radius:18px;
 
-    transition:.25s ease;
+    background:rgba(30,41,59,.65);
+
+    border:1px solid rgba(255,255,255,.05);
+
+    transition:.25s;
 }
 
 .card:hover{
@@ -488,7 +683,7 @@
 
     border-color:#8b5cf6;
 
-    background:rgba(30,41,59,.9);
+    background:rgba(30,41,59,.95);
 }
 
 .card div{
@@ -504,25 +699,24 @@
 
     color:white;
 
-    font-size:18px;
+    font-size:17px;
 }
 
 .card small{
 
     color:#a855f7;
 
-    font-size:16px;
+    font-size:15px;
 
     font-weight:700;
 }
-
-/* ==========================================
-   Summary
-========================================== */
+/* ===========================================================
+   SUMMARY
+=========================================================== */
 
 .summary{
 
-    margin-top:30px;
+    margin-top:28px;
 
     padding-top:24px;
 
@@ -535,7 +729,9 @@
 
     justify-content:space-between;
 
-    margin-bottom:14px;
+    align-items:center;
+
+    margin-bottom:16px;
 
     color:#94a3b8;
 
@@ -545,15 +741,15 @@
 .summaryRow strong{
 
     color:white;
+
+    font-weight:600;
 }
 
+/* ===========================================================
+   TOTAL
+=========================================================== */
+
 .total{
-
-    margin-top:18px;
-
-    padding-top:18px;
-
-    border-top:1px solid rgba(255,255,255,.08);
 
     display:flex;
 
@@ -561,7 +757,13 @@
 
     align-items:center;
 
-    font-size:22px;
+    margin-top:22px;
+
+    padding-top:22px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    font-size:24px;
 
     font-weight:800;
 
@@ -570,12 +772,14 @@
 
 .total strong{
 
-    color:#b468ff;
+    color:#c084fc;
+
+    font-size:28px;
 }
 
-/* ==========================================
-   Button
-========================================== */
+/* ===========================================================
+   CHECKOUT BUTTON
+=========================================================== */
 
 .cartBtn{
 
@@ -583,11 +787,13 @@
 
     margin-top:30px;
 
+    padding:18px;
+
     border:none;
 
     border-radius:18px;
 
-    padding:18px;
+    cursor:pointer;
 
     font-size:17px;
 
@@ -595,32 +801,32 @@
 
     color:white;
 
-    cursor:pointer;
-
     background:
+
     linear-gradient(
         135deg,
         #8b5cf6,
         #6d28d9);
 
-    transition:.28s ease;
+    transition:.25s;
 
     box-shadow:
-        0 20px 45px rgba(124,58,237,.35);
+        0 18px 40px rgba(124,58,237,.35);
 }
 
 .cartBtn:hover{
 
     transform:translateY(-4px);
 
-    box-shadow:
-        0 25px 60px rgba(124,58,237,.45);
-
     background:
+
     linear-gradient(
         135deg,
-        #9f67ff,
+        #9d6dff,
         #7c3aed);
+
+    box-shadow:
+        0 22px 50px rgba(124,58,237,.45);
 }
 
 .cartBtn:active{
@@ -628,11 +834,36 @@
     transform:scale(.98);
 }
 
-/* ==========================================
-   Responsive
-========================================== */
+.cartBtn:disabled{
 
-@media(max-width:1200px){
+    cursor:not-allowed;
+
+    opacity:.55;
+
+    box-shadow:none;
+}
+
+/* ===========================================================
+   SCROLLBAR
+=========================================================== */
+
+.left::-webkit-scrollbar{
+
+    width:8px;
+}
+
+.left::-webkit-scrollbar-thumb{
+
+    background:#4f46e5;
+
+    border-radius:20px;
+}
+
+/* ===========================================================
+   RESPONSIVE
+=========================================================== */
+
+@media (max-width:1200px){
 
 .container{
 
@@ -648,56 +879,99 @@ top:0;
 
 }
 
+.screen{
+
+width:100%;
 }
 
-@media(max-width:768px){
+}
+
+@media (max-width:768px){
 
 .page{
 
-padding:20px;
-
+padding:20px 14px;
 }
 
 .left{
 
-padding:20px;
+padding:22px;
+}
 
+.right{
+
+padding:20px;
 }
 
 .row{
 
-gap:8px;
+gap:6px;
 
+margin-bottom:10px;
 }
 
 .aisle{
 
-width:35px;
-
+width:18px;
 }
 
 .seat{
 
-width:48px;
+width:42px;
 
-height:48px;
+height:42px;
 
-font-size:13px;
+font-size:11px;
 
-border-radius:12px;
-
+border-radius:10px;
 }
 
 .screen{
 
-width:100%;
+font-size:12px;
 
+letter-spacing:6px;
+
+padding:14px;
+}
+
+.title{
+
+font-size:18px;
 }
 
 .legend{
 
-gap:14px;
+gap:12px;
 
+padding:16px;
+}
+
+.legend div{
+
+font-size:12px;
+}
+
+.timer span{
+
+font-size:30px;
+}
+
+.total{
+
+font-size:20px;
+}
+
+.total strong{
+
+font-size:22px;
+}
+
+.cartBtn{
+
+padding:15px;
+
+font-size:15px;
 }
 
 }

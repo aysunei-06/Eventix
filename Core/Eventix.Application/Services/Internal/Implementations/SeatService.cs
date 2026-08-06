@@ -33,7 +33,9 @@ public class SeatService : ISeatService
 
     public async Task<ApiResponse> GetAllAsync()
     {
-        var seats = await _seatRepository.GetAllAsync();
+        var seats = await _seatRepository.GetAllAsync(
+            include: q => q.Include(x => x.TicketType)
+        );
 
         var data = _mapper.Map<List<GetSeatListDto>>(seats);
 
@@ -82,7 +84,6 @@ public class SeatService : ISeatService
     public async Task<ApiResponse> GetByEventAsync(Guid eventId)
     {
         var seats = await _seatRepository.GetAllAsync(
-            x => x.TicketType.EventId == eventId,
             include: q => q.Include(x => x.TicketType)
         );
 

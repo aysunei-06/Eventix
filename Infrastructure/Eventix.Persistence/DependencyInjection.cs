@@ -33,7 +33,7 @@ namespace Eventix.Persistence
                 options.Lockout.MaxFailedAccessAttempts = 3;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(1);
             })
-            .AddRoles<IdentityRole<Guid>>() // 👈 ADD THIS LINE HERE!
+            .AddRoles<IdentityRole<Guid>>() 
             .AddEntityFrameworkStores<AppDBContext>()
             .AddDefaultTokenProviders();
 
@@ -60,6 +60,8 @@ namespace Eventix.Persistence
 
             services.AddScoped<IEventRepository, EventRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+            services.AddScoped<IContactMessageRepository, ContactMessageRepository>();
+            
 
 
             return services;

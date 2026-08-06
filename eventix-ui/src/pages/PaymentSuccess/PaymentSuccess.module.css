@@ -168,4 +168,26 @@
   .reviewSection h2 {
     font-size: 20px;
   }
+}.skipButton {
+  margin-top: 14px;
+  width: 100%;
+  height: 46px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.skipButton:hover {
+  color: #3b82f6;
 }

@@ -34,6 +34,8 @@ namespace Eventix.API
 
             builder.Services.Configure<StripeSettings>(
             builder.Configuration.GetSection("Stripe"));
+            builder.Services.Configure<GeminiSettings>(
+            builder.Configuration.GetSection("Gemini"));
             builder.Services.AddSwaggerGen(options =>
             {
                 options.SwaggerDoc("v1", new OpenApiInfo { Title = "Eventix API", Version = "v1" });
@@ -77,8 +79,9 @@ namespace Eventix.API
                         ValidAudience = builder.Configuration["JwtSettings:Audience"],
 
                         IssuerSigningKey = new SymmetricSecurityKey(
-                            Encoding.UTF8.GetBytes(
-                                builder.Configuration["JwtSettings:SecurityKey"]!))
+                            Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:SecurityKey"]!)),
+
+                        ClockSkew = TimeSpan.Zero
                     };
                 });
 
@@ -93,16 +96,16 @@ namespace Eventix.API
                         .AllowCredentials());
             });
 
+
             builder.Services.AddSignalR();
             builder.Services.AddScoped<ISignalRNotificationService, SignalRNotificationService>();
 
             var app = builder.Build();
 
-       
+            app.UseStaticFiles();
 
             app.UseCors("AllowReactApp");
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();

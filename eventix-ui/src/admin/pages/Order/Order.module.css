@@ -187,44 +187,183 @@ tbody tr:hover td {
 }
 
 /* --- Action Buttons --- */
-.actions {
-    display: flex;
-    gap: 10px;
+/* =========================
+   Actions
+========================= */
+
+.actions{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
 }
 
-.editBtn,
-.deleteBtn {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+/* =========================
+   View Button
+========================= */
+
+.viewBtn{
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    outline:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #3b82f6,
+        #2563eb
+    );
+
+    transition:.3s;
+
+    box-shadow:
+        0 10px 24px rgba(59,130,246,.28);
+
 }
 
-.editBtn {
-    background: var(--btn-edit-bg);
-    color: var(--btn-edit-text);
+.viewBtn:hover{
+
+    transform:
+        translateY(-2px)
+        scale(1.05);
+
+    background:linear-gradient(
+        135deg,
+        #60a5fa,
+        #2563eb
+    );
+
+    box-shadow:
+        0 15px 32px rgba(59,130,246,.45);
+
 }
 
-.editBtn:hover {
-    background: #38bdf8;
-    color: #ffffff;
-    transform: scale(1.08);
-    box-shadow: 0 8px 16px rgba(56, 189, 248, 0.25);
+.viewBtn:active{
+
+    transform:scale(.95);
+
 }
 
-.deleteBtn {
-    background: var(--btn-delete-bg);
-    color: var(--btn-delete-text);
+.viewBtn svg{
+
+    width:20px;
+    height:20px;
+
 }
 
-.deleteBtn:hover {
-    background: #f43f5e;
-    color: #ffffff;
-    transform: scale(1.08);
-    box-shadow: 0 8px 16px rgba(244, 63, 94, 0.25);
+/* =========================
+   Delete Button
+========================= */
+
+.deleteBtn{
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    outline:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #ef4444,
+        #dc2626
+    );
+
+    transition:.3s;
+
+    box-shadow:
+        0 10px 24px rgba(239,68,68,.28);
+
+}
+
+.deleteBtn:hover{
+
+    transform:
+        translateY(-2px)
+        scale(1.05);
+
+    box-shadow:
+        0 15px 32px rgba(239,68,68,.45);
+
+}
+
+.deleteBtn:active{
+
+    transform:scale(.95);
+
+}
+
+.deleteBtn svg{
+
+    width:20px;
+    height:20px;
+
+}
+.pending,
+.paid,
+.completed,
+.cancelled{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    min-width:100px;
+    height:34px;
+
+    border-radius:999px;
+
+    font-size:13px;
+    font-weight:700;
+
+}
+
+.pending{
+
+    background:rgba(245,158,11,.12);
+    color:#f59e0b;
+
+}
+
+.paid{
+
+    background:rgba(59,130,246,.12);
+    color:#3b82f6;
+
+}
+
+.completed{
+
+    background:rgba(34,197,94,.12);
+    color:#22c55e;
+
+}
+
+.cancelled{
+
+    background:rgba(239,68,68,.12);
+    color:#ef4444;
+
 }

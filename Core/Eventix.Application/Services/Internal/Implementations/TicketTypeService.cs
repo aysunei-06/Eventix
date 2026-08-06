@@ -13,12 +13,18 @@ public class TicketTypeService : ITicketTypeService
 {
     private readonly ITicketTypeRepository _repository;
     private readonly IMapper _mapper;
+    private readonly IEventRepository _eventRepository;
+    private readonly ISeatRepository _seatRepository;
 
     public TicketTypeService(
         ITicketTypeRepository repository,
+        IEventRepository eventRepository,
+        ISeatRepository seatRepository,
         IMapper mapper)
     {
         _repository = repository;
+        _eventRepository = eventRepository;
+        _seatRepository = seatRepository;
         _mapper = mapper;
     }
 

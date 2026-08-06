@@ -6,4 +6,4 @@ public record CreateSeatDto
     int Number,
     Guid HallId,
     Guid TicketTypeId
-);
+);  

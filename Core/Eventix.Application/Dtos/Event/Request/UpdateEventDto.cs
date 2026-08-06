@@ -1,6 +1,5 @@
 ﻿using Eventix.Domain.Enums;
-
-namespace Eventix.Application.Dtos.Event.Request;
+using Microsoft.AspNetCore.Http;
 
 public record UpdateEventDto
 (
@@ -9,7 +8,7 @@ public record UpdateEventDto
     string Description,
     DateTime StartDate,
     DateTime EndDate,
-    string PosterUrl,
+    IFormFile? Poster,
     decimal MinPrice,
     EventStatus Status,
     Guid CategoryId,

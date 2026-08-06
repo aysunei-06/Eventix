@@ -1,230 +1,647 @@
-/* --- Premium Theme Variables --- */
 :root {
-    --bg-page: #0b0f19;
-    --bg-card: #131927;
-    --bg-input: #06090f;
-    
-    --border-soft: rgba(255, 255, 255, 0.06);
-    --border-focus: #f43f5e;
-    
-    --text-primary: #ffffff;
-    --text-secondary: #8b949e;
-    
-    /* Vibrant Sunset Gradient */
-    --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%);
-    --accent-glow: rgba(244, 63, 94, 0.35);
-    
-    --btn-edit-bg: rgba(56, 189, 248, 0.1);
-    --btn-edit-text: #38bdf8;
-    --btn-delete-bg: rgba(244, 63, 94, 0.1);
-    --btn-delete-text: #f43f5e;
+  --bg: #0b1120;
+  --card: #141c2f;
+  --card2: #1a2438;
+
+  --text: #ffffff;
+  --muted: #94a3b8;
+
+  --line: rgba(255, 255, 255, 0.06);
+
+  --blue: #3b82f6;
+  --blue2: #2563eb;
+
+  --red: #ef4444;
+  --red2: #dc2626;
+
+  --yellow: #facc15;
 }
 
-/* --- Layout --- */
 .reviews {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 26px;
 }
 
-/* --- Header Section --- */
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .header h1 {
-    font-size: 38px;
-    font-weight: 800;
-    margin: 0 0 8px 0;
-    letter-spacing: -1px;
-    background: linear-gradient(to right, #ffffff, #94a3b8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--text);
 }
 
 .header p {
-    color: var(--text-secondary);
-    font-size: 16px;
-    margin: 0;
-    font-weight: 400;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
 }
 
-/* --- Primary Call-to-Action Button --- */
-.createBtn {
-    background: var(--accent-gradient);
-    color: #ffffff;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    box-shadow: 0 8px 24px var(--accent-glow);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.createBtn:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 12px 32px var(--accent-glow);
-    filter: brightness(1.1);
-}
-
-.createBtn:active {
-    transform: translateY(0) scale(0.98);
-}
-
-/* --- Toolbar & Search --- */
 .toolbar {
-    display: flex;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .searchBox {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 420px;
-    height: 52px;
-    padding: 0 20px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    color: var(--text-secondary);
-    transition: all 0.3s ease;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  width: 420px;
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 18px;
+
+  border-radius: 16px;
+
+  background: #0f172a;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  transition: all 0.3s ease;
+}
+
+.searchBox:hover {
+  border-color: rgba(59, 130, 246, 0.35);
 }
 
 .searchBox:focus-within {
-    border-color: var(--border-focus);
-    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.2);
-    color: var(--border-focus);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.searchBox svg {
+  color: var(--muted);
 }
 
 .searchBox input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text-primary);
-    font-size: 15px;
+  flex: 1;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: white;
+  font-size: 15px;
 }
 
 .searchBox input::placeholder {
-    color: #475569;
+  color: #64748b;
 }
 
-/* --- Table Container (FIXED) --- */
 .tableCard {
-    background: var(--bg-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 20px;
-    padding: 12px;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    overflow-x: auto;
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  background: linear-gradient(
+    180deg,
+    #151c2f,
+    #111827
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.45);
 }
 
-/* 
-  CRITICAL FIX: Explicitly removing background and forcing colors 
-  to prevent global styles from injecting white backgrounds 
-*/
 table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: transparent !important; 
+  width: 100%;
+  border-collapse: collapse;
 }
 
-thead, tbody, tr {
-    background: transparent !important;
+thead {
+  background: rgba(255, 255, 255, 0.02);
 }
 
-/* --- Table Headers (FIXED) --- */
 th {
-    text-align: left;
-    padding: 18px 24px;
-    color: var(--text-secondary) !important;
-    background: transparent !important;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    border-bottom: 1px solid var(--border-soft);
+  padding: 22px 24px;
+
+  color: var(--muted);
+
+  text-transform: uppercase;
+
+  font-size: 12px;
+
+  letter-spacing: 1px;
+
+  text-align: left;
 }
 
-/* --- Table Rows & Cells (FIXED) --- */
 td {
-    padding: 16px 24px;
-    color: var(--text-primary) !important; 
-    background: transparent !important;
-    font-size: 15px;
-    font-weight: 500;
-    vertical-align: middle;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
-    transition: background-color 0.2s ease;
+  padding: 22px 24px;
+
+  color: white;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+
+  vertical-align: middle;
 }
 
-tbody tr:last-child td {
-    border-bottom: none;
+tbody tr {
+  transition: all 0.3s ease;
 }
 
-tbody tr td:first-child {
-    border-top-left-radius: 12px;
-    border-bottom-left-radius: 12px;
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
 }
-tbody tr td:last-child {
-    border-top-right-radius: 12px;
-    border-bottom-right-radius: 12px;
+/* ===========================
+   Rating
+=========================== */
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  background: rgba(250, 204, 21, 0.12);
+
+  color: var(--yellow);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  border: 1px solid rgba(250, 204, 21, 0.2);
 }
 
-/* Restored the hover effect properly */
-tbody tr:hover td {
-    background: rgba(255, 255, 255, 0.04) !important;
+.rating svg {
+  color: var(--yellow);
+  fill: var(--yellow);
 }
 
-/* --- Action Buttons --- */
+/* ===========================
+   Comment
+=========================== */
+
+.comment {
+  max-width: 420px;
+
+  color: #d1d5db;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+/* ===========================
+   Actions
+=========================== */
+
 .actions {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
 }
 
-.editBtn,
-.deleteBtn {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+/* ===========================
+   View Button
+=========================== */
+
+.viewBtn {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  outline: none;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #3b82f6,
+    #2563eb
+  );
+
+  transition: all .3s ease;
+
+  box-shadow:
+    0 10px 24px rgba(59,130,246,.28);
 }
 
-.editBtn {
-    background: var(--btn-edit-bg);
-    color: var(--btn-edit-text);
+.viewBtn:hover {
+
+  transform:
+    translateY(-2px)
+    scale(1.05);
+
+  box-shadow:
+    0 15px 32px rgba(59,130,246,.45);
+
+  background:
+    linear-gradient(
+      135deg,
+      #60a5fa,
+      #2563eb
+    );
+
 }
 
-.editBtn:hover {
-    background: #38bdf8;
-    color: #ffffff;
-    transform: scale(1.08);
-    box-shadow: 0 8px 16px rgba(56, 189, 248, 0.25);
+.viewBtn:active{
+
+    transform:scale(.95);
+
 }
 
-.deleteBtn {
-    background: var(--btn-delete-bg);
-    color: var(--btn-delete-text);
+.viewBtn svg{
+
+    width:20px;
+    height:20px;
+
 }
 
-.deleteBtn:hover {
-    background: #f43f5e;
-    color: #ffffff;
-    transform: scale(1.08);
-    box-shadow: 0 8px 16px rgba(244, 63, 94, 0.25);
+/* ===========================
+   Delete Button
+=========================== */
+
+.deleteBtn{
+
+    width:44px;
+    height:44px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:none;
+    outline:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #ef4444,
+        #dc2626
+    );
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 24px rgba(239,68,68,.28);
+
+}
+
+.deleteBtn:hover{
+
+    transform:
+    translateY(-2px)
+    scale(1.05);
+
+    box-shadow:
+    0 15px 32px rgba(239,68,68,.45);
+
+}
+
+.deleteBtn:active{
+
+    transform:scale(.95);
+
+}
+
+.deleteBtn svg{
+
+    width:20px;
+    height:20px;
+
+}/* ===========================
+   Empty State
+=========================== */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 70px 20px;
+
+  text-align: center;
+}
+
+.emptyState svg {
+  width: 70px;
+  height: 70px;
+
+  color: #475569;
+
+  margin-bottom: 18px;
+}
+
+.emptyState h3 {
+  margin: 0;
+
+  color: white;
+
+  font-size: 22px;
+
+  font-weight: 700;
+}
+
+.emptyState p {
+  margin-top: 12px;
+
+  color: #94a3b8;
+
+  font-size: 15px;
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+.tableCard::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tableCard::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 999px;
+}
+
+.tableCard::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===========================
+   Table Animation
+=========================== */
+
+tbody tr {
+  animation: fadeUp .35s ease;
+}
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+/* ===========================
+   Better Cell Alignment
+=========================== */
+
+td:first-child{
+
+    font-weight:600;
+
+}
+
+td:last-child{
+
+    width:150px;
+
+    text-align:center;
+
+}
+
+/* ===========================
+   Nice Hover Border
+=========================== */
+
+tbody tr{
+
+    position:relative;
+
+}
+
+tbody tr:hover{
+
+    background:
+    rgba(59,130,246,.03);
+
+}
+
+tbody tr:hover td{
+
+    border-top-color:
+    rgba(59,130,246,.08);
+
+}
+
+/* ===========================
+   Smooth Transition
+=========================== */
+
+table,
+th,
+td,
+button{
+
+    transition:.25s;
+
+}/* ===================================
+   Premium Table Header
+=================================== */
+
+thead tr {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(59,130,246,.10),
+            rgba(79,70,229,.05)
+        );
+
+}
+
+thead th:first-child{
+
+    border-top-left-radius:20px;
+
+}
+
+thead th:last-child{
+
+    border-top-right-radius:20px;
+
+}
+
+/* ===================================
+   Table Card Glow
+=================================== */
+
+.tableCard{
+
+    position:relative;
+
+}
+
+.tableCard::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+    right:0;
+
+    height:1px;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        transparent,
+        rgba(59,130,246,.6),
+        transparent
+    );
+
+}
+
+/* ===================================
+   Nice Selection
+=================================== */
+
+::selection{
+
+    background:#2563EB;
+
+    color:white;
+
+}
+
+/* ===================================
+   Focus Buttons
+=================================== */
+
+button:focus-visible{
+
+    outline:none;
+
+    box-shadow:
+
+        0 0 0 4px rgba(59,130,246,.20);
+
+}
+
+/* ===================================
+   Smooth Hover
+=================================== */
+
+tbody tr{
+
+    cursor:default;
+
+}
+
+tbody tr:hover{
+
+    transform:scale(1.002);
+
+}
+
+/* ===================================
+   Responsive
+=================================== */
+
+@media (max-width:992px){
+
+    .searchBox{
+
+        width:100%;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .reviews{
+
+        padding:18px;
+
+    }
+
+    .header{
+
+        flex-direction:column;
+        align-items:flex-start;
+
+        gap:18px;
+
+    }
+
+    .toolbar{
+
+        width:100%;
+
+    }
+
+    .searchBox{
+
+        width:100%;
+
+    }
+
+    .tableCard{
+
+        overflow-x:auto;
+
+    }
+
+    table{
+
+        min-width:720px;
+
+    }
+
+}
+
+@media (max-width:500px){
+
+    .header h1{
+
+        font-size:30px;
+
+    }
+
+    .header p{
+
+        font-size:14px;
+
+    }
+
 }

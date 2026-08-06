@@ -150,4 +150,21 @@ public class OrderService : IOrderService
 
         return user;
     }
+    public async Task<ApiResponse> GetMyOrdersAsync()
+    {
+        var user = await GetCurrentUserAsync();
+
+        var orders = await _orderRepository.GetAllAsync(
+            predicate: x => x.UserId == user.Id,
+            include: q => q
+                .Include(x => x.OrderItems)
+                    .ThenInclude(x => x.Seat)
+                        .ThenInclude(x => x.TicketType)
+                            .ThenInclude(x => x.Event)
+        );
+
+        var data = _mapper.Map<List<GetOrderListDto>>(orders);
+
+        return new ApiResponse(200, data, null);
+    }
 }

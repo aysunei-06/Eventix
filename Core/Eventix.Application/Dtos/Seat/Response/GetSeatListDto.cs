@@ -7,5 +7,6 @@ public record GetSeatListDto
     int Number,
     string TicketType,
     decimal Price,
-    bool IsAvailable
+    bool IsAvailable,
+    string Status
 );

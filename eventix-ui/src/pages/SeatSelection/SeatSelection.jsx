@@ -72,7 +72,12 @@ export default function SeatSelection() {
         groups[seat.ticketType] = {
 
           title: seat.ticketType,
-          color: seat.ticketType.toLowerCase(),
+          color:
+            seat.ticketType === "VIP"
+              ? "vip"
+              : seat.ticketType === "Premium"
+                ? "gold"
+                : "standard",
           price: seat.price,
           seats: [],
 

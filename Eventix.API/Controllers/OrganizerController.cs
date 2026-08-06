@@ -16,15 +16,17 @@ public class OrganizerController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateOrganizerDto dto)
+    public async Task<IActionResult> Create([FromForm] CreateOrganizerDto dto)
     {
+        Console.WriteLine("CREATE ACTION");
+
         var result = await _service.CreateAsync(dto);
 
         return StatusCode(result.StatusCode, result);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateOrganizerDto dto)
+    public async Task<IActionResult> Update(Guid id, [FromForm] UpdateOrganizerDto dto)
     {
         dto = dto with { Id = id };
 

@@ -1,11 +1,14 @@
 ﻿using Eventix.Application.Dtos.Review.Request;
 using Eventix.Application.Services.Internal.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Eventix.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
 public class ReviewController : ControllerBase
 {
     private readonly IReviewService _service;
@@ -41,10 +44,10 @@ public class ReviewController : ControllerBase
         return StatusCode(result.StatusCode, result);
     }
 
-    [HttpGet("event/{eventId}")]
-    public async Task<IActionResult> GetAll(Guid eventId)
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
     {
-        var result = await _service.GetAllAsync(eventId);
+        var result = await _service.GetAllAsync();
 
         return StatusCode(result.StatusCode, result);
     }

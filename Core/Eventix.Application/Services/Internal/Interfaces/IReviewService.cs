@@ -5,7 +5,7 @@ namespace Eventix.Application.Services.Internal.Interfaces;
 
 public interface IReviewService
 {
-    Task<ApiResponse> GetAllAsync(Guid eventId);
+    Task<ApiResponse> GetAllAsync();
 
     Task<ApiResponse> GetByIdAsync(Guid id);
 
@@ -14,4 +14,5 @@ public interface IReviewService
     Task<ApiResponse> UpdateAsync(UpdateReviewDto dto);
 
     Task<ApiResponse> DeleteAsync(Guid id);
+
 }

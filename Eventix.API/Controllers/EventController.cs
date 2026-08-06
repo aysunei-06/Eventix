@@ -16,14 +16,14 @@ public class EventController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(CreateEventDto dto)
+    public async Task<IActionResult> Create([FromForm] CreateEventDto dto)
     {
         var result = await _service.CreateAsync(dto);
         return StatusCode(result.StatusCode, result);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateEventDto dto)
+    public async Task<IActionResult> Update(Guid id, [FromForm] UpdateEventDto dto)
     {
         try
         {

@@ -1,20 +1,36 @@
 ﻿using System.Text;
 using Eventix.Application.Dtos.Contact.Request;
 using Eventix.Application.Services.Internal.Interfaces;
+using Eventix.Domain.Interfaces.Repositories;
 
 namespace Eventix.Application.Services.Internal.Implementations;
 
 public class ContactService : IContactService
 {
+    private readonly IContactMessageRepository _contactMessageRepository;
     private readonly IMailService _mailService;
 
-    public ContactService(IMailService mailService)
+    public ContactService(
+        IContactMessageRepository contactMessageRepository,
+        IMailService mailService)
     {
+        _contactMessageRepository = contactMessageRepository;
         _mailService = mailService;
     }
 
     public async Task SendMessageAsync(SendContactMessageDto dto)
     {
+        var contactMessage = new ContactMessage
+        {
+            Name = dto.Name,
+            Email = dto.Email,
+            Subject = dto.Subject,
+            Message = dto.Message
+        };
+
+        await _contactMessageRepository.AddAsync(contactMessage);
+        await _contactMessageRepository.SaveChangesAsync();
+
         var body = $@"
             <h2>New Contact Message</h2>
 
@@ -30,7 +46,7 @@ public class ContactService : IContactService
 
         await Task.Run(() =>
             _mailService.SendMail(
-                "aysunisk06@gmail.com", // sonradan support@eventix.com edərsən
+                "aysunisk06@gmail.com", 
                 dto.Subject,
                 body));
     }

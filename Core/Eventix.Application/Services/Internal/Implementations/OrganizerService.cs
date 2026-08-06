@@ -1,5 +1,6 @@
 ﻿using Eventix.Application.Exceptions;
 using Eventix.Domain.Interfaces.Repositories;
+using Microsoft.AspNetCore.Hosting;
 using Shopify.Application.Responses;
 
 namespace Eventix.Application.Services.Internal.Implementations;
@@ -8,11 +9,16 @@ public class OrganizerService : IOrganizerService
 {
     private readonly IOrganizerRepository _repository;
     private readonly IMapper _mapper;
+    private readonly IWebHostEnvironment _environment;
 
-    public OrganizerService(IOrganizerRepository repository, IMapper mapper)
+    public OrganizerService(
+        IOrganizerRepository repository,
+        IMapper mapper,
+        IWebHostEnvironment environment)
     {
         _repository = repository;
         _mapper = mapper;
+        _environment = environment;
     }
 
     public async Task<ApiResponse> CreateAsync(CreateOrganizerDto dto)
@@ -21,6 +27,33 @@ public class OrganizerService : IOrganizerService
             throw new BadRequestException("Organizer already exists.");
 
         var organizer = _mapper.Map<Organizer>(dto);
+
+        if (dto.Logo is not null)
+        {
+            string webRoot = _environment.WebRootPath;
+
+            if (string.IsNullOrWhiteSpace(webRoot))
+                webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+            string uploadsFolder = Path.Combine(
+                webRoot,
+                "uploads",
+                "organizers");
+
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
+
+            string fileName =
+                $"{Guid.NewGuid()}{Path.GetExtension(dto.Logo.FileName)}";
+
+            string filePath = Path.Combine(uploadsFolder, fileName);
+
+            using var stream = new FileStream(filePath, FileMode.Create);
+
+            await dto.Logo.CopyToAsync(stream);
+
+            organizer.LogoUrl = $"/uploads/organizers/{fileName}";
+        }
 
         await _repository.AddAsync(organizer);
         await _repository.SaveChangesAsync();
@@ -48,6 +81,32 @@ public class OrganizerService : IOrganizerService
             ?? throw new NotFoundException("Organizer not found.");
 
         _mapper.Map(dto, organizer);
+        if (dto.Logo is not null)
+        {
+            string webRoot = _environment.WebRootPath;
+
+            if (string.IsNullOrWhiteSpace(webRoot))
+                webRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+            string uploadsFolder = Path.Combine(
+                webRoot,
+                "uploads",
+                "organizers");
+
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
+
+            string fileName =
+                $"{Guid.NewGuid()}{Path.GetExtension(dto.Logo.FileName)}";
+
+            string filePath = Path.Combine(uploadsFolder, fileName);
+
+            using var stream = new FileStream(filePath, FileMode.Create);
+
+            await dto.Logo.CopyToAsync(stream);
+
+            organizer.LogoUrl = $"/uploads/organizers/{fileName}";
+        }
 
         _repository.Update(organizer);
         await _repository.SaveChangesAsync();
