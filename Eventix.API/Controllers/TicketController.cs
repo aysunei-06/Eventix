@@ -47,4 +47,12 @@ public class TicketController : ControllerBase
 
         return StatusCode(result.StatusCode, result);
     }
+
+    [HttpGet("{id}/qrcode")]
+    public async Task<IActionResult> GetQrCode(Guid id)
+    {
+        var image = await _service.GenerateQrCodeAsync(id);
+
+        return File(image, "image/png");
+    }
 }
