@@ -47,5 +47,39 @@ namespace Eventix.Application.Services.Internal.Implementations
                 throw new Exception($"Email sending failed: {ex.Message}");
             }
         }
+        public void SendMailWithAttachment(
+            string to,
+            string subject,
+            string body,
+            byte[] file,
+            string fileName)
+        {
+            string? email = _configuration["Mail:Email"];
+            string? password = _configuration["Mail:Password"];
+
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+                throw new Exception("Mail settings are missing.");
+
+            using MailMessage mailMessage = new();
+
+            mailMessage.From = new MailAddress(email);
+            mailMessage.To.Add(to);
+            mailMessage.Subject = subject;
+            mailMessage.Body = body;
+            mailMessage.IsBodyHtml = true;
+
+            using var stream = new MemoryStream(file);
+
+            mailMessage.Attachments.Add(
+                new Attachment(stream, fileName, "application/pdf"));
+
+            using SmtpClient smtpClient = new("smtp.gmail.com", 587);
+
+            smtpClient.EnableSsl = true;
+            smtpClient.UseDefaultCredentials = false;
+            smtpClient.Credentials = new NetworkCredential(email, password);
+
+            smtpClient.Send(mailMessage);
+        }
     }
 }

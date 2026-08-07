@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Sparkles, Send, X } from "lucide-react";
+import { MessagesSquare, Send, X } from "lucide-react";
 import styles from "./AIChat.module.css";
 import chatService from "../../services/chatService";
 
@@ -62,7 +62,7 @@ export default function AIChat() {
           onClick={() => setOpen(true)}
           aria-label="Open Eventix AI Chat"
         >
-          <Sparkles size={24} />
+          <MessagesSquare size={24} />
           <span className={styles.onlineBadge} />
         </button>
       )}
@@ -73,7 +73,7 @@ export default function AIChat() {
           <div className={styles.header}>
             <div className={styles.headerInfo}>
               <div className={styles.headerAvatar}>
-                <Sparkles size={18} />
+                <MessagesSquare size={18} />
               </div>
               <div>
                 <h3>Eventix AI</h3>
@@ -105,7 +105,7 @@ export default function AIChat() {
               >
                 {msg.sender === "ai" && (
                   <div className={styles.aiMsgAvatar}>
-                    <Sparkles size={12} />
+                    <MessagesSquare size={12} />
                   </div>
                 )}
                 <div
@@ -123,7 +123,7 @@ export default function AIChat() {
             {loading && (
               <div className={styles.aiMessageRow}>
                 <div className={styles.aiMsgAvatar}>
-                  <Sparkles size={12} />
+                  <MessagesSquare size={12} />
                 </div>
                 <div className={styles.aiMessage}>
                   <div className={styles.typingIndicator}>

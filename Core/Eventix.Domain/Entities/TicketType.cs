@@ -17,7 +17,5 @@ public class TicketType : BaseEntity
 
     public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
 
-    // Əlavə et ↓↓↓
-
     public ICollection<Seat> Seats { get; set; } = new List<Seat>();
 }

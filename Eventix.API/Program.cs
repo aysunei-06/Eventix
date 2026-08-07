@@ -5,7 +5,6 @@ using Eventix.Application;
 using Eventix.Application.Services.External.Interfaces;
 using Eventix.Application.Settings;
 using Eventix.Persistence;
-using Eventix.Persistence.contexts;
 using Eventix.Persistence.Seed;
 using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -13,6 +12,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using QuestPDF.Infrastructure;
 using System.Text;
 
 namespace Eventix.API
@@ -22,6 +22,7 @@ namespace Eventix.API
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            QuestPDF.Settings.License = LicenseType.Community;
 
             // Add services to the container.
             builder.Services.AddControllers();
@@ -127,6 +128,8 @@ namespace Eventix.API
             app.MapControllers();
 
             app.MapHub<NotificationHub>("/notificationHub");
+
+            app.MapHub<SeatHub>("/seatHub");
 
             using (var scope = app.Services.CreateScope())
             {

@@ -15,17 +15,20 @@ public class TicketService : ITicketService
     private readonly ITicketTypeRepository _ticketTypeRepository;
     private readonly ISeatRepository _seatRepository;
     private readonly IMapper _mapper;
+    private readonly IQRCodeService _qrCodeService;
 
     public TicketService(
         ITicketRepository ticketRepository,
         ITicketTypeRepository ticketTypeRepository,
         ISeatRepository seatRepository,
-        IMapper mapper)
+        IMapper mapper,
+        IQRCodeService qrCodeService)
     {
         _ticketRepository = ticketRepository;
         _ticketTypeRepository = ticketTypeRepository;
         _seatRepository = seatRepository;
         _mapper = mapper;
+        _qrCodeService = qrCodeService;
     }
 
     public async Task<ApiResponse> GetAllAsync()
@@ -109,5 +112,14 @@ public class TicketService : ITicketService
         await _ticketRepository.SaveChangesAsync();
 
         return new ApiResponse(200, null, "Ticket validated successfully.");
+    }
+    public async Task<byte[]> GenerateQrCodeAsync(Guid id)
+    {
+        var ticket = await _ticketRepository.GetByIdAsync(id);
+
+        if (ticket == null)
+            throw new NotFoundException("Ticket not found.");
+
+        return _qrCodeService.GenerateQRCode(ticket.QrCode);
     }
 }

@@ -63,4 +63,12 @@ public class SeatController : ControllerBase
         var result = await _service.GetByEventAsync(eventId);
         return StatusCode(result.StatusCode, result);
     }
+
+    [HttpPost("generate")]
+    public async Task<IActionResult> GenerateSeats(CreateSeatRangeDto dto)
+    {
+        var result = await _service.GenerateSeatsAsync(dto);
+
+        return StatusCode(result.StatusCode, result);
+    }
 }

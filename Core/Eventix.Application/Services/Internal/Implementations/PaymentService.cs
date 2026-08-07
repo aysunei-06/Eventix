@@ -1,9 +1,11 @@
 ﻿using Eventix.Application.Dtos.Cart.Response;
 using Eventix.Application.Services.External.Interfaces;
 using Eventix.Application.Services.Internal.Implementations;
+using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Application.Settings;
 using Eventix.Domain.Enums;
 using Eventix.Domain.Interfaces.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Shopify.Application.Responses;
@@ -19,13 +21,21 @@ public class PaymentService : IPaymentService
     private readonly IPaymentRepository _paymentRepository;
     private readonly StripeSettings _stripe;
     private readonly IOrderRepository _orderRepository;
+    private readonly IPdfService _pdfService;
+    private readonly IQRCodeService _qrCodeService;
+    private readonly IMailService _mailService;
+    private readonly UserManager<AppUser> _userManager;
 
     public PaymentService(
         IOptions<StripeSettings> stripeOptions,
         IOrderRepository orderRepository,
         ISeatRepository seatRepository,
         ITicketRepository ticketRepository,
-        IPaymentRepository paymentRepository)
+        IPaymentRepository paymentRepository,
+        IPdfService pdfService,
+        IQRCodeService qrCodeService,
+        IMailService mailService,
+        UserManager<AppUser> userManager)
     {
         _stripe = stripeOptions.Value;
 
@@ -33,12 +43,19 @@ public class PaymentService : IPaymentService
         _seatRepository = seatRepository;
         _ticketRepository = ticketRepository;
         _paymentRepository = paymentRepository;
+        _pdfService = pdfService;
+        _qrCodeService = qrCodeService;
+        _mailService = mailService;
+        _userManager = userManager;
+
 
         StripeConfiguration.ApiKey = _stripe.SecretKey;
     }
 
     public async Task<ApiResponse> ConfirmPaymentAsync(string sessionId)
     {
+        Console.WriteLine("ConfirmPaymentAsync called");
+
         var sessionService = new SessionService();
 
         var session = await sessionService.GetAsync(sessionId);
@@ -71,6 +88,15 @@ public class PaymentService : IPaymentService
             };
         }
 
+        if (order.Status == OrderStatus.Completed)
+        {
+            return new ApiResponse
+            {
+                StatusCode = 200,
+                Message = "Order already confirmed."
+            };
+        }
+
         order.Status = OrderStatus.Completed;
 
         await _paymentRepository.AddAsync(new Payment
@@ -81,20 +107,61 @@ public class PaymentService : IPaymentService
             Status = PaymentStatus.Completed
         });
 
+        var createdTickets = new List<(Ticket Ticket, OrderItem OrderItem)>();
+
+        Console.WriteLine($"OrderItems Count: {order.OrderItems.Count}");
+        Console.WriteLine($"CreatedTickets Count: {createdTickets.Count}");
+
         foreach (var item in order.OrderItems)
         {
             item.Seat.IsAvailable = false;
 
-            await _ticketRepository.AddAsync(new Ticket
+            var ticket = new Ticket
             {
                 SeatId = item.SeatId,
                 TicketTypeId = item.Seat.TicketTypeId,
-                Status = TicketStatus.Active,
-                QrCode = Guid.NewGuid().ToString()
-            });
+                Status = TicketStatus.Active
+            };
+
+            ticket.QrCode = ticket.TicketNumber;
+
+            await _ticketRepository.AddAsync(ticket);
+
+            createdTickets.Add((ticket, item));
         }
 
         await _orderRepository.SaveChangesAsync();
+
+        var user = await _userManager.FindByIdAsync(order.UserId.ToString());
+
+        if (user == null)
+            throw new Exception("User not found.");
+
+        foreach (var data in createdTickets)
+        {
+            var qrBytes = _qrCodeService.GenerateQRCode(data.Ticket.QrCode);
+
+            var pdf = _pdfService.GenerateTicketPdf(
+                data.OrderItem.Seat.TicketType.Event.Name,
+                data.OrderItem.Seat.TicketType.Event.StartDate,
+                $"{data.OrderItem.Seat.Row}-{data.OrderItem.Seat.Number}",
+                data.Ticket.TicketNumber,
+                qrBytes
+            );
+            _mailService.SendMailWithAttachment(
+                user.Email!,
+                "Your Eventix Ticket",
+                $@"
+                    <h2>Thank you for your purchase!</h2>
+                    <p>Your ticket is attached to this email.</p>
+                    <p>Event: {data.OrderItem.Seat.TicketType.Event.Name}</p>
+                    <p>Seat: {data.OrderItem.Seat.Row}-{data.OrderItem.Seat.Number}</p>
+                    <p>Enjoy your event! 🎉</p>",
+                pdf,
+                $"Ticket-{data.Ticket.TicketNumber}.pdf"
+            );
+
+        }
 
         return new ApiResponse
         {
@@ -126,7 +193,7 @@ public class PaymentService : IPaymentService
             };
         }
 
-        var lineItems = new List<SessionLineItemOptions>();
+        var lineItems = new List<SessionLineItemOptions>();     
 
         foreach (var item in order.OrderItems)
         {

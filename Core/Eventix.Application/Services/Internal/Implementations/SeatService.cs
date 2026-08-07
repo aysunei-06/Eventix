@@ -4,6 +4,8 @@ using Eventix.Application.Dtos.Seat.Response;
 using Eventix.Application.Exceptions;
 using Eventix.Application.Services.Internal.Interfaces;
 using Eventix.Domain.Entities;
+using Eventix.Domain.Enums;
+using Eventix.Domain.Interfaces;
 using Eventix.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Shopify.Application.Responses;
@@ -14,11 +16,18 @@ public class SeatService : ISeatService
 {
     private readonly ISeatRepository _seatRepository;
     private readonly IMapper _mapper;
+    private readonly ITicketTypeRepository _ticketTypeRepository;
+    private readonly IHallRepository _hallRepository;
 
-    public SeatService(ISeatRepository seatRepository, IMapper mapper)
+    public SeatService(ISeatRepository seatRepository, 
+        IMapper mapper, 
+        ITicketTypeRepository ticketTypeRepository,
+        IHallRepository hallRepository)
     {
         _seatRepository = seatRepository;
         _mapper = mapper;
+        _ticketTypeRepository = ticketTypeRepository;
+        _hallRepository = hallRepository;
     }
 
     public async Task<ApiResponse> CreateAsync(CreateSeatDto dto)
@@ -84,6 +93,7 @@ public class SeatService : ISeatService
     public async Task<ApiResponse> GetByEventAsync(Guid eventId)
     {
         var seats = await _seatRepository.GetAllAsync(
+            predicate: x => x.TicketType.EventId == eventId,
             include: q => q.Include(x => x.TicketType)
         );
 
@@ -94,5 +104,37 @@ public class SeatService : ISeatService
             StatusCode = 200,
             Data = data
         };
+    }
+    public async Task<ApiResponse> GenerateSeatsAsync(CreateSeatRangeDto dto)
+    {
+        var ticketType = await _ticketTypeRepository.GetByIdAsync(dto.TicketTypeId);
+
+        if (ticketType == null)
+            throw new NotFoundException("Ticket type not found.");
+
+        var hall = await _hallRepository.GetByIdAsync(dto.HallId);
+
+        if (hall == null)
+            throw new NotFoundException("Hall not found.");
+
+        var seats = new List<Seat>();
+
+        for (int i = 1; i <= dto.SeatCount; i++)
+        {
+            seats.Add(new Seat
+            {
+                HallId = dto.HallId,
+                TicketTypeId = dto.TicketTypeId,
+                Row = dto.Row,
+                Number = i,
+                IsAvailable = true,
+                Status = SeatStatus.Available
+            });
+        }
+
+        await _seatRepository.AddRangeAsync(seats);
+        await _seatRepository.SaveChangesAsync();
+
+        return new ApiResponse(201, null, $"{dto.SeatCount} seats created successfully.");
     }
 }

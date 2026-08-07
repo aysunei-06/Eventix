@@ -11,4 +11,5 @@ public interface ISeatService
         GetSeatListDto>
 {
     Task<ApiResponse> GetByEventAsync(Guid eventId);
+    Task<ApiResponse> GenerateSeatsAsync(CreateSeatRangeDto dto);
 }

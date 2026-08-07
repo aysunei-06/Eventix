@@ -9,5 +9,11 @@ namespace Eventix.Application.Services.Internal.Interfaces
     public interface IMailService
     {
         void SendMail(string to, string subject, string body);
+        void SendMailWithAttachment(
+            string to,
+            string subject,
+            string body,
+            byte[] file,
+            string fileName);
     }
 }
